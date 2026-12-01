@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-material="natural" data-glint="off">
+<html lang="zh-CN" data-theme="light" data-palette="mist" data-material="natural" data-glint="off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,152 +17,202 @@
       --spring-atomic: cubic-bezier(0.22, 1.12, 0.36, 1);
       --spring-fluid: cubic-bezier(0.24, 1.04, 0.36, 1);
 
-      /* 晨光通透浅色（Light） */
-      --stage-bg: #e5ebf5;
-      --window-bg: #f2f4f9;
-      --window-border: rgba(255, 255, 255, 0.78);
-      --window-shadow: 0 32px 84px -18px rgba(31, 56, 100, 0.22), 0 4px 18px rgba(31, 56, 100, 0.06);
-
-      --light-1: rgba(132, 192, 255, 0.44);
-      --light-2: rgba(196, 178, 255, 0.34);
-      --light-3: rgba(255, 214, 178, 0.36);
-
-      /* Natural 默认材质 */
-      --card-bg: rgba(255, 255, 255, 0.78);
       --card-blur: 22px;
       --card-sat: 165%;
-      --card-strong: rgba(255, 255, 255, 0.94);
-      --card-subtle: rgba(31, 56, 100, 0.052);
-      --card-hover: rgba(31, 56, 100, 0.09);
-      --card-border: rgba(255, 255, 255, 0.86);
-      --card-shadow: 0 14px 36px -12px rgba(31, 56, 100, 0.12), 0 2px 8px rgba(31, 56, 100, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      --card-shadow-hover: 0 20px 46px -12px rgba(31, 56, 100, 0.17), 0 4px 12px rgba(31, 56, 100, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
-      --glow-color: rgba(41, 112, 255, 0.16);
-      --glow-edge: rgba(255, 255, 255, 0.45);
-
-      --island-bg: rgba(20, 24, 34, 0.90);
-      --island-text: #f5f7fc;
-      --island-muted: rgba(245, 247, 252, 0.68);
-
-      --text-primary: #141923;
-      --text-secondary: #5c6578;
-      --text-muted: #8c95a6;
-
-      --accent: #2970ff;
-      --accent-2: #5b94ff;
-      --accent-soft: rgba(41, 112, 255, 0.12);
-      --teal: #14b8a6;
-      --coral: #f2555a;
-      --amber: #f59e0b;
-
-      --pill-bg: rgba(255, 255, 255, 0.76);
-      --pill-active: #ffffff;
-      --pill-shadow: 0 16px 40px -10px rgba(31, 56, 100, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --card-opacity: 78%;
+      --card-bg: color-mix(in srgb, var(--surface-solid) var(--card-opacity), transparent);
+      --card-strong: color-mix(in srgb, var(--surface-solid) 96%, transparent);
+      --card-subtle: var(--subtle);
+      --card-hover: var(--hover);
+      --card-border: color-mix(in srgb, var(--rim) var(--edge-opacity, 86%), transparent);
+      --card-shadow: 0 14px 36px -12px rgb(0 0 0 / 15%), inset 0 1px 0 var(--card-border);
+      --card-shadow-hover: 0 20px 46px -12px rgb(0 0 0 / 22%), inset 0 1px 0 var(--rim);
+      --glow-color: color-mix(in srgb, var(--accent) 12%, transparent);
+      --pill-bg: color-mix(in srgb, var(--surface-solid) 89%, transparent);
+      --pill-active: var(--surface-solid);
+      --pill-shadow: 0 16px 40px -10px rgb(0 0 0 / 22%), inset 0 1px 0 var(--rim);
     }
-
-    /* 深空柔光（Dark） */
-    [data-theme="dark"] {
-      --stage-bg: #05070c;
-      --window-bg: #0d1018;
-      --window-border: rgba(255, 255, 255, 0.10);
-      --window-shadow: 0 36px 96px -16px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(255, 255, 255, 0.06);
-
-      --light-1: rgba(41, 112, 255, 0.28);
-      --light-2: rgba(114, 88, 224, 0.24);
-      --light-3: rgba(20, 184, 166, 0.18);
-
-      --card-bg: rgba(26, 31, 43, 0.74);
-      --card-strong: rgba(31, 37, 52, 0.95);
-      --card-subtle: rgba(255, 255, 255, 0.068);
-      --card-hover: rgba(255, 255, 255, 0.115);
-      --card-border: rgba(255, 255, 255, 0.11);
-      --card-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --card-shadow-hover: 0 24px 52px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --glow-color: rgba(77, 139, 255, 0.20);
-      --glow-edge: rgba(255, 255, 255, 0.10);
-
-      --island-bg: rgba(16, 19, 28, 0.94);
-      --text-primary: #f3f6fc;
-      --text-secondary: #9aa5b8;
-      --text-muted: #667085;
-
-      --accent: #4d8bff;
-      --accent-2: #75a7ff;
-      --accent-soft: rgba(77, 139, 255, 0.18);
-      --teal: #2dd4bf;
-      --coral: #fb7185;
-      --amber: #fbbf24;
-
-      --pill-bg: rgba(26, 31, 43, 0.80);
-      --pill-active: rgba(255, 255, 255, 0.15);
-      --pill-shadow: 0 18px 46px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    [data-theme="dark"] { --card-opacity: 74%; }
+    [data-theme="eyecare"] { --card-opacity: 86%; }
+    :root:not([data-theme="light"]) {
+      --card-shadow: 0 18px 42px -12px rgb(0 0 0 / 55%), inset 0 1px 0 var(--card-border);
+      --card-shadow-hover: 0 24px 52px -12px rgb(0 0 0 / 64%), inset 0 1px 0 var(--rim);
     }
-
-    /* 夜间护眼 4.0（Nighttime Eye Protection 4.0：柔化刺眼亮色，拉清暗部层级） */
-    [data-theme="eyecare"] {
-      --stage-bg: #080a0f;
-      --window-bg: #101319;
-      --window-border: rgba(235, 224, 206, 0.10);
-      --window-shadow: 0 36px 96px -16px rgba(0, 0, 0, 0.82);
-
-      --light-1: rgba(96, 128, 178, 0.15);
-      --light-2: rgba(132, 118, 152, 0.13);
-      --light-3: rgba(176, 146, 112, 0.12);
-
-      --card-bg: rgba(28, 31, 39, 0.86);
-      --card-strong: rgba(34, 38, 47, 0.96);
-      --card-subtle: rgba(242, 234, 220, 0.065);
-      --card-hover: rgba(242, 234, 220, 0.105);
-      --card-border: rgba(242, 234, 220, 0.12);
-      --card-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(242, 234, 220, 0.11);
-      --card-shadow-hover: 0 22px 46px -12px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(242, 234, 220, 0.16);
-      --glow-color: rgba(120, 156, 214, 0.14);
-      --glow-edge: rgba(242, 234, 220, 0.08);
-
-      --island-bg: rgba(22, 24, 31, 0.95);
-      --text-primary: #e6e4de;
-      --text-secondary: #a8aebc;
-      --text-muted: #788192;
-
-      --accent: #6897e8;
-      --accent-2: #84acee;
-      --accent-soft: rgba(104, 151, 232, 0.16);
-      --teal: #4ab8aa;
-      --coral: #d9777f;
-      --amber: #d8a75c;
-
-      --pill-bg: rgba(28, 31, 39, 0.88);
-      --pill-active: rgba(242, 234, 220, 0.13);
-      --pill-shadow: 0 18px 46px -10px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(242, 234, 220, 0.12);
-    }
-
-    /* Dynamic Translucent Material 三档动态半透明材质 */
     [data-material="realistic"] {
-      --card-bg: rgba(255, 255, 255, 0.50);
-      --card-blur: 15px;
-      --card-sat: 198%;
-      --card-border: rgba(255, 255, 255, 0.95);
+      --card-opacity: 50%; --card-blur: 15px; --card-sat: 198%; --edge-opacity: 98%;
     }
-    [data-theme="dark"][data-material="realistic"] {
-      --card-bg: rgba(26, 32, 46, 0.46);
-      --card-border: rgba(255, 255, 255, 0.22);
+    [data-material="soft"] {
+      --card-opacity: 92%; --card-blur: 30px; --card-sat: 135%; --edge-opacity: 62%;
     }
-    [data-theme="eyecare"][data-material="realistic"] {
-      --card-bg: rgba(28, 31, 39, 0.62);
+    [data-theme="dark"][data-material="realistic"] { --card-opacity: 46%; }
+    [data-theme="dark"][data-material="soft"] { --card-opacity: 90%; }
+    [data-theme="eyecare"][data-material="realistic"] { --card-opacity: 62%; }
+    [data-theme="eyecare"][data-material="soft"] { --card-opacity: 94%; }
+    /* 三套配色与两种材质共用同一份色表，见 references/color-palettes.md。 */
+    [data-palette="mist"][data-theme="light"] {
+      --window-bg: #E7EDF1;
+      --surface-solid: #F6F9FB;
+      --ambient: #B6C8D5;
+      --highlight: #E3EDF4;
+      --text-primary: #202E39;
+      --text-secondary: #404F5A;
+      --accent: #34556D;
+      --on-accent: #F9FBFC;
     }
 
-    [data-material="soft"] {
-      --card-bg: rgba(250, 251, 254, 0.92);
-      --card-blur: 30px;
-      --card-sat: 135%;
-      --card-border: rgba(255, 255, 255, 0.72);
+    [data-palette="mist"][data-theme="dark"] {
+      --window-bg: #161E25;
+      --surface-solid: #232D36;
+      --ambient: #394A58;
+      --highlight: #8198A8;
+      --text-primary: #E3EAF0;
+      --text-secondary: #C1CDD6;
+      --accent: #B8CDDD;
+      --on-accent: #182631;
     }
-    [data-theme="dark"][data-material="soft"] {
-      --card-bg: rgba(25, 29, 40, 0.90);
-      --card-border: rgba(255, 255, 255, 0.08);
+
+    [data-palette="mist"][data-theme="eyecare"] {
+      --window-bg: #181D21;
+      --surface-solid: #252B30;
+      --ambient: #303A41;
+      --highlight: #677984;
+      --text-primary: #D6DCDD;
+      --text-secondary: #B7C1C5;
+      --accent: #ABBFCB;
+      --on-accent: #1C282E;
     }
-    [data-theme="eyecare"][data-material="soft"] {
-      --card-bg: rgba(30, 33, 42, 0.94);
+
+    [data-palette="oat"][data-theme="light"] {
+      --window-bg: #F0ECE6;
+      --surface-solid: #FBF8F3;
+      --ambient: #D4C7B8;
+      --highlight: #F4ECE1;
+      --text-primary: #302B27;
+      --text-secondary: #53483E;
+      --accent: #625143;
+      --on-accent: #FCFAF6;
+    }
+
+    [data-palette="oat"][data-theme="dark"] {
+      --window-bg: #211E1B;
+      --surface-solid: #312C28;
+      --ambient: #4C433B;
+      --highlight: #A99B8E;
+      --text-primary: #EFE8E0;
+      --text-secondary: #D3C7BC;
+      --accent: #D5C4B4;
+      --on-accent: #2C241E;
+    }
+
+    [data-palette="oat"][data-theme="eyecare"] {
+      --window-bg: #201D1A;
+      --surface-solid: #2B2724;
+      --ambient: #38322D;
+      --highlight: #817468;
+      --text-primary: #DFD8CF;
+      --text-secondary: #BFB5AA;
+      --accent: #C3B4A6;
+      --on-accent: #29221D;
+    }
+
+    [data-palette="graphite"][data-theme="light"] {
+      --window-bg: #ECECEC;
+      --surface-solid: #FAFAFA;
+      --ambient: #C4C4C4;
+      --highlight: #ECECEC;
+      --text-primary: #272727;
+      --text-secondary: #494949;
+      --accent: #494949;
+      --on-accent: #FAFAFA;
+    }
+
+    [data-palette="graphite"][data-theme="dark"] {
+      --window-bg: #1A1A1A;
+      --surface-solid: #2C2C2C;
+      --ambient: #444444;
+      --highlight: #989898;
+      --text-primary: #EAEAEA;
+      --text-secondary: #CBCBCB;
+      --accent: #CCCCCC;
+      --on-accent: #222222;
+    }
+
+    [data-palette="graphite"][data-theme="eyecare"] {
+      --window-bg: #1C1C1C;
+      --surface-solid: #272727;
+      --ambient: #303030;
+      --highlight: #727272;
+      --text-primary: #DADADA;
+      --text-secondary: #BABABA;
+      --accent: #B9B9B9;
+      --on-accent: #202020;
+    }
+
+    :root {
+      color-scheme: light;
+      --text-muted: var(--text-secondary);
+      --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+      --accent-edge: color-mix(in srgb, var(--accent) 94%, var(--on-accent));
+      --stage-bg: color-mix(in srgb, var(--window-bg) 78%, var(--ambient));
+      --light-1: var(--ambient);
+      --light-2: color-mix(in srgb, var(--ambient) 68%, transparent);
+      --light-3: color-mix(in srgb, var(--highlight) 56%, transparent);
+      --subtle: color-mix(in srgb, var(--text-primary) 4%, transparent);
+      --hover: color-mix(in srgb, var(--text-primary) 8%, transparent);
+      --rim: color-mix(in srgb, var(--highlight) 80%, white);
+      --sheen: color-mix(in srgb, var(--highlight) 34%, transparent);
+      --island-bg: #242424;
+      --island-text: #F1F1F1;
+      --island-muted: #C6C6C6;
+      --window-border: var(--subtle);
+      --window-shadow: 0 32px 86px -20px rgb(0 0 0 / 22%), 0 4px 18px rgb(0 0 0 / 7%);
+    }
+    :root:is([data-theme="dark"], [data-theme="eyecare"]) {
+      color-scheme: dark;
+      --rim: color-mix(in srgb, var(--highlight) 36%, transparent);
+      --sheen: color-mix(in srgb, var(--highlight) 10%, transparent);
+      --island-bg: #161616;
+      --window-border: var(--rim);
+      --window-shadow: 0 36px 96px -18px rgb(0 0 0 / 65%);
+    }
+    [data-theme="eyecare"] {
+      --light-3: color-mix(in srgb, var(--highlight) 20%, transparent);
+      --island-text: #DCDCDC;
+    }
+
+    .palette-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin: 0 0 16px; color: var(--text-secondary); font-size: 12px; font-weight: 600;
+    }
+    .palette-options {
+      display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 16px;
+      background: var(--subtle); border: 1px solid var(--hover);
+    }
+    .palette-choice {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 12px;
+      background: transparent; color: var(--text-secondary); border: 1px solid transparent;
+      font: inherit; cursor: pointer; transition: transform 200ms ease;
+    }
+    .palette-choice::before {
+      content: ""; width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(140deg, var(--sample) 50%, color-mix(in srgb, var(--sample) 45%, white) 51%);
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+    }
+    [data-set-palette="mist"] { --sample: #839CAB; }
+    [data-set-palette="oat"] { --sample: #AA9A89; }
+    [data-set-palette="graphite"] { --sample: #8B8B8B; }
+    .palette-choice:hover { background: var(--hover); }
+    .palette-choice[aria-pressed="true"] {
+      color: var(--text-primary); background: var(--surface-solid); border-color: var(--rim);
+      box-shadow: 0 2px 5px rgb(0 0 0 / 10%), inset 0 -2px 0 var(--accent);
+    }
+    .palette-choice:active { transform: scale(0.96); }
+    button:focus-visible, [role="slider"]:focus-visible, input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    /* 昼夜切换时文字和底色一起落位，避免经过灰字灰底的中间帧。 */
+    .switching-colors, .switching-colors *, .switching-colors *::before, .switching-colors *::after {
+      transition-property: transform, opacity !important;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -182,7 +232,7 @@
     }
 
     /* 自然弥散光影层 */
-    .sky-lights { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; transition: opacity 320ms ease; }
+    .sky-lights { opacity: 0.72; position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; transition: opacity 320ms ease; }
     .glow-blob { position: absolute; border-radius: 50%; filter: blur(88px); animation: breathe 16s ease-in-out infinite alternate; transition: background 360ms ease; }
     .g1 { width: 500px; height: 500px; top: -160px; left: -60px; background: var(--light-1); }
     .g2 { width: 450px; height: 450px; top: 40px; right: -120px; background: var(--light-2); animation-delay: -4s; }
@@ -197,9 +247,9 @@
     .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
     .origin-logo {
       width: 30px; height: 30px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-      box-shadow: 0 6px 16px rgba(41, 112, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      display: grid; place-items: center; color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-edge) 100%);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      display: grid; place-items: center; color: var(--on-accent);
     }
     .brand-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
     .brand-tag { font-size: 11px; color: var(--text-muted); }
@@ -210,17 +260,17 @@
       height: 34px; padding: 0 15px; border-radius: 999px;
       background: var(--island-bg); color: var(--island-text);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: inline-flex; align-items: center; gap: 10px;
       font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
       transition: transform 320ms var(--spring-bouncy), box-shadow 220ms ease;
     }
     .atomic-island:hover { transform: scale(1.04); }
     .atomic-island:active { transform: scale(0.94); transition-duration: 85ms; }
-    .pulse-ring { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); position: relative; flex-shrink: 0; }
+    .pulse-ring { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; flex-shrink: 0; }
     .pulse-ring::after {
       content: ""; position: absolute; inset: -4px; border-radius: 50%;
-      border: 2px solid var(--teal); opacity: 0.45; animation: pulse 2s ease-out infinite;
+      border: 2px solid var(--accent); opacity: 0.45; animation: pulse 2s ease-out infinite;
     }
     @keyframes pulse { 0% { transform: scale(0.75); opacity: 0.65; } 100% { transform: scale(1.65); opacity: 0; } }
 
@@ -247,7 +297,7 @@
       color: var(--text-secondary); font-family: inherit; font-size: 11px; font-weight: 500;
       cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 240ms var(--spring-bouncy);
     }
-    .theme-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(41, 112, 255, 0.34); }
+    .theme-btn.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 34%, transparent); }
     .theme-btn:active { transform: scale(0.92); }
 
     .win-controls { display: flex; align-items: center; gap: 4px; }
@@ -257,16 +307,16 @@
       transition: background 150ms ease, color 150ms ease, transform 240ms var(--spring-bouncy);
     }
     .win-btn:hover { background: var(--card-hover); color: var(--text-primary); }
-    .win-btn.close:hover { background: var(--coral); color: #fff; }
+    .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
     .win-btn:active { transform: scale(0.88); }
 
     /* 主工作区 */
     .workspace {
       flex: 1; overflow-y: auto; padding: 6px 24px 92px;
-      scrollbar-width: thin; scrollbar-color: rgba(130, 145, 170, 0.30) transparent;
+      scrollbar-width: thin; scrollbar-color: rgba(128, 128, 128, 0.30) transparent;
     }
     .workspace::-webkit-scrollbar { width: 6px; }
-    .workspace::-webkit-scrollbar-thumb { background: rgba(130, 145, 170, 0.28); border-radius: 999px; }
+    .workspace::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.28); border-radius: 999px; }
 
     .view { display: none; }
     .view.active { display: block; animation: viewIn 320ms var(--spring-fluid); }
@@ -287,7 +337,7 @@
       color: var(--text-secondary); font-family: inherit; font-size: 12px; font-weight: 500;
       cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 240ms var(--spring-bouncy);
     }
-    .mat-btn.active { background: var(--pill-active); color: var(--accent); font-weight: 600; box-shadow: 0 4px 12px rgba(31, 56, 100, 0.12); }
+    .mat-btn.active { background: var(--pill-active); color: var(--accent); font-weight: 600; box-shadow: 0 4px 12px rgba(20, 20, 20, 0.12); }
 
     /* 原子网格与 Dynamic Glow 实时交互光晕 */
     .atomic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
@@ -310,12 +360,13 @@
       background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), var(--glow-color), transparent 64%);
       opacity: 0; transition: opacity 220ms ease;
     }
+    .atomic-card::before, .atomic-card::after { z-index: -1; }
     .atomic-card:hover::before { opacity: 1; }
 
     /* 可选 Glint 视角微光（默认关闭，开启后极克制斜向光泽掠过） */
     [data-glint="on"] .atomic-card::after {
       content: ""; position: absolute; inset: -40%; pointer-events: none;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, rgba(165, 210, 255, 0.12) 54%, transparent 62%);
+      background: linear-gradient(115deg, transparent 42%, var(--sheen) 50%, color-mix(in srgb, var(--accent) 12%, transparent) 54%, transparent 62%);
       transform: translateX(var(--glint-x, -30%)) rotate(8deg);
       transition: transform 280ms ease-out, opacity 240ms ease;
       opacity: 0;
@@ -345,11 +396,7 @@
     .wiggle-hit { animation: wiggleSoft 420ms var(--spring-bouncy); }
 
     .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; position: relative; z-index: 1; }
-    .icon-badge { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; }
-    .badge-blue { background: var(--accent-soft); color: var(--accent); }
-    .badge-teal { background: rgba(20, 184, 166, 0.14); color: var(--teal); }
-    .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
-    .badge-coral { background: rgba(242, 85, 90, 0.14); color: var(--coral); }
+    .icon-badge { color: var(--accent); background: var(--accent-soft); width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; }
     .expand-hint { font-size: 11px; color: var(--text-muted); padding: 4px 10px; border-radius: 999px; background: var(--card-subtle); }
 
     .big-num { font-size: 36px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; position: relative; z-index: 1; }
@@ -366,8 +413,8 @@
     }
     .o-btn:active { transform: scale(0.935); transition-duration: 85ms; }
     .o-btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-      color: #fff; box-shadow: 0 8px 20px -4px rgba(41, 112, 255, 0.42);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-edge) 100%);
+      color: var(--on-accent); box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--accent) 42%, transparent);
     }
     .o-btn-primary:hover { transform: translateY(-1px) scale(1.02); }
     .o-btn-soft { background: var(--card-subtle); color: var(--text-primary); }
@@ -381,18 +428,18 @@
     }
     .capsule-fill {
       position: absolute; inset: 0 auto 0 0; width: 72%; border-radius: 16px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-edge) 100%);
       transition: width 90ms ease-out; pointer-events: none;
     }
     .capsule-slider.dragging .capsule-fill { transition: none; }
     .capsule-slider span { position: relative; z-index: 1; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .capsule-slider .cap-title { color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
-    .capsule-slider .cap-val { background: var(--card-strong); color: var(--text-primary); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; }
+    .capsule-slider .cap-title { color: var(--text-primary); background: var(--surface-solid); padding: 3px 9px; border-radius: 999px; }
+    .capsule-slider .cap-val { background: var(--surface-solid); color: var(--text-primary); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; }
 
     /* Q 弹开关 */
     .o-switch {
       width: 48px; height: 28px; border-radius: 999px; border: none; padding: 3px;
-      background: rgba(130, 145, 170, 0.28); cursor: pointer; transition: background 240ms ease; position: relative; z-index: 1;
+      background: rgba(128, 128, 128, 0.28); cursor: pointer; transition: background 240ms ease; position: relative; z-index: 1;
     }
     .o-switch[aria-checked="true"] { background: var(--accent); }
     .o-switch .dot {
@@ -413,7 +460,7 @@
     .wb-slot:hover { transform: translateX(3px); }
     .wb-slot.active {
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      box-shadow: 0 12px 30px -8px rgba(41, 112, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
     .wb-stage {
       min-height: 360px; border-radius: 26px; padding: 22px;
@@ -423,7 +470,7 @@
     .reader-box {
       margin-top: 12px; padding: 18px 20px; border-radius: 18px; background: var(--card-subtle);
       font-size: 13.5px; line-height: 1.75; color: var(--text-secondary);
-      transition: max-width 320ms var(--spring-smooth), font-size 220ms ease, line-height 220ms ease;
+      transition: max-width 320ms var(--spring-fluid), font-size 220ms ease, line-height 220ms ease;
     }
     .reader-box.ai-reader {
       max-width: 540px; font-size: 15px; line-height: 1.9; color: var(--text-primary);
@@ -432,15 +479,15 @@
 
     /* FLIP 原位展开详情浮层 */
     .detail-backdrop {
-      position: absolute; inset: 0; background: rgba(10, 14, 24, 0.24); backdrop-filter: blur(10px);
+      position: absolute; inset: 0; background: rgba(20, 20, 20, 0.24); backdrop-filter: blur(10px);
       opacity: 0; pointer-events: none; transition: opacity 260ms ease; z-index: 45;
     }
     .detail-backdrop.open { opacity: 1; pointer-events: auto; }
     .detail-sheet {
       position: absolute; left: 50%; top: 50%; width: min(560px, calc(100% - 48px));
-      padding: 26px; border-radius: 30px; background: var(--card-strong);
+      padding: 26px; border-radius: 30px; background: var(--surface-solid);
       border: 1px solid var(--card-border);
-      box-shadow: 0 36px 86px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 36px 86px rgba(20, 20, 20, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transform-origin: center center; opacity: 0; pointer-events: none; z-index: 50;
     }
     .detail-sheet.open { opacity: 1; pointer-events: auto; }
@@ -455,7 +502,7 @@
     }
     .dock-bubble {
       position: absolute; top: 6px; left: 6px; height: 38px; border-radius: 999px;
-      background: var(--pill-active); box-shadow: 0 6px 18px rgba(31, 56, 100, 0.14);
+      background: var(--pill-active); box-shadow: 0 6px 18px rgba(20, 20, 20, 0.14);
       transition: transform 380ms var(--spring-bouncy), width 320ms var(--spring-atomic);
       pointer-events: none;
     }
@@ -470,6 +517,10 @@
     .dock-tab.active svg { animation: iconHop 360ms var(--spring-bouncy); }
     @keyframes iconHop { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-3px) scale(1.12); } 100% { transform: translateY(0) scale(1); } }
 
+    @media (max-width: 720px) {
+      .titlebar { height: auto; min-height: 86px; grid-template-columns: 1fr auto; gap: 4px; padding-block: 6px; }
+      .atomic-island-wrap { grid-row: 2; grid-column: 1 / -1; }
+    }
     @media (max-width: 920px) {
       .atomic-grid { grid-template-columns: repeat(2, 1fr); }
       .workbench-layout { grid-template-columns: 1fr; }
@@ -560,11 +611,20 @@
           </div>
         </div>
 
+        <div class="palette-bar" role="group" aria-label="界面配色">
+          <span aria-hidden="true">界面配色</span>
+          <div class="palette-options">
+            <button class="palette-choice" type="button" data-set-palette="mist" aria-pressed="true">静海雾蓝</button>
+            <button class="palette-choice" type="button" data-set-palette="oat" aria-pressed="false">暖纸燕麦</button>
+            <button class="palette-choice" type="button" data-set-palette="graphite" aria-pressed="false">静谧石墨</button>
+          </div>
+        </div>
+
         <div class="atomic-grid">
           <!-- 2×1 主原子卡：专注计时 -->
           <article class="atomic-card span-2 expandable glow-card" data-detail-title="专注原子时钟（FLIP 原位放大）" data-detail-desc="支持一键启动倒计时、桌面迷你悬浮与自然光影提醒。点击窗口外部或按 Esc 键，卡片会沿原路丝滑弹回原网格位置。">
             <div class="card-top">
-              <div class="icon-badge badge-blue">
+              <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>
               </div>
               <span class="expand-hint">点击原位展开</span>
@@ -578,7 +638,7 @@
           <!-- 1×1 原子卡：一键整理 -->
           <article class="atomic-card expandable glow-card" data-detail-title="智能桌面整理与隐私活动日志" data-detail-desc="自动把图片、安装包、文档归类到规范目录；每次 AI 或批量整理都会写入大白话中文活动日志并支持一键撤销，绝不私自误删个人文件。">
             <div class="card-top">
-              <div class="icon-badge badge-teal">
+              <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
               </div>
               <span class="expand-hint">点击展开</span>
@@ -592,7 +652,7 @@
           <!-- 1×1 原子卡：可选趣味风味开关（Glint & Wiggle） -->
           <article class="atomic-card glow-card" id="flavorCard">
             <div class="card-top">
-              <div class="icon-badge badge-amber">
+              <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
               </div>
               <button class="o-switch" role="switch" aria-checked="false" type="button" id="glintSwitch"><span class="dot"></span></button>
@@ -611,9 +671,9 @@
                 <div class="card-desc">还原 OriginOS 7 系统级厚胶囊滑块，指哪跟哪、饱满圆润</div>
               </div>
             </div>
-            <div class="capsule-slider" id="capsuleSlider" role="slider" aria-valuemin="15" aria-valuemax="100" aria-valuenow="72" tabindex="0">
+            <div class="capsule-slider" id="capsuleSlider" role="slider" aria-labelledby="capsuleLabel" aria-valuemin="15" aria-valuemax="100" aria-valuenow="72" tabindex="0">
               <div class="capsule-fill" id="capsuleFill"></div>
-              <span class="cap-title">环境光影呼吸强度</span>
+              <span class="cap-title" id="capsuleLabel">环境光影呼吸强度</span>
               <span class="cap-val" id="capsuleVal">72%</span>
             </div>
           </article>
@@ -621,7 +681,7 @@
           <!-- 2×1 离线打包状态卡 -->
           <article class="atomic-card span-2 expandable glow-card" data-detail-title="新电脑开箱即用标准" data-detail-desc="默认交付离线一键安装版 Setup.exe，内置全部字体、图标与运行环境。断网状态的新 Windows 电脑安装完直接双击就能打开，绝不弹窗提示下载运行库。">
             <div class="card-top">
-              <div class="icon-badge badge-coral">
+              <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </div>
               <span class="expand-hint">点击展开说明</span>
@@ -631,7 +691,7 @@
                 <div class="card-label">离线 Setup.exe 交付标准</div>
                 <div class="card-desc">零额外下载 · 可选安装路径 · 控制面板干净卸载</div>
               </div>
-              <span style="font-size: 13px; font-weight: 600; color: var(--teal); white-space: nowrap;">100% 离线</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap;">100% 离线</span>
             </div>
           </article>
         </div>
@@ -763,6 +823,21 @@
 
   <script>
     const root = document.documentElement;
+    function switchColors(setting, value) {
+      if (root.dataset[setting] === value) return;
+      root.classList.add("switching-colors");
+      root.dataset[setting] = value;
+      // 先让新配色同时生效，再恢复控件原有的悬停与按压过渡。
+      void root.offsetWidth;
+      root.classList.remove("switching-colors");
+    }
+    const paletteButtons = document.querySelectorAll("[data-set-palette]");
+    paletteButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        switchColors("palette", button.dataset.setPalette);
+        paletteButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.setPalette === root.dataset.palette)));
+      });
+    });
     const islandBtn = document.getElementById("islandBtn");
     const islandDrawer = document.getElementById("islandDrawer");
     const islandLabel = document.getElementById("islandLabel");
@@ -842,7 +917,7 @@
     document.querySelectorAll("[data-theme-set]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const theme = btn.dataset.themeSet;
-        root.setAttribute("data-theme", theme);
+        switchColors("theme", theme);
         document.querySelectorAll("[data-theme-set]").forEach((b) => b.classList.toggle("active", b === btn));
         const names = { light: "晨光通透主题", dark: "深空柔光主题", eyecare: "夜间护眼 4.0（暗部清晰防刺眼）" };
         sayIsland("已切换：" + names[theme]);
@@ -983,7 +1058,7 @@
         showTpl: true,
         tpls: {
           points: "• <strong>三档动态半透明材质</strong>：支持 Realistic（拟真）、Natural（自然）与 Soft（柔和磨砂）实时切换，兼顾空气感与长文护眼。<br />• <strong>Dynamic Glow 光随手走</strong>：指针划过原子卡片与点击瞬间泛起克制柔光，杜绝刺眼霓虹。<br />• <strong>无缝打断物理动效</strong>：快速切换干脆利落，慢速拖动阻尼温润，动画中途反向操作绝不瞬移。",
-          actions: "1. 确认目标桌面工具是否需要 AI 阅读或摘要模块（按需加载）<br />2. 默认启用 Natural 材质 + 夜间护眼 4.0 选项<br />3. 打包输出离线 Setup.exe 到 release/ 并断网新机实测",
+          actions: "1. 确认目标桌面工具是否需要 AI 阅读或摘要模块（按需加载）<br />2. 默认启用 Natural 材质 + 夜间护眼 4.0 选项<br />3. 打包输出离线 Setup.exe 到 release/v1.0.0/ 并断网新机实测",
           log: "17:42 · 已读取项目风格手册（只读）· 正常<br />17:45 · 已对比三档材质文字对比度（≥ 4.5:1）· 通过<br />17:48 · 零外部字体外链核验 · 通过"
         }
       },
@@ -997,7 +1072,7 @@
         title: "代理隐私活动日志（Agent Privacy Activity Logs）",
         sub: "所有 AI 自动操作透明留痕，零基础用户随时可查、可一键撤销",
         showTpl: false,
-        html: "• <strong>17:30:12</strong> — 读取 <code>Documents/会议纪要.pdf</code>（只读摘要）· 已完成<br />• <strong>17:36:04</strong> — 生成整理预览清单（未改动磁盘文件）· 等待确认<br />• <strong>17:40:22</strong> — 创建 Git 安全存档 <code>style: 升级 OriginOS 7 光影材质</code> · 可随时回退"
+        html: "• <strong>17:30:12</strong> — 读取 <code>Documents/会议纪要.pdf</code>（只读摘要）· 已完成<br />• <strong>17:36:04</strong> — 生成整理预览清单（未改动磁盘文件）· 等待确认<br />• <strong>17:40:22</strong> — 创建 Git 安全存档 <code>优化: 升级 OriginOS 7 光影材质</code> · 可随时回退"
       }
     };
 

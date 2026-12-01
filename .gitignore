@@ -9,3 +9,6 @@ desktop.ini
 __pycache__/
 *.py[cod]
 .venv/
+
+# 安装包按版本放在本机，发行附件上传到 GitHub Releases
+/release/
