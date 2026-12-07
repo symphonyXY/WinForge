@@ -1,536 +1,576 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="mist" data-layout="sidebar">
+<html lang="zh-CN" data-theme="light" data-palette="mist" data-layout="sidebar" data-cursor-fx="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WinForge 审美样板间 · Apple OS 27 全生态液态玻璃</title>
   <style>
     /* =========================================================================
-       Apple OS 27 全生态液态玻璃设计令牌（离线零外链，1:1 质感基准）
-       覆盖：macOS 27 通边侧栏/统一工具栏 · iOS 27 无级液态玻璃 ·
-            watchOS 27 Smart Stack · visionOS 27 三分区控制中心与悬停展开
+       Apple OS 27 全生态液态玻璃 · 旗舰离线样板间（零外链、零 Emoji）
+       底层哲学：Apple HIG（内容优先 · 减法克制 · 同心圆角 · 禁止玻璃叠玻璃）
+       三大重点：光学液态玻璃折射亮边 · 真实可打断二阶弹簧 · 指针磁吸与追光
        ========================================================================= */
     :root {
       --font-sans: "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-      --spring-snappy: cubic-bezier(0.32, 1.18, 0.42, 1);
-      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-press: cubic-bezier(0.2, 0, 0, 1);
 
-      /* 连续液态玻璃变量（由滑块 0..100 驱动：Ultraclear ↔ Standard ↔ Fully Tinted） */
-      --glass-alpha: 0.63;
-      --glass-strong-alpha: 0.77;
-      --glass-blur: 23px;
+      /* 无级液态玻璃变量（0% Clear ↔ 50% Regular ↔ 100% Tinted） */
+      --glass-alpha: 0.62;
+      --glass-strong-alpha: 0.78;
+      --glass-blur: 22px;
       --glass-sat: 180%;
+      --rim-boost: 0.56;
 
       --glass-bg: color-mix(in srgb, var(--surface-solid) calc(var(--glass-alpha) * 100%), transparent);
       --glass-strong: color-mix(in srgb, var(--surface-solid) calc(var(--glass-strong-alpha) * 100%), transparent);
-      --glass-outer-stroke: var(--hover);
       --glass-specular: inset 0 1px 0 var(--rim), inset 0 -1px 0 var(--sheen), inset 0 0 0 1px var(--sheen);
-      --glass-shadow: 0 14px 36px -10px rgb(0 0 0 / 14%), 0 2px 8px rgb(0 0 0 / 5%);
-      --surface-subtle: var(--subtle);
-      --surface-hover: var(--hover);
+      --glass-shadow: 0 14px 36px -10px rgb(0 0 0 / 13%), 0 2px 8px rgb(0 0 0 / 5%);
       --pill-indicator: var(--surface-solid);
-      --pill-indicator-shadow: 0 4px 14px rgb(0 0 0 / 10%), inset 0 1px 0 var(--rim);
+      --pill-indicator-shadow: 0 5px 16px -3px rgb(0 0 0 / 13%), inset 0 1px 0 var(--rim-hot);
       --keycap-bg: linear-gradient(var(--surface-solid), var(--window-bg));
-      --keycap-border: var(--hover);
       --keycap-shadow: 0 2px 0 var(--hover), inset 0 1px 0 var(--rim);
-      --island-border: rgb(255 255 255 / 14%);
+      --island-border: rgb(255 255 255 / 15%);
     }
     :root:not([data-theme="light"]) {
-      --glass-shadow: 0 20px 46px -10px rgb(0 0 0 / 58%), 0 2px 10px rgb(0 0 0 / 32%);
+      --glass-shadow: 0 22px 48px -12px rgb(0 0 0 / 56%), 0 2px 10px rgb(0 0 0 / 30%);
+      --pill-indicator-shadow: 0 6px 18px -2px rgb(0 0 0 / 48%), inset 0 1px 0 var(--rim-hot);
     }
-    /* 三套配色与两种材质共用同一份色表，见 references/color-palettes.md。 */
+
+    /* 三套低饱和配色 × 三种明暗外观（完整沿用 references/color-palettes.md 九组 sRGB） */
     [data-palette="mist"][data-theme="light"] {
-      --window-bg: #E7EDF1;
-      --surface-solid: #F6F9FB;
-      --ambient: #B6C8D5;
-      --highlight: #E3EDF4;
-      --text-primary: #202E39;
-      --text-secondary: #404F5A;
-      --accent: #34556D;
-      --on-accent: #F9FBFC;
+      --window-bg: #E7EDF1; --surface-solid: #F6F9FB; --ambient: #B6C8D5; --highlight: #E3EDF4;
+      --text-primary: #202E39; --text-secondary: #404F5A; --accent: #34556D; --on-accent: #F9FBFC;
     }
-
     [data-palette="mist"][data-theme="dark"] {
-      --window-bg: #161E25;
-      --surface-solid: #232D36;
-      --ambient: #394A58;
-      --highlight: #8198A8;
-      --text-primary: #E3EAF0;
-      --text-secondary: #C1CDD6;
-      --accent: #B8CDDD;
-      --on-accent: #182631;
+      --window-bg: #161E25; --surface-solid: #232D36; --ambient: #394A58; --highlight: #8198A8;
+      --text-primary: #E3EAF0; --text-secondary: #C1CDD6; --accent: #B8CDDD; --on-accent: #182631;
     }
-
     [data-palette="mist"][data-theme="eyecare"] {
-      --window-bg: #181D21;
-      --surface-solid: #252B30;
-      --ambient: #303A41;
-      --highlight: #677984;
-      --text-primary: #D6DCDD;
-      --text-secondary: #B7C1C5;
-      --accent: #ABBFCB;
-      --on-accent: #1C282E;
+      --window-bg: #181D21; --surface-solid: #252B30; --ambient: #303A41; --highlight: #677984;
+      --text-primary: #D6DCDD; --text-secondary: #B7C1C5; --accent: #ABBFCB; --on-accent: #1C282E;
     }
-
     [data-palette="oat"][data-theme="light"] {
-      --window-bg: #F0ECE6;
-      --surface-solid: #FBF8F3;
-      --ambient: #D4C7B8;
-      --highlight: #F4ECE1;
-      --text-primary: #302B27;
-      --text-secondary: #53483E;
-      --accent: #625143;
-      --on-accent: #FCFAF6;
+      --window-bg: #F0ECE6; --surface-solid: #FBF8F3; --ambient: #D4C7B8; --highlight: #F4ECE1;
+      --text-primary: #302B27; --text-secondary: #53483E; --accent: #625143; --on-accent: #FCFAF6;
     }
-
     [data-palette="oat"][data-theme="dark"] {
-      --window-bg: #211E1B;
-      --surface-solid: #312C28;
-      --ambient: #4C433B;
-      --highlight: #A99B8E;
-      --text-primary: #EFE8E0;
-      --text-secondary: #D3C7BC;
-      --accent: #D5C4B4;
-      --on-accent: #2C241E;
+      --window-bg: #211E1B; --surface-solid: #312C28; --ambient: #4C433B; --highlight: #A99B8E;
+      --text-primary: #EFE8E0; --text-secondary: #D3C7BC; --accent: #D5C4B4; --on-accent: #2C241E;
     }
-
     [data-palette="oat"][data-theme="eyecare"] {
-      --window-bg: #201D1A;
-      --surface-solid: #2B2724;
-      --ambient: #38322D;
-      --highlight: #817468;
-      --text-primary: #DFD8CF;
-      --text-secondary: #BFB5AA;
-      --accent: #C3B4A6;
-      --on-accent: #29221D;
+      --window-bg: #201D1A; --surface-solid: #2B2724; --ambient: #38322D; --highlight: #817468;
+      --text-primary: #DFD8CF; --text-secondary: #BFB5AA; --accent: #C3B4A6; --on-accent: #29221D;
     }
-
     [data-palette="graphite"][data-theme="light"] {
-      --window-bg: #ECECEC;
-      --surface-solid: #FAFAFA;
-      --ambient: #C4C4C4;
-      --highlight: #ECECEC;
-      --text-primary: #272727;
-      --text-secondary: #494949;
-      --accent: #494949;
-      --on-accent: #FAFAFA;
+      --window-bg: #ECECEC; --surface-solid: #FAFAFA; --ambient: #C4C4C4; --highlight: #ECECEC;
+      --text-primary: #272727; --text-secondary: #494949; --accent: #494949; --on-accent: #FAFAFA;
     }
-
     [data-palette="graphite"][data-theme="dark"] {
-      --window-bg: #1A1A1A;
-      --surface-solid: #2C2C2C;
-      --ambient: #444444;
-      --highlight: #989898;
-      --text-primary: #EAEAEA;
-      --text-secondary: #CBCBCB;
-      --accent: #CCCCCC;
-      --on-accent: #222222;
+      --window-bg: #1A1A1A; --surface-solid: #2C2C2C; --ambient: #444444; --highlight: #989898;
+      --text-primary: #EAEAEA; --text-secondary: #CBCBCB; --accent: #CCCCCC; --on-accent: #222222;
     }
-
     [data-palette="graphite"][data-theme="eyecare"] {
-      --window-bg: #1C1C1C;
-      --surface-solid: #272727;
-      --ambient: #303030;
-      --highlight: #727272;
-      --text-primary: #DADADA;
-      --text-secondary: #BABABA;
-      --accent: #B9B9B9;
-      --on-accent: #202020;
+      --window-bg: #1C1C1C; --surface-solid: #272727; --ambient: #303030; --highlight: #727272;
+      --text-primary: #DADADA; --text-secondary: #BABABA; --accent: #B9B9B9; --on-accent: #202020;
     }
 
     :root {
       color-scheme: light;
       --text-muted: var(--text-secondary);
-      --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-      --accent-edge: color-mix(in srgb, var(--accent) 94%, var(--on-accent));
-      --stage-bg: color-mix(in srgb, var(--window-bg) 78%, var(--ambient));
-      --light-1: var(--ambient);
-      --light-2: color-mix(in srgb, var(--ambient) 68%, transparent);
-      --light-3: color-mix(in srgb, var(--highlight) 56%, transparent);
-      --subtle: color-mix(in srgb, var(--text-primary) 4%, transparent);
-      --hover: color-mix(in srgb, var(--text-primary) 8%, transparent);
-      --rim: color-mix(in srgb, var(--highlight) 80%, white);
-      --sheen: color-mix(in srgb, var(--highlight) 34%, transparent);
-      --island-bg: #242424;
-      --island-text: #F1F1F1;
-      --island-muted: #C6C6C6;
-      --window-border: var(--subtle);
-      --window-shadow: 0 32px 86px -20px rgb(0 0 0 / 22%), 0 4px 18px rgb(0 0 0 / 7%);
+      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+      --stage-bg: color-mix(in srgb, var(--window-bg) 76%, var(--ambient));
+      --subtle: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+      --hover: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
+      --rim: color-mix(in srgb, var(--highlight) 78%, white);
+      --rim-hot: color-mix(in srgb, white 92%, var(--highlight));
+      --sheen: color-mix(in srgb, var(--highlight) 32%, transparent);
+      --sheen-hot: color-mix(in srgb, white 58%, var(--highlight));
+      --glow-tint: color-mix(in srgb, var(--accent) 14%, var(--highlight));
+      --island-bg: #1F2328;
+      --island-text: #F2F5F7;
+      --island-muted: #BFC7CE;
+      --window-border: color-mix(in srgb, var(--text-primary) 8%, transparent);
+      --window-shadow: 0 34px 92px -20px rgb(0 0 0 / 22%), 0 4px 18px rgb(0 0 0 / 7%);
     }
     :root:is([data-theme="dark"], [data-theme="eyecare"]) {
       color-scheme: dark;
       --rim: color-mix(in srgb, var(--highlight) 36%, transparent);
-      --sheen: color-mix(in srgb, var(--highlight) 10%, transparent);
-      --island-bg: #161616;
+      --rim-hot: color-mix(in srgb, var(--highlight) 86%, white);
+      --sheen: color-mix(in srgb, var(--highlight) 12%, transparent);
+      --sheen-hot: color-mix(in srgb, var(--highlight) 28%, transparent);
+      --glow-tint: color-mix(in srgb, var(--accent) 22%, transparent);
+      --island-bg: #14171A;
       --window-border: var(--rim);
-      --window-shadow: 0 36px 96px -18px rgb(0 0 0 / 65%);
+      --window-shadow: 0 38px 100px -18px rgb(0 0 0 / 68%);
     }
     [data-theme="eyecare"] {
-      --light-3: color-mix(in srgb, var(--highlight) 20%, transparent);
-      --island-text: #DCDCDC;
-    }
-
-    .palette-bar {
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      margin: 0 0 16px; color: var(--text-secondary); font-size: 12px; font-weight: 600;
-    }
-    .palette-options {
-      display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 16px;
-      background: var(--subtle); border: 1px solid var(--hover);
-    }
-    .palette-choice {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 12px;
-      background: transparent; color: var(--text-secondary); border: 1px solid transparent;
-      font: inherit; cursor: pointer; transition: transform 200ms ease;
-    }
-    .palette-choice::before {
-      content: ""; width: 12px; height: 12px; border-radius: 50%;
-      background: linear-gradient(140deg, var(--sample) 50%, color-mix(in srgb, var(--sample) 45%, white) 51%);
-      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
-    }
-    [data-set-palette="mist"] { --sample: #839CAB; }
-    [data-set-palette="oat"] { --sample: #AA9A89; }
-    [data-set-palette="graphite"] { --sample: #8B8B8B; }
-    .palette-choice:hover { background: var(--hover); }
-    .palette-choice[aria-pressed="true"] {
-      color: var(--text-primary); background: var(--surface-solid); border-color: var(--rim);
-      box-shadow: 0 2px 5px rgb(0 0 0 / 10%), inset 0 -2px 0 var(--accent);
-    }
-    .palette-choice:active { transform: scale(0.96); }
-    button:focus-visible, [role="slider"]:focus-visible, input[type="range"]:focus-visible {
-      outline: 2px solid var(--accent); outline-offset: 2px;
-    }
-    /* 昼夜切换时文字和底色一起落位，避免经过灰字灰底的中间帧。 */
-    .switching-colors, .switching-colors *, .switching-colors *::before, .switching-colors *::after {
-      transition-property: transform, opacity !important;
+      --rim-hot: color-mix(in srgb, var(--highlight) 62%, transparent);
+      --sheen-hot: color-mix(in srgb, var(--highlight) 18%, transparent);
+      --island-text: #DDE2E4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
+    html, body { height: 100%; }
+    body {
       font-family: var(--font-sans);
       color: var(--text-primary);
-      background: var(--stage-bg);
-      -webkit-font-smoothing: antialiased;
-      transition: background 260ms ease, color 220ms ease;
-    }
-    body {
+      background:
+        radial-gradient(960px 620px at 14% 12%, color-mix(in srgb, var(--ambient) 42%, transparent), transparent 62%),
+        radial-gradient(820px 580px at 88% 82%, color-mix(in srgb, var(--highlight) 42%, transparent), transparent 62%),
+        var(--stage-bg);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
 
-    /* Windows 无边框融合主窗口 */
-    .app-window {
+    /* 桌面窗口容器（同心圆角起点：外圆角 26px） */
+    .desktop-window {
       position: relative;
-      width: min(1220px, 100%);
-      height: min(780px, calc(100vh - 40px));
-      border-radius: 24px;
+      width: min(1240px, 100%);
+      height: min(820px, calc(100vh - 40px));
+      border-radius: 26px;
       background: var(--window-bg);
       border: 1px solid var(--window-border);
       box-shadow: var(--window-shadow);
       overflow: hidden;
-      display: flex;
-      isolation: isolate;
-      transition: background 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      transition: grid-template-columns 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-layout="dock"] .desktop-window {
+      grid-template-columns: 0px 1fr;
     }
 
-    /* 背景环境光晕层（独立低功耗合成） */
-    .ambient-layer {
+    /* 底层柔和空间环境光 + 极轻光学折射参考纹（证明玻璃真的在折射，而非死色块） */
+    .ambient-stage {
       position: absolute;
       inset: 0;
-      z-index: -1;
-      overflow: hidden;
       pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
     }
     .ambient-orb {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(86px);
+      border-radius: 999px;
+      filter: blur(68px);
+      opacity: 0.62;
       will-change: transform;
-      animation: drift 18s ease-in-out infinite alternate;
-      transition: background 480ms ease;
     }
-    .orb-1 { width: 480px; height: 480px; top: -150px; left: -90px; background: var(--light-1); }
-    .orb-2 { width: 440px; height: 440px; top: 80px; right: -110px; background: var(--light-2); animation-delay: -5s; }
-    .orb-3 { width: 400px; height: 400px; bottom: -160px; left: 34%; background: var(--light-3); animation-delay: -9s; }
-    @keyframes drift {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to   { transform: translate3d(28px, 18px, 0) scale(1.06); }
+    .orb-1 {
+      width: 440px; height: 440px; left: -90px; top: -80px;
+      background: radial-gradient(circle, var(--ambient), transparent 70%);
+    }
+    .orb-2 {
+      width: 520px; height: 420px; right: -110px; bottom: -120px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, var(--ambient)), transparent 72%);
+    }
+    .orb-3 {
+      width: 340px; height: 340px; left: 38%; top: 28%;
+      background: radial-gradient(circle, var(--highlight), transparent 72%);
+      opacity: 0.45;
+    }
+    /* 随光标极轻慢飘移的全局环境微光 */
+    .ambient-cursor-orb {
+      position: absolute;
+      width: 360px; height: 360px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--glow-tint), transparent 68%);
+      filter: blur(44px);
+      opacity: 0.45;
+      transform: translate3d(-50%, -50%, 0);
+      left: 50%; top: 50%;
+      transition: opacity 320ms ease;
+    }
+    [data-cursor-fx="off"] .ambient-cursor-orb { opacity: 0; }
+    [data-theme="eyecare"] .ambient-orb { opacity: 0.34; }
+    [data-theme="eyecare"] .ambient-cursor-orb { opacity: 0.24; }
+
+    /* =========================================================================
+       光学液态玻璃基础类 + 随光标流转的 1.25px 镜面折射亮边（Angular Specular Rim）
+       ========================================================================= */
+    .glass-rim {
+      position: relative;
+      isolation: isolate;
+    }
+    .glass-rim::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        280px circle at var(--mx, -420px) var(--my, -420px),
+        var(--rim-hot),
+        color-mix(in srgb, var(--rim-hot) 28%, transparent) 44%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 4;
+      opacity: calc(0.45 + var(--rim-boost, 0.55) * 0.55);
+      transition: opacity 240ms ease;
+    }
+    .glass-rim::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx, -420px) var(--my, -420px),
+        var(--sheen-hot),
+        transparent 64%
+      );
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .glass-rim:hover::after { opacity: 0.26; }
+    :root:not([data-theme="light"]) .glass-rim:hover::after { opacity: 0.34; }
+    [data-cursor-fx="off"] .glass-rim::before,
+    [data-cursor-fx="off"] .glass-rim::after { opacity: 0 !important; }
+
+    /* 触摸/点击精确落点微光涟漪 */
+    .tap-ripple {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, var(--rim-hot)), transparent 70%);
+      transform: translate(-50%, -50%) scale(0.15);
+      opacity: 0.65;
+      animation: rippleFade 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 2;
+    }
+    @keyframes rippleFade {
+      to { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
     }
 
-    /* macOS 27 Golden Gate 通边液态玻璃侧边栏（Edge-to-Edge Sidebar） */
+    /* =========================================================================
+       macOS 27 通边液态玻璃侧边栏（Edge-to-Edge Sidebar）
+       ========================================================================= */
     .sidebar {
-      width: 224px;
-      flex-shrink: 0;
-      height: 100%;
-      padding: 16px 12px 14px;
+      position: relative;
+      z-index: 6;
+      height: 100%; min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px 14px;
       background: var(--glass-bg);
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      border-right: 1px solid var(--glass-outer-stroke);
-      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: width 320ms var(--spring-smooth), padding 320ms var(--spring-smooth), opacity 220ms ease, background 180ms ease;
-      z-index: 15;
+      border-right: 1px solid var(--window-border);
+      box-shadow: inset -1px 0 0 var(--sheen), inset 0 1px 0 var(--rim);
+      overflow: hidden;
+      transition: opacity 260ms ease, padding 300ms ease;
     }
     [data-layout="dock"] .sidebar {
-      width: 0;
+      opacity: 0;
       padding-left: 0;
       padding-right: 0;
-      opacity: 0;
-      border-right-color: transparent;
-      overflow: hidden;
       pointer-events: none;
+      border-right-color: transparent;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 6px 14px;
-      user-select: none;
+    .brand-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 8px 14px;
     }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, var(--accent-edge), var(--accent));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 5px 14px color-mix(in srgb, var(--accent) 30%, transparent);
-      display: grid;
-      place-items: center;
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
       color: var(--on-accent);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 38%);
       flex-shrink: 0;
     }
-    .brand-title { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .brand-title { font-size: 13.5px; font-weight: 650; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
 
-    .side-section-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 8px 10px 6px;
-      letter-spacing: 0.02em;
-    }
-    .side-nav { display: flex; flex-direction: column; gap: 3px; }
-    .side-item {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 11px;
-      border: none;
-      background: transparent;
+    .search-trigger {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; height: 34px; padding: 0 10px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hover);
+      background: color-mix(in srgb, var(--surface-solid) 68%, transparent);
       color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      font-family: inherit; font-size: 12.5px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      transition: background 150ms ease, color 150ms ease, transform 200ms var(--spring-snappy);
+      transition: background 140ms ease, border-color 140ms ease;
     }
-    .side-item:hover { background: var(--surface-subtle); color: var(--text-primary); }
-    .side-item.active {
-      background: var(--pill-indicator);
-      color: var(--text-primary);
-      font-weight: 600;
-      box-shadow: var(--pill-indicator-shadow);
-    }
-    .side-item:active { transform: scale(0.97); }
-    .side-pill-tag {
-      margin-left: auto;
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .search-trigger:hover { background: var(--surface-solid); border-color: color-mix(in srgb, var(--accent) 28%, var(--hover)); color: var(--text-primary); }
+    .search-trigger-left { display: flex; align-items: center; gap: 7px; }
 
-    .side-foot {
-      padding: 10px;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--glass-outer-stroke);
-    }
-    .side-foot-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    /* 主窗口右侧壳层 */
-    .main-shell {
+    .side-nav {
+      position: relative;
+      display: flex; flex-direction: column; gap: 3px;
       flex: 1;
-      min-width: 0;
+    }
+    /* 由真实物理弹簧驱动的侧边栏液态选中底板 */
+    .side-indicator {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--pill-indicator);
+      box-shadow: var(--pill-indicator-shadow);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .side-item {
+      position: relative; z-index: 1;
+      height: 36px; padding: 0 11px;
+      border: none; background: transparent;
+      border-radius: 11px;
+      display: flex; align-items: center; gap: 9px;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: color 140ms ease;
+    }
+    .side-item:hover { color: var(--text-primary); }
+    .side-item.active { color: var(--text-primary); font-weight: 600; }
+
+    .side-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
+      border: 1px solid var(--hover);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .side-footer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       右侧主工作舞台（融合顶栏 + Scroll Edge 光学过渡 + 内容区 + 悬浮胶囊）
+       ========================================================================= */
+    .main-shell {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-direction: column;
-      position: relative;
+      height: 100%;
+      min-width: 0; min-height: 0;
     }
 
-    /* 一体化融合顶栏 + macOS 27 统一规范工具条（Uniform Toolbar） */
-    .titlebar {
-      height: 56px;
-      padding: 0 14px 0 18px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      flex-shrink: 0;
+    /* 一体化融合顶栏 + Apple Scroll Edge Effect */
+    .topbar {
       position: relative;
       z-index: 20;
-    }
-    .toolbar-left {
+      height: 52px;
+      padding: 0 12px 0 18px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
     }
-    .tool-icon-btn {
-      height: 32px;
-      padding: 0 11px;
+    .topbar.scrolled {
+      background: color-mix(in srgb, var(--surface-solid) calc(var(--glass-alpha) * 86%), transparent);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: 0 10px 24px -14px rgb(0 0 0 / 18%), inset 0 -1px 0 var(--hover);
+    }
+    .topbar-left, .topbar-right {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .tb-btn {
+      height: 32px; padding: 0 11px;
       border-radius: 999px;
-      border: 1px solid var(--glass-outer-stroke);
+      border: 1px solid var(--hover);
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(var(--glass-sat));
-      box-shadow: var(--glass-specular);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      box-shadow: inset 0 1px 0 var(--rim);
       color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
       cursor: pointer;
-      transition: transform 220ms var(--spring-snappy), background 150ms ease;
+      white-space: nowrap;
+      will-change: transform;
+      transition: background 140ms ease, border-color 140ms ease;
     }
-    .tool-icon-btn:hover { background: var(--glass-strong); }
-    .tool-icon-btn:active { transform: scale(0.95); }
+    .tb-btn:hover { background: var(--surface-solid); border-color: color-mix(in srgb, var(--accent) 26%, var(--hover)); }
+    .tb-btn.active {
+      background: var(--accent); color: var(--on-accent);
+      border-color: transparent;
+    }
 
-    /* 居中灵动岛状态胶囊 */
-    .dynamic-pill-wrap { position: relative; display: flex; justify-content: center; }
-    .dynamic-pill {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      height: 32px;
-      padding: 0 14px;
+    .theme-seg {
+      display: inline-flex; padding: 3px; gap: 2px;
       border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--hover);
+    }
+    .theme-seg button {
+      height: 24px; padding: 0 9px;
+      border-radius: 999px; border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit; font-size: 11.5px; font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .theme-seg button.active {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+    }
+
+    /* 精修 Windows 右上角窗口控制键 */
+    .win-controls { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+    .win-btn {
+      width: 32px; height: 28px; border-radius: 8px; border: none;
+      background: transparent; color: var(--text-secondary);
+      display: grid; place-items: center;
+      cursor: pointer;
+      will-change: transform;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .win-btn:hover { background: var(--hover); color: var(--text-primary); }
+    .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
+
+    /* =========================================================================
+       灵动岛胶囊（Dynamic Pill + 可打断物理弹簧 Morphing 展开）
+       ========================================================================= */
+    .island-anchor {
+      position: absolute;
+      left: 50%; top: 10px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .island-pill {
+      height: 32px; padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--island-border);
       background: var(--island-bg);
       color: var(--island-text);
-      border: 1px solid var(--island-border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(18px);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px;
       cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition: transform 260ms var(--spring-snappy), box-shadow 220ms ease;
-      user-select: none;
+      box-shadow: 0 10px 26px -6px rgb(0 0 0 / 34%), inset 0 1px 0 rgb(255 255 255 / 16%);
+      will-change: transform;
     }
-    .dynamic-pill:hover { transform: scale(1.03); }
-    .dynamic-pill:active { transform: scale(0.96); transition-duration: 75ms; }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%;
+    .island-dot {
+      width: 7px; height: 7px; border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
-      flex-shrink: 0;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
     }
-
     .island-popover {
       position: absolute;
-      top: 42px;
-      left: 50%;
-      width: 320px;
-      padding: 16px;
+      top: 40px;
+      width: 328px;
+      padding: 15px 16px;
       border-radius: 22px;
       background: var(--island-bg);
       color: var(--island-text);
       border: 1px solid var(--island-border);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(28px) saturate(180%);
-      transform: translateX(-50%) scale(0.86) translateY(-8px);
+      box-shadow: 0 26px 56px -12px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 16%);
       transform-origin: top center;
-      opacity: 0;
       pointer-events: none;
-      transition: transform 320ms var(--spring-snappy), opacity 200ms ease;
-      z-index: 40;
+      opacity: 0;
+      will-change: transform, opacity;
     }
-    .island-popover.open { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; pointer-events: auto; }
-    .island-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .island-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin: 10px 0 14px; }
-    .island-bar-fill { height: 100%; width: 76%; border-radius: 999px; background: linear-gradient(90deg, var(--ambient), var(--highlight)); transition: width 360ms var(--spring-smooth); }
-    .island-actions { display: flex; gap: 8px; }
-    .island-btn {
-      flex: 1; height: 32px; border: none; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12); color: var(--island-text);
-      font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
-      transition: background 140ms ease, transform 200ms var(--spring-snappy);
+    .island-popover.interactive { pointer-events: auto; }
+    .island-bar {
+      height: 6px; border-radius: 999px;
+      background: rgb(255 255 255 / 12%);
+      overflow: hidden; margin: 10px 0 12px;
     }
-    .island-btn:hover { background: rgba(255, 255, 255, 0.20); }
-    .island-btn:active { transform: scale(0.95); }
-    .island-btn.primary { background: var(--accent); color: var(--on-accent); }
+    .island-bar-fill {
+      height: 100%; width: 76%; border-radius: 999px;
+      background: var(--accent);
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    /* 顶栏右侧 */
-    .titlebar-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .top-chip-group {
-      display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px;
-      background: var(--glass-bg); border: 1px solid var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular); backdrop-filter: blur(16px);
-    }
-    .chip-btn {
-      height: 26px; padding: 0 10px; border-radius: 999px; border: none; background: transparent;
-      color: var(--text-secondary); font-family: inherit; font-size: 11.5px; font-weight: 500;
-      cursor: pointer; transition: background 150ms ease, color 150ms ease, transform 200ms var(--spring-snappy);
-    }
-    .chip-btn:hover { color: var(--text-primary); }
-    .chip-btn.active { background: var(--pill-indicator); color: var(--text-primary); box-shadow: var(--pill-indicator-shadow); }
-    .chip-btn:active { transform: scale(0.95); }
-
-    .win-controls { display: flex; align-items: center; gap: 4px; padding-left: 6px; border-left: 1px solid var(--glass-outer-stroke); }
-    .win-btn {
-      width: 32px; height: 28px; border: none; border-radius: 8px; background: transparent;
-      color: var(--text-secondary); display: grid; place-items: center; cursor: pointer;
-      transition: background 140ms ease, color 140ms ease, transform 180ms var(--spring-snappy);
-    }
-    .win-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
-    .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
-    .win-btn:active { transform: scale(0.92); }
-
-    /* 主工作区 */
-    .workspace {
+    /* =========================================================================
+       主滚动内容区（极细悬浮滚动条 + Scroll Edge 视觉区隔）
+       ========================================================================= */
+    .content-scroll {
+      position: relative;
       flex: 1;
       overflow-y: auto;
-      padding: 8px 24px 92px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(128, 128, 128, 0.32) transparent;
+      padding: 14px 24px 86px;
+      scroll-behavior: smooth;
     }
-    .workspace::-webkit-scrollbar { width: 6px; }
-    .workspace::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.30); border-radius: 999px; }
+    .content-scroll::-webkit-scrollbar { width: 6px; }
+    .content-scroll::-webkit-scrollbar-track { background: transparent; }
+    .content-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      border-radius: 999px;
+    }
+    .content-scroll::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--text-primary) 32%, transparent);
+    }
 
-    .page { display: none; animation: pageIn 280ms var(--spring-smooth); }
+    .page { display: none; animation: pageIn 260ms cubic-bezier(0.22, 1, 0.36, 1); }
     .page.active { display: block; }
     @keyframes pageIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.992); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .page-header {
+    .page-head {
       display: flex; align-items: flex-end; justify-content: space-between;
-      margin-bottom: 16px; gap: 16px;
+      gap: 16px; flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .page-header h1 { font-size: 23px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
-    .page-header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+    .page-head h1 {
+      font-size: 23px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.25;
+    }
+    .page-head p {
+      font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 15px; margin-bottom: 15px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 15px; }
+    /* 配色条 */
+    .palette-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .palette-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .palette-options {
+      display: inline-flex; gap: 3px; padding: 3px;
+      border-radius: 999px;
+      background: var(--subtle); border: 1px solid var(--hover);
+    }
+    .palette-btn {
+      height: 28px; padding: 0 11px;
+      border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .palette-btn.active {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 600;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+    }
+    .swatch {
+      width: 10px; height: 10px; border-radius: 999px;
+      border: 1px solid rgb(0 0 0 / 12%);
+    }
 
-    /* Liquid Glass 27 卡片 */
+    /* 栅格与液态玻璃卡片（同心圆角 22px + 内距 18px） */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+
     .glass-card {
       position: relative;
       border-radius: 22px;
@@ -538,865 +578,1012 @@
       background: var(--glass-bg);
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-      border: 1px solid var(--glass-outer-stroke);
+      border: 1px solid var(--window-border);
       box-shadow: var(--glass-specular), var(--glass-shadow);
-      overflow: hidden;
-      transition: transform 280ms var(--spring-smooth), box-shadow 260ms ease, background 180ms ease;
+      will-change: transform;
     }
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      z-index: -1;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 62%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms ease;
+    /* 内容区卡片遵循 Apple Deference：保持干净可读，不和光学玻璃抢戏 */
+    .content-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: var(--glass-strong);
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), 0 10px 28px -12px rgb(0 0 0 / 10%);
+      will-change: transform;
     }
-    .glass-card:hover::before { opacity: 1; }
 
-    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-    .card-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+      position: relative; z-index: 2;
+    }
+    .card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
     .card-badge {
-      font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
-      background: var(--surface-subtle); color: var(--text-secondary); white-space: nowrap;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-desc {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+      position: relative; z-index: 2;
     }
 
-    /* 按钮全状态 */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
-    .btn {
-      position: relative; height: 35px; padding: 0 15px; border-radius: 999px;
-      border: 1px solid transparent; font-family: inherit; font-size: 13px; font-weight: 500;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    /* 光学折射实时校验槽（展示真实液态玻璃与静态毛玻璃的区别） */
+    .refraction-stage {
+      position: relative;
+      margin-top: 12px;
+      border-radius: 14px; /* 同心：22 - 8 */
+      height: 112px;
+      overflow: hidden;
+      border: 1px solid var(--hover);
+      background:
+        repeating-linear-gradient(
+          -28deg,
+          color-mix(in srgb, var(--ambient) 52%, var(--window-bg)) 0px,
+          color-mix(in srgb, var(--ambient) 52%, var(--window-bg)) 18px,
+          color-mix(in srgb, var(--surface-solid) 86%, var(--window-bg)) 18px,
+          color-mix(in srgb, var(--surface-solid) 86%, var(--window-bg)) 36px
+        );
+      display: flex; align-items: center; justify-content: center;
+      cursor: crosshair;
+    }
+    .refraction-lens {
+      position: relative;
+      width: 220px; height: 64px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      box-shadow:
+        inset 0 1.5px 0 var(--rim-hot),
+        inset 0 -1.5px 0 color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 0 12px color-mix(in srgb, var(--highlight) 26%, transparent),
+        0 14px 28px -8px rgb(0 0 0 / 18%);
+      border: 1px solid color-mix(in srgb, var(--rim-hot) 45%, transparent);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 12.5px; font-weight: 600; color: var(--text-primary);
+      will-change: transform;
       user-select: none;
-      transition: transform 240ms var(--spring-snappy), background 150ms ease, box-shadow 180ms ease;
     }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .btn:active:not(:disabled) { transform: scale(0.962); transition-duration: 75ms; transition-timing-function: var(--ease-press); }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(180deg, var(--accent-edge) 0%, var(--accent) 100%);
-      color: var(--on-accent);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px -4px color-mix(in srgb, var(--accent) 42%, transparent);
-    }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-0.5px); filter: brightness(1.04); }
-    .btn-glass {
-      background: var(--glass-strong); color: var(--text-primary);
-      border-color: var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular), 0 4px 12px rgba(20, 20, 20, 0.06);
-    }
-    .btn-glass:hover:not(:disabled) { transform: translateY(-0.5px); }
-    .btn-tinted { background: var(--accent-soft); color: var(--accent); }
-    .btn-tinted:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 20%, transparent); }
-    .btn-danger { background: var(--accent-soft); color: var(--accent); }
-    .btn-danger:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
-    .spinner {
-      width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent;
-      border-radius: 50%; animation: spin 650ms linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* 分段控制器 */
-    .segmented {
-      position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 4px; border-radius: 14px; background: var(--surface-subtle);
-      border: 1px solid var(--glass-outer-stroke);
+    /* 分段控制器（由真实物理弹簧驱动） */
+    .seg-control {
+      position: relative;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 3px; border-radius: 12px;
+      background: var(--subtle); border: 1px solid var(--hover);
+      margin-top: 12px;
     }
     .seg-indicator {
-      position: absolute; top: 4px; bottom: 4px; left: 4px;
-      width: calc((100% - 8px) / 3); border-radius: 10px;
-      background: var(--pill-indicator); box-shadow: var(--pill-indicator-shadow);
-      transition: transform 300ms var(--spring-snappy); pointer-events: none;
+      position: absolute; left: 3px; top: 3px; bottom: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 9px;
+      background: var(--surface-solid);
+      box-shadow: 0 3px 10px rgb(0 0 0 / 10%), inset 0 1px 0 var(--rim);
+      pointer-events: none;
+      will-change: transform;
     }
     .seg-btn {
-      position: relative; z-index: 1; height: 29px; border: none; background: transparent;
-      color: var(--text-secondary); font-family: inherit; font-size: 12.5px; font-weight: 500;
-      cursor: pointer; transition: color 180ms ease;
+      position: relative; z-index: 1;
+      height: 30px; border: none; background: transparent;
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer;
+      transition: color 140ms ease;
     }
     .seg-btn.active { color: var(--text-primary); font-weight: 600; }
 
-    /* 开关与滑块 */
-    .control-list { display: flex; flex-direction: column; gap: 10px; }
-    .control-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 13px; border-radius: 14px; background: var(--surface-subtle);
+    /* iOS 精致滑块（默认 6px 细轨，悬停/拖动增厚至 8px） */
+    .slider-row { margin-top: 12px; position: relative; z-index: 2; }
+    .slider-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-secondary); margin-bottom: 6px;
     }
-    .control-label { font-size: 13px; font-weight: 500; }
-    .control-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .slider-val { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); }
+    input[type="range"].ios-range {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 6px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) var(--pct, 50%), var(--hover) var(--pct, 50%));
+      outline: none; cursor: pointer;
+      transition: height 160ms ease;
+    }
+    input[type="range"].ios-range:hover,
+    input[type="range"].ios-range:active { height: 8px; }
+    input[type="range"].ios-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 20px; height: 20px; border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgb(0 0 0 / 12%);
+      box-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+      transition: transform 140ms ease;
+    }
+    input[type="range"].ios-range:active::-webkit-slider-thumb { transform: scale(1.12); }
 
+    /* 6 态按钮体系（支持磁吸与落点涟漪） */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; position: relative; z-index: 2; }
+    .btn {
+      position: relative; overflow: hidden;
+      height: 36px; padding: 0 16px;
+      border-radius: 999px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer;
+      will-change: transform;
+      transition: filter 140ms ease, background 140ms ease, opacity 140ms ease;
+    }
+    .btn:focus-visible, .tb-btn:focus-visible, .side-item:focus-visible, .dock-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      border: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white), var(--accent));
+      color: var(--on-accent);
+      box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 52%, transparent), inset 0 1px 0 rgb(255 255 255 / 32%);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-glass {
+      border: 1px solid var(--hover);
+      background: var(--glass-strong);
+      color: var(--text-primary);
+      box-shadow: inset 0 1px 0 var(--rim);
+    }
+    .btn-glass:hover { background: var(--surface-solid); }
+    .btn-subtle {
+      border: none; background: var(--accent-soft); color: var(--accent);
+    }
+    .btn-subtle:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
+    .spinner {
+      width: 14px; height: 14px; border-radius: 999px;
+      border: 2px solid currentColor; border-right-color: transparent;
+      animation: spin 640ms linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* iOS 开关（按住横向拉长） */
+    .switch-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; position: relative; z-index: 2; }
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 14px;
+      background: var(--subtle);
+    }
+    .switch-row span { font-size: 13px; font-weight: 500; }
     .ios-switch {
-      position: relative; width: 46px; height: 26px; border-radius: 999px; border: none;
-      background: rgba(128, 128, 128, 0.28); cursor: pointer; padding: 2px;
-      transition: background 220ms ease; flex-shrink: 0;
+      position: relative; width: 46px; height: 26px;
+      border-radius: 999px; border: none;
+      background: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      cursor: pointer; padding: 2px;
+      transition: background 220ms ease;
     }
     .ios-switch[aria-checked="true"] { background: var(--accent); }
-    .ios-switch .thumb {
-      display: block; width: 22px; height: 22px; border-radius: 999px; background: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      transition: transform 280ms var(--spring-snappy), width 140ms ease;
+    .ios-switch::after {
+      content: ""; display: block;
+      width: 22px; height: 22px; border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
+      transition: transform 260ms cubic-bezier(0.32, 1.18, 0.42, 1), width 120ms ease;
     }
-    .ios-switch[aria-checked="true"] .thumb { transform: translateX(20px); }
-    .ios-switch:active .thumb { width: 26px; }
-    .ios-switch[aria-checked="true"]:active .thumb { transform: translateX(16px); }
+    .ios-switch:active::after { width: 26px; }
+    .ios-switch[aria-checked="true"]::after { transform: translateX(20px); }
+    .ios-switch[aria-checked="true"]:active::after { transform: translateX(16px); }
 
-    .slider-wrap { display: flex; flex-direction: column; gap: 8px; padding: 11px 13px; border-radius: 14px; background: var(--surface-subtle); }
-    .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
-    .slider-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
-    .apple-slider {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent) var(--pct, 50%), rgba(128, 128, 128, 0.24) var(--pct, 50%));
-      outline: none; cursor: pointer; transition: height 180ms var(--spring-snappy);
+    /* watchOS Smart Stack（严格防透字重影：非最前层文字 opacity: 0） */
+    .stack-stage {
+      position: relative; height: 162px; margin-top: 12px; cursor: pointer;
     }
-    .apple-slider:hover, .apple-slider:active { height: 8px; }
-    .apple-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.06);
-      transition: transform 200ms var(--spring-snappy);
+    .stack-card {
+      position: absolute; inset: 0 0 20px 0;
+      border-radius: 18px; padding: 16px 18px;
+      background: var(--surface-solid);
+      border: 1px solid var(--window-border);
+      box-shadow: 0 12px 26px -10px rgb(0 0 0 / 16%), inset 0 1px 0 var(--rim);
+      transition: transform 340ms cubic-bezier(0.28, 1.14, 0.36, 1), opacity 240ms ease;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .apple-slider:active::-webkit-slider-thumb { transform: scale(1.14); }
-    .slider-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); }
+    .stack-card-inner { transition: opacity 180ms ease; }
+    .stack-card[data-pos="0"] { transform: translateY(0) scale(1); z-index: 3; opacity: 1; }
+    .stack-card[data-pos="0"] .stack-card-inner { opacity: 1; }
+    .stack-card[data-pos="1"] { transform: translateY(12px) scale(0.95); z-index: 2; opacity: 0.78; }
+    .stack-card[data-pos="1"] .stack-card-inner { opacity: 0; }
+    .stack-card[data-pos="2"] { transform: translateY(22px) scale(0.90); z-index: 1; opacity: 0.52; }
+    .stack-card[data-pos="2"] .stack-card-inner { opacity: 0; }
+
+    /* visionOS 悬停 380ms 聚焦自动展开通知 */
+    .gaze-notice {
+      margin-top: 12px;
+      border-radius: 16px; padding: 12px 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim);
+      transition: box-shadow 260ms ease;
+    }
+    .gaze-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; }
+    .gaze-body {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, margin-top 220ms ease;
+      font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .gaze-notice.expanded .gaze-body { max-height: 120px; opacity: 1; margin-top: 10px; }
 
     /* 物理键帽 */
-    .shortcut-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 13px; border-radius: 14px; background: var(--surface-subtle);
-      cursor: pointer; transition: background 140ms ease, transform 200ms var(--spring-snappy);
-    }
-    .shortcut-item:hover { background: var(--surface-hover); }
-    .shortcut-item:active { transform: scale(0.985); }
-    .keycap-group { display: flex; gap: 5px; }
-    .keycap {
-      min-width: 26px; height: 24px; padding: 0 7px; border-radius: 7px;
-      background: var(--keycap-bg); border: 1px solid var(--keycap-border); box-shadow: var(--keycap-shadow);
-      font-size: 11px; font-weight: 600; color: var(--text-primary); display: inline-grid; place-items: center;
-      transition: transform 90ms ease, box-shadow 90ms ease, color 120ms ease;
-    }
-    .keycap.pressed { transform: translateY(2px) scale(0.95); box-shadow: none; color: var(--accent); border-color: var(--accent); }
-
-    /* watchOS 27 Smart Stack 情景堆叠卡片（后层隐藏文字只留玻璃外框露边，绝不透字重影） */
-    .stack-stage { position: relative; height: 146px; margin-bottom: 30px; }
-    .stack-card {
-      position: absolute; inset: 0; border-radius: 18px; padding: 16px;
-      background: color-mix(in srgb, var(--surface-solid) 88%, var(--glass-strong));
-      border: 1px solid var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular), 0 10px 26px rgba(20, 20, 20, 0.11);
-      display: flex; flex-direction: column; justify-content: space-between;
+    .keycap-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .shortcut-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 11px;
+      border: 1px solid var(--hover); background: var(--subtle);
+      color: var(--text-primary); font-family: inherit; font-size: 12px; font-weight: 500;
       cursor: pointer;
-      transition: transform 340ms var(--spring-snappy), opacity 240ms ease, background 220ms ease, box-shadow 240ms ease;
     }
-    .stack-card > * {
-      transition: opacity 180ms ease, transform 260ms var(--spring-smooth);
+    .keycap {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 6px;
+      border-radius: 6px; font-size: 11px; font-weight: 650;
+      background: var(--keycap-bg);
+      border: 1px solid var(--hover);
+      box-shadow: var(--keycap-shadow);
+      transition: transform 80ms ease, background 120ms ease, color 120ms ease;
     }
-    .stack-card[data-pos="0"] {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-      z-index: 3;
-    }
-    .stack-card[data-pos="0"] > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .stack-card[data-pos="1"] {
-      transform: translateY(12px) scale(0.955);
-      opacity: 0.82;
-      z-index: 2;
-      background: var(--glass-bg);
-      box-shadow: var(--glass-specular), 0 6px 16px rgba(20, 20, 20, 0.08);
-    }
-    .stack-card[data-pos="2"] {
-      transform: translateY(23px) scale(0.91);
-      opacity: 0.52;
-      z-index: 1;
-      background: var(--glass-bg);
-      box-shadow: var(--glass-specular), 0 4px 12px rgba(20, 20, 20, 0.05);
-    }
-    .stack-card[data-pos="1"] > *,
-    .stack-card[data-pos="2"] > * {
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
+    .keycap.pressed {
+      transform: translateY(2px) scale(0.95);
+      background: var(--accent); color: var(--on-accent);
+      box-shadow: none;
     }
 
-    /* watchOS 27 Dynamic App Grid 动态高频网格 */
-    .watch-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: center; padding: 6px 0;
-    }
-    .watch-orb {
-      aspect-ratio: 1; border-radius: 18px; border: 1px solid var(--glass-outer-stroke);
-      background: var(--glass-strong); box-shadow: var(--glass-specular);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      cursor: pointer; color: var(--text-primary); font-family: inherit;
-      transition: transform 260ms var(--spring-snappy), background 160ms ease;
-    }
-    .watch-orb.hot {
-      grid-column: span 2; aspect-ratio: auto; height: 74px; border-radius: 20px;
-      background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 26%, transparent);
-    }
-    .watch-orb:hover { transform: scale(1.05); }
-    .watch-orb:active { transform: scale(0.94); }
-    .watch-orb span { font-size: 11px; font-weight: 600; }
-
-    /* visionOS 27 三分区控制中心 */
-    .vision-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .vision-zone {
-      padding: 14px; border-radius: 18px; background: var(--surface-subtle);
-      border: 1px solid var(--glass-outer-stroke); display: flex; flex-direction: column; gap: 10px;
-    }
-    .zone-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.03em; }
-
-    /* visionOS 27 悬停聚焦自动展开通知（380ms 防误触） */
-    .gaze-notice {
-      border-radius: 16px; padding: 12px 14px;
-      background: var(--glass-strong); border: 1px solid var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular);
-      transition: box-shadow 260ms ease, border-color 220ms ease;
-    }
-    .gaze-notice.expanded { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-    .gaze-extra {
-      max-height: 0; overflow: hidden; opacity: 0;
-      transition: max-height 320ms var(--spring-smooth), opacity 220ms ease, margin-top 240ms ease;
-    }
-    .gaze-notice.expanded .gaze-extra { max-height: 110px; opacity: 1; margin-top: 10px; }
-
-    /* 情景快捷建议胶囊 & Write Anywhere 改写条 */
-    .suggest-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .suggest-chip {
-      height: 30px; padding: 0 12px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-      background: var(--accent-soft); color: var(--accent);
-      font-family: inherit; font-size: 12px; font-weight: 500;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      transition: transform 220ms var(--spring-snappy), background 150ms ease;
-    }
-    .suggest-chip:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); transform: translateY(-1px); }
-    .suggest-chip:active { transform: scale(0.95); }
-
-    /* 底部悬浮液态玻璃导航胶囊（仅在 dock 模式或窄屏显示） */
+    /* 底部悬浮液态导航胶囊（真实物理弹簧 + 速度拉伸） */
     .floating-dock-wrap {
-      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 25;
-      transition: transform 300ms var(--spring-smooth), opacity 220ms ease;
-    }
-    [data-layout="sidebar"] .floating-dock-wrap {
-      opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px);
+      position: absolute;
+      left: 50%; bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: none;
     }
     .floating-dock {
-      position: relative; display: flex; align-items: center; gap: 4px; padding: 6px;
-      border-radius: 999px; background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular), 0 18px 44px -10px rgba(20, 20, 20, 0.24);
+      position: relative;
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: var(--glass-specular), 0 18px 36px -10px rgb(0 0 0 / 22%);
     }
     .dock-indicator {
-      position: absolute; top: 6px; left: 6px; height: 36px; border-radius: 999px;
-      background: var(--pill-indicator); box-shadow: var(--pill-indicator-shadow);
-      transition: transform 340ms var(--spring-snappy), width 300ms var(--spring-snappy);
+      position: absolute; left: 5px; top: 5px; bottom: 5px;
+      border-radius: 999px;
+      background: var(--pill-indicator);
+      box-shadow: var(--pill-indicator-shadow);
       pointer-events: none;
+      will-change: transform, width;
     }
-    .dock-indicator.stretching { transform: translateX(var(--dx, 0px)) scaleX(1.12); }
     .dock-item {
-      position: relative; z-index: 1; height: 36px; padding: 0 15px; border-radius: 999px;
-      border: none; background: transparent; color: var(--text-secondary);
-      font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
-      transition: color 180ms ease, transform 200ms var(--spring-snappy);
+      position: relative; z-index: 1;
+      height: 34px; padding: 0 15px;
+      border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      will-change: transform;
+      transition: color 140ms ease;
     }
     .dock-item.active { color: var(--text-primary); font-weight: 600; }
 
-    /* Ctrl+K Spotlight + Ask AI 命令面板 */
-    .modal-backdrop {
-      position: absolute; inset: 0; background: rgba(20, 20, 20, 0.28); backdrop-filter: blur(6px);
-      display: grid; place-items: start center; padding-top: 86px;
-      opacity: 0; pointer-events: none; transition: opacity 200ms ease; z-index: 50;
+    /* Spotlight Ask AI 命令面板 */
+    .cmd-backdrop {
+      position: absolute; inset: 0; z-index: 60;
+      background: rgb(0 0 0 / 24%);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 96px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 200ms ease;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .cmd-palette {
-      width: min(540px, calc(100% - 32px)); border-radius: 22px; padding: 10px;
+    .cmd-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cmd-box {
+      width: min(540px, calc(100% - 32px));
+      border-radius: 22px;
       background: var(--surface-solid);
-      border: 1px solid var(--glass-outer-stroke);
-      box-shadow: var(--glass-specular), 0 30px 70px rgba(0, 0, 0, 0.34);
-      transform: scale(0.93) translateY(-10px); transition: transform 280ms var(--spring-snappy);
+      border: 1px solid var(--window-border);
+      box-shadow: 0 32px 72px -14px rgb(0 0 0 / 34%), inset 0 1px 0 var(--rim);
+      overflow: hidden;
+      transform: translateY(-10px) scale(0.97);
+      transition: transform 260ms cubic-bezier(0.22, 1.12, 0.36, 1);
     }
-    .modal-backdrop.open .cmd-palette { transform: scale(1) translateY(0); }
-    .cmd-input-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--glass-outer-stroke); }
-    .cmd-input { flex: 1; border: none; background: transparent; color: var(--text-primary); font-family: inherit; font-size: 14px; outline: none; }
-    .cmd-input::placeholder { color: var(--text-muted); opacity: 1; }
-    .cmd-list { padding: 6px 0 2px; display: flex; flex-direction: column; gap: 3px; }
-    .cmd-item {
-      display: flex; align-items: center; justify-content: space-between; padding: 9px 12px;
-      border-radius: 12px; border: none; background: transparent; color: var(--text-primary);
-      font-family: inherit; font-size: 13px; cursor: pointer; text-align: left;
-      transition: background 120ms ease;
+    .cmd-backdrop.open .cmd-box { transform: translateY(0) scale(1); }
+    .cmd-input-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; border-bottom: 1px solid var(--hover);
     }
-    .cmd-item:hover { background: var(--accent-soft); color: var(--accent); }
+    .cmd-input {
+      flex: 1; border: none; outline: none; background: transparent;
+      color: var(--text-primary); font-family: inherit; font-size: 14px;
+    }
+    .cmd-list { padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .cmd-row {
+      width: 100%; padding: 9px 12px; border: none; border-radius: 12px;
+      background: transparent; color: var(--text-primary);
+      font-family: inherit; font-size: 13px; text-align: left;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+    }
+    .cmd-row:hover { background: var(--hover); }
     .cmd-ai-answer {
-      margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface-subtle);
-      font-size: 12.5px; line-height: 1.6; color: var(--text-secondary); display: none;
+      display: none; margin: 4px 10px 10px; padding: 12px 14px;
+      border-radius: 14px; background: var(--accent-soft);
+      font-size: 12.5px; line-height: 1.55; color: var(--text-secondary);
     }
     .cmd-ai-answer.show { display: block; }
 
-    /* 参数表 */
-    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-    .spec-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--glass-outer-stroke); font-size: 12.5px; }
-    .spec-row:last-child { border-bottom: none; }
-    .spec-key { color: var(--text-secondary); }
-    .spec-val { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+    /* 参数表格 */
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+    .spec-table td {
+      padding: 9px 4px; border-bottom: 1px solid var(--hover);
+      color: var(--text-secondary);
+    }
+    .spec-table td:first-child { color: var(--text-primary); font-weight: 600; width: 34%; }
+    .spec-table tr:last-child td { border-bottom: none; }
 
-    @media (max-width: 1120px) {
-      .toolbar-left .tool-icon-btn { padding: 0 8px; }
-      #openCmdTopBtn span { display: none; }
-    }
-    @media (max-width: 720px) {
-      .titlebar { height: auto; min-height: 84px; grid-template-columns: 1fr auto; gap: 4px; padding-block: 6px; }
-      .dynamic-pill-wrap { grid-row: 2; grid-column: 1 / -1; }
-      .page-header { flex-wrap: wrap; }
-    }
-    @media (max-width: 960px) {
-      .grid-2, .grid-3, .vision-zones, .spec-grid { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      [data-layout="sidebar"] .floating-dock-wrap { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-    }
+    /* 尊重系统减少动画偏好 */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 1040px) {
+      .island-anchor { display: none; }
+      .content-scroll { padding-bottom: 108px; }
+    }
+    @media (max-width: 900px) {
+      .desktop-window { grid-template-columns: 0px 1fr; }
+      .sidebar { opacity: 0; pointer-events: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app-window" id="appWindow">
-    <div class="ambient-layer" aria-hidden="true">
+  <div class="desktop-window" id="desktopWindow">
+    <!-- 柔和环境光层 -->
+    <div class="ambient-stage" aria-hidden="true">
       <div class="ambient-orb orb-1"></div>
       <div class="ambient-orb orb-2"></div>
       <div class="ambient-orb orb-3"></div>
+      <div class="ambient-cursor-orb" id="ambientCursorOrb"></div>
     </div>
 
-    <!-- macOS 27 Golden Gate 通边液态玻璃侧边栏 -->
-    <aside class="sidebar" aria-label="主导航侧栏">
-      <div>
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="5"></rect>
-              <path d="M9 12h6M12 9v6"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">WinForge OS 27</div>
-            <div class="brand-sub">Apple 全生态液态玻璃</div>
-          </div>
+    <!-- macOS 27 通边液态玻璃侧边栏 -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="6"></rect>
+            <path d="M8 12h8M12 8v8"></path>
+          </svg>
         </div>
-
-        <div class="side-section-label">工作区视图</div>
-        <nav class="side-nav">
-          <button class="side-item active" type="button" data-page="overview">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-            <span>控件与材质</span>
-          </button>
-          <button class="side-item" type="button" data-page="ecosystem">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
-            <span>五平台范式</span>
-            <span class="side-pill-tag">27</span>
-          </button>
-          <button class="side-item" type="button" data-page="ai">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>情景与分层</span>
-          </button>
-          <button class="side-item" type="button" data-page="specs">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
-            <span>OS 27 参数</span>
-          </button>
-        </nav>
+        <div>
+          <div class="brand-title">WinForge · Apple</div>
+          <div class="brand-sub">OS 27 液态玻璃基准</div>
+        </div>
       </div>
 
-      <!-- 侧栏底部快捷透度指示 -->
-      <div class="side-foot">
-        <div class="side-foot-title">
-          <span>Liquid Glass 透度</span>
-          <span id="sideTintLabel" style="color: var(--accent);">均衡 50%</span>
+      <button class="search-trigger magnetic" type="button" id="openCmdBtn">
+        <span class="search-trigger-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Spotlight / Ask AI</span>
+        </span>
+        <span class="keycap" data-key="k">Ctrl K</span>
+      </button>
+
+      <nav class="side-nav" id="sideNav">
+        <div class="side-indicator" id="sideIndicator"></div>
+        <button class="side-item active" type="button" data-page="overview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+          <span>液态玻璃与光学</span>
+        </button>
+        <button class="side-item" type="button" data-page="ecosystem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="m3 13 9 5 9-5"></path></svg>
+          <span>五平台桌面范式</span>
+        </button>
+        <button class="side-item" type="button" data-page="ai">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>
+          <span>情景与滚动检验</span>
+        </button>
+        <button class="side-item" type="button" data-page="specs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+          <span>苹果理念与参数</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="side-footer-head">
+          <span>液态玻璃透度</span>
+          <span id="sideTintLabel" style="color:var(--accent);font-variant-numeric:tabular-nums;">Regular 50%</span>
         </div>
-        <input class="apple-slider" id="tintSliderSide" type="range" min="0" max="100" value="50" aria-label="液态玻璃透度" />
-        <div class="slider-scale" style="margin-top: 5px;">
-          <span>极透</span><span>标准</span><span>染色实底</span>
-        </div>
+        <input class="ios-range" id="tintSliderSide" type="range" min="0" max="100" value="50" aria-label="侧栏液态玻璃透度" />
       </div>
     </aside>
 
-    <!-- 主内容壳层 -->
+    <!-- 右侧主工作区 -->
     <div class="main-shell">
-      <!-- 一体化融合顶栏 + 统一规范工具条 -->
-      <header class="titlebar">
-        <div class="toolbar-left">
-          <button class="tool-icon-btn" id="toggleLayoutBtn" type="button" title="切换 macOS 通边侧栏 / iOS 底部悬浮胶囊">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      <!-- 灵动岛胶囊 -->
+      <div class="island-anchor">
+        <button class="island-pill magnetic" id="islandTrigger" type="button" aria-expanded="false">
+          <span class="island-dot" id="islandDot"></span>
+          <span id="islandLabel">光学引擎就绪 · 点我测试弹簧打断</span>
+        </button>
+        <div class="island-popover" id="islandPopover" role="dialog" aria-label="灵动岛详情">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">离线构建 · WinForge Setup.exe</strong>
+            <span id="islandPct" style="font-size:12px;color:var(--island-muted);font-variant-numeric:tabular-nums;">76%</span>
+          </div>
+          <div class="island-bar"><div class="island-bar-fill" id="islandBarFill"></div></div>
+          <p style="font-size:12px;color:var(--island-muted);line-height:1.5;margin-bottom:12px;">展开途中再点一次顶部胶囊，可直接观察二阶物理弹簧从当前位置与速度丝滑折返。</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button class="btn btn-glass" id="closeIslandBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;background:rgb(255 255 255 / 10%);color:var(--island-text);border-color:rgb(255 255 255 / 14%);">收起</button>
+            <button class="btn btn-primary" id="simulateTaskBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;">完成构建</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一体化融合顶栏 -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="tb-btn magnetic" id="toggleLayoutBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg>
             <span id="layoutBtnText">切悬浮胶囊</span>
           </button>
-          <button class="tool-icon-btn" id="openCmdTopBtn" aria-label="打开 Ask AI 命令面板" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span>Ask AI · Ctrl+K</span>
+          <button class="tb-btn magnetic active" id="toggleCursorFxBtn" type="button" title="一键对比开启/关闭鼠标追光、磁吸与微倾">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m4 4 7 16 2.5-6.5L20 11 4 4Z"></path></svg>
+            <span id="cursorFxText">跟手交互：开</span>
           </button>
         </div>
 
-        <!-- 居中灵动岛胶囊 -->
-        <div class="dynamic-pill-wrap">
-          <button class="dynamic-pill" id="islandTrigger" type="button" aria-expanded="false">
-            <span class="status-dot" id="islandDot"></span>
-            <span id="islandSummary">已就绪 · 点击展开灵动胶囊</span>
-          </button>
-          <div class="island-popover" id="islandPopover" role="dialog" aria-label="灵动状态面板">
-            <div class="island-row">
-              <strong style="font-size: 13.5px;">离线安装包构建引擎</strong>
-              <span id="islandPct" style="font-size: 12px; color: var(--island-muted); font-variant-numeric: tabular-nums;">76%</span>
-            </div>
-            <p style="font-size: 12px; color: var(--island-muted); line-height: 1.5;">
-              字体、图标与运行环境全部离线内嵌，新电脑装完 Setup.exe 零下载直接打开。
-            </p>
-            <div class="island-bar"><div class="island-bar-fill" id="islandBarFill"></div></div>
-            <div class="island-actions">
-              <button class="island-btn primary" type="button" id="simulateTaskBtn">模拟完成</button>
-              <button class="island-btn" type="button" id="closeIslandBtn">收起胶囊</button>
-            </div>
+        <div class="topbar-right">
+          <div class="theme-seg" role="group" aria-label="明暗与护眼外观">
+            <button type="button" class="active" data-set-theme="light">浅色</button>
+            <button type="button" data-set-theme="dark">深色</button>
+            <button type="button" data-set-theme="eyecare">护眼 4.0</button>
           </div>
-        </div>
-
-        <!-- 右侧：浅/深切换 + 精修 Windows 窗口按钮 -->
-        <div class="titlebar-right">
-          <div class="top-chip-group" role="group" aria-label="外观切换">
-            <button class="chip-btn active" data-set-theme="light" type="button">浅色</button>
-            <button class="chip-btn" data-set-theme="dark" type="button">深色</button>
-            <button class="chip-btn" data-set-theme="eyecare" type="button">护眼 4.0</button>
-          </div>
-          <div class="win-controls" aria-label="精修 Windows 窗口控制按钮">
-            <button class="win-btn" type="button" title="最小化（示例）" data-win-tip="已模拟窗口最小化反馈">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          <div class="win-controls" aria-label="Windows 窗口控制按钮">
+            <button class="win-btn magnetic" type="button" data-win-tip="最小化窗口（精修圆润按钮）" aria-label="最小化">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h8"></path></svg>
             </button>
-            <button class="win-btn" type="button" title="最大化（示例）" data-win-tip="已模拟窗口全屏切换反馈">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+            <button class="win-btn magnetic" type="button" data-win-tip="最大化 / 还原窗口" aria-label="最大化">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="2"></rect></svg>
             </button>
-            <button class="win-btn close" type="button" title="关闭（示例）" data-win-tip="优雅保存状态并干净退出">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <button class="win-btn close magnetic" type="button" data-win-tip="关闭窗口（悬停使用当前配色强调底）" aria-label="关闭">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m3 3 6 6M9 3 3 9"></path></svg>
             </button>
           </div>
         </div>
       </header>
 
-      <!-- 主工作区 -->
-      <main class="workspace">
-        <!-- 页面 1：控件与 Liquid Glass 27 材质 -->
+      <!-- 主滚动区域 -->
+      <main class="content-scroll" id="contentScroll">
+        <!-- 页面 1：液态玻璃、光学亮边与核心控件 -->
         <section class="page active" id="page-overview">
-          <div class="page-header">
+          <div class="page-head">
             <div>
               <h1>Apple OS 27 液态玻璃基准</h1>
-              <p>拖动无级透度滑块体验 Ultraclear ↔ Fully Tinted，或按 Ctrl+K / Space 测试真实按键手感</p>
+              <p>缓缓移动鼠标观察玻璃 1.25px 折射亮边流转、控件轻微磁吸与焦点卡微倾；快点连按分段器或底部胶囊体验可打断弹簧。</p>
             </div>
-            <button class="btn btn-primary" type="button" id="openCmdBtn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span>打开 Spotlight · Ask AI</span>
-            </button>
           </div>
 
-          <div class="palette-bar" role="group" aria-label="界面配色">
-            <span aria-hidden="true">界面配色</span>
-            <div class="palette-options">
-              <button class="palette-choice" type="button" data-set-palette="mist" aria-pressed="true">静海雾蓝</button>
-              <button class="palette-choice" type="button" data-set-palette="oat" aria-pressed="false">暖纸燕麦</button>
-              <button class="palette-choice" type="button" data-set-palette="graphite" aria-pressed="false">静谧石墨</button>
+          <div class="palette-bar">
+            <div class="palette-group">
+              <span>界面配色</span>
+              <div class="palette-options" role="group" aria-label="界面配色">
+                <button class="palette-btn active" type="button" data-set-palette="mist"><span class="swatch" style="background:#34556D;"></span>静海雾蓝</button>
+                <button class="palette-btn" type="button" data-set-palette="oat"><span class="swatch" style="background:#625143;"></span>暖纸燕麦</button>
+                <button class="palette-btn" type="button" data-set-palette="graphite"><span class="swatch" style="background:#494949;"></span>静谧石墨</button>
+              </div>
+            </div>
+            <span style="font-size:12px;color:var(--text-secondary);">遵循 Apple HIG：液态玻璃只做导航与控制层，严禁玻璃叠玻璃</span>
+          </div>
+
+          <div class="grid-2">
+            <!-- 卡片 1：无级液态玻璃与光学折射验证 -->
+            <article class="glass-card glass-rim tilt-card">
+              <div class="card-top">
+                <span class="card-title">Liquid Glass 无级光学材质</span>
+                <span class="card-badge" id="mainTintBadge">Regular 50%</span>
+              </div>
+              <p class="card-desc">在下方条纹区移动鼠标，悬浮液态胶囊会随指针微磁吸并流转 1.25px 折光亮边，同时正文始终保持 ≥ 4.5:1 对比度。</p>
+
+              <div class="refraction-stage" id="refractionStage">
+                <div class="refraction-lens glass-rim" id="refractionLens">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>
+                  <span>光学液态胶囊 · 随手折射</span>
+                </div>
+              </div>
+
+              <div class="seg-control" id="segControl">
+                <div class="seg-indicator" id="segIndicator"></div>
+                <button class="seg-btn" type="button" data-tint-preset="0">Clear 超清透</button>
+                <button class="seg-btn active" type="button" data-tint-preset="50">Regular 均衡</button>
+                <button class="seg-btn" type="button" data-tint-preset="100">Tinted 染色</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <span id="segResult">当前：Regular 均衡</span>
+                  <span class="slider-val" id="tintVal">50%</span>
+                </div>
+                <input class="ios-range" id="tintSliderMain" type="range" min="0" max="100" value="50" aria-label="液态玻璃连续透度" />
+              </div>
+            </article>
+
+            <!-- 卡片 2：按钮 6 态、磁吸与 iOS 拉伸开关 -->
+            <article class="glass-card glass-rim tilt-card">
+              <div class="card-top">
+                <span class="card-title">6 态磁吸按钮 · 物理弹簧与键帽</span>
+                <span class="card-badge">iPadOS 指针贴合</span>
+              </div>
+              <p class="card-desc">单视图仅保留 1 个最醒目主按钮。靠近按钮感受 ±3px 柔和磁吸，按住开关体验圆钮横向拉长与松手回弹。</p>
+
+              <div class="btn-row">
+                <button class="btn btn-primary magnetic ripple-target" type="button" data-toast="主操作已触发（带精确落点微光涟漪）">立即应用</button>
+                <button class="btn btn-glass magnetic ripple-target" id="loadingBtn" type="button">点击体验加载态</button>
+                <button class="btn btn-subtle magnetic ripple-target" type="button" data-toast="次级轻量操作完成">次级动作</button>
+                <button class="btn btn-glass" type="button" disabled>禁用态</button>
+              </div>
+
+              <div class="switch-list">
+                <div class="switch-row">
+                  <span>滚动边缘光学过渡（Scroll Edge）</span>
+                  <button class="ios-switch" type="button" role="switch" aria-checked="true" data-switch="滚动边缘过渡"></button>
+                </div>
+                <div class="switch-row">
+                  <span>悬停 380ms 聚焦展开通知</span>
+                  <button class="ios-switch" type="button" role="switch" aria-checked="true" data-switch="悬停聚焦通知"></button>
+                </div>
+              </div>
+
+              <div class="keycap-row">
+                <button class="shortcut-pill magnetic" id="scCmd" type="button"><span class="keycap" data-key="Control">Ctrl</span><span class="keycap" data-key="k">K</span><span>Ask AI</span></button>
+                <button class="shortcut-pill magnetic" id="scSpace" type="button"><span class="keycap" data-key=" ">Space</span><span>灵动岛</span></button>
+                <button class="shortcut-pill magnetic" id="scEsc" type="button"><span class="keycap" data-key="Escape">Esc</span><span>收起浮层</span></button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Apple 设计理念直观示范卡（遵循内容优先：高可读实底，不做花哨干扰） -->
+          <article class="content-card glass-rim">
+            <div class="card-top">
+              <span class="card-title">Apple 设计哲学落地对照（内容永远是主角）</span>
+              <span class="card-badge">Deference · Concentricity</span>
+            </div>
+            <div class="grid-3" style="margin-bottom:0;margin-top:8px;">
+              <div style="padding:12px 14px;border-radius:14px;background:var(--subtle);">
+                <div style="font-size:13px;font-weight:650;margin-bottom:4px;">1. 减法与单焦点</div>
+                <div class="card-desc" style="font-size:12px;">每屏只有 1 个实心强调主按钮，次要选项退进清爽玻璃或二级抽屉。</div>
+              </div>
+              <div style="padding:12px 14px;border-radius:14px;background:var(--subtle);">
+                <div style="font-size:13px;font-weight:650;margin-bottom:4px;">2. 严格同心圆角</div>
+                <div class="card-desc" style="font-size:12px;">窗口 26px → 卡片 22px → 内嵌块 14px，消除边角发紧的廉价拼贴感。</div>
+              </div>
+              <div style="padding:12px 14px;border-radius:14px;background:var(--subtle);">
+                <div style="font-size:13px;font-weight:650;margin-bottom:4px;">3. 物理可打断</div>
+                <div class="card-desc" style="font-size:12px;">快速连续点击底部胶囊、侧栏或灵动岛，实时继承当前速度平滑折返。</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 页面 2：watchOS Smart Stack + visionOS 三分区控制中心 -->
+        <section class="page" id="page-ecosystem">
+          <div class="page-head">
+            <div>
+              <h1>watchOS 27 + visionOS 27 桌面映射范式</h1>
+              <p>把手表迷你挂件与空间计算控制中心优雅转译为 Windows 桌面高效组件，零透字重影、零路过误触。</p>
             </div>
           </div>
 
           <div class="grid-2">
-            <!-- 按钮全 6 态 + 分段器 -->
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">按钮全 6 态与按压回弹</span>
-                <span class="card-badge">scale(0.962) · 弹簧回正</span>
+            <article class="glass-card glass-rim tilt-card">
+              <div class="card-top">
+                <span class="card-title">watchOS 27 Smart Stack 情景堆叠卡</span>
+                <button class="btn btn-subtle magnetic" id="nextStackBtn" type="button" style="height:28px;padding:0 12px;font-size:12px;">下一张</button>
               </div>
-              <div class="btn-row">
-                <button class="btn btn-primary" type="button" data-toast="主操作已触发 · 利落回弹">主操作按钮</button>
-                <button class="btn btn-glass" type="button" data-toast="液态玻璃次按钮已触发">液态玻璃按钮</button>
-                <button class="btn btn-tinted" type="button" data-toast="轻着色按钮已触发">柔和着色</button>
-                <button class="btn btn-danger" type="button" data-toast="高危操作前会给柔和确认">删除确认</button>
-              </div>
-              <div class="btn-row" style="margin-bottom: 14px;">
-                <button class="btn btn-glass" type="button" id="loadingBtn">点击体验加载态</button>
-                <button class="btn btn-glass" type="button" disabled>禁用状态</button>
-              </div>
-              <div class="card-head" style="margin-bottom: 8px;">
-                <span class="card-title" style="font-size: 13px;">分段控制器（Segmented Control）</span>
-                <span class="card-badge" id="segResult">当前：均衡通透</span>
-              </div>
-              <div class="segmented" id="segmentedControl">
-                <div class="seg-indicator" id="segIndicator"></div>
-                <button class="seg-btn" type="button" data-seg="0" data-label="超清透" data-tint-preset="10">超清透</button>
-                <button class="seg-btn active" type="button" data-seg="1" data-label="均衡通透" data-tint-preset="50">均衡标准</button>
-                <button class="seg-btn" type="button" data-seg="2" data-label="染色高实底" data-tint-preset="95">染色实底</button>
+              <p class="card-desc">在卡片上滚轮或点击切换；后层被遮挡卡片自动隐藏文字，绝不出现透字重影。</p>
+              <div class="stack-stage" id="stackStage">
+                <div class="stack-card" data-pos="0">
+                  <div class="stack-card-inner">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);"><span>番茄专注进行中</span><span>第 2 / 4 轮</span></div>
+                    <div style="font-size:28px;font-weight:650;margin:8px 0 4px;font-variant-numeric:tabular-nums;">24:30</div>
+                    <div style="font-size:12px;color:var(--text-secondary);">静音通知已开启 · 距离休息还剩 24 分钟</div>
+                  </div>
+                </div>
+                <div class="stack-card" data-pos="1">
+                  <div class="stack-card-inner">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);"><span>今日整理进度</span><span>82%</span></div>
+                    <div style="font-size:22px;font-weight:650;margin:10px 0 4px;">已归档 41 份截图</div>
+                    <div style="font-size:12px;color:var(--text-secondary);">原文件保留完整 · 支持一键撤销上次归档</div>
+                  </div>
+                </div>
+                <div class="stack-card" data-pos="2">
+                  <div class="stack-card-inner">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);"><span>离线安装包校验</span><span>SHA-256 通过</span></div>
+                    <div style="font-size:22px;font-weight:650;margin:10px 0 4px;">v1.2.0 就绪</div>
+                    <div style="font-size:12px;color:var(--text-secondary);">字体与运行环境全内置 · 断网新电脑双击可用</div>
+                  </div>
+                </div>
               </div>
             </article>
 
-            <!-- Liquid Glass 27 无级透度滑块 + iOS 开关 -->
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">Liquid Glass 27 外观滑块与开关</span>
-                <span class="card-badge" id="mainTintBadge">均衡标准 50%</span>
+            <article class="glass-card glass-rim tilt-card">
+              <div class="card-top">
+                <span class="card-title">visionOS 27 悬停聚焦展开通知</span>
+                <span class="card-badge">Hover Intent 380ms</span>
               </div>
-              <div class="control-list">
-                <div class="slider-wrap">
-                  <div class="slider-head">
-                    <label class="control-label" for="tintSliderMain">液态玻璃连续透度（27 代新特性）</label>
-                    <span class="slider-val" id="tintVal">50%</span>
-                  </div>
-                  <input class="apple-slider" id="tintSliderMain" type="range" min="0" max="100" value="50" />
-                  <div class="slider-scale">
-                    <span>Ultraclear 极透</span>
-                    <span>Standard 均衡</span>
-                    <span>Fully Tinted 高对比</span>
-                  </div>
+              <p class="card-desc">将鼠标停留在下方紧凑通知条上 0.38 秒自动平滑展开详情；快速路过绝不误弹打扰专注。</p>
+              <div class="gaze-notice" id="gazeNotice">
+                <div class="gaze-head">
+                  <span>新版本离线校验已完成</span>
+                  <span style="font-size:11.5px;color:var(--accent);">悬停停留展开</span>
                 </div>
-                <div class="control-row">
-                  <div>
-                    <div class="control-label">均匀折射高光（Uniform Refraction）</div>
-                    <div class="control-sub">按住开关可感受圆钮横向微拉长</div>
+                <div class="gaze-body">
+                  <p>已自动核对 Setup.exe 与 SHA256.txt，可在无网 Windows 11 新机上零额外下载直接安装。</p>
+                  <div style="display:flex;gap:8px;margin-top:10px;">
+                    <button class="btn btn-primary magnetic" type="button" data-toast="已打开 release 交付目录" style="height:30px;padding:0 12px;font-size:12px;">打开目录</button>
+                    <button class="btn btn-glass magnetic" type="button" data-toast="已复制 SHA-256 指纹" style="height:30px;padding:0 12px;font-size:12px;">复制指纹</button>
                   </div>
-                  <button class="ios-switch" role="switch" aria-checked="true" type="button" data-switch="均匀折射高光"><span class="thumb"></span></button>
-                </div>
-                <div class="control-row">
-                  <div>
-                    <div class="control-label">高对比度文字保护</div>
-                    <div class="control-sub">正文对比度全程不低于 4.5:1</div>
-                  </div>
-                  <button class="ios-switch" role="switch" aria-checked="true" type="button" data-switch="高对比文字保护"><span class="thumb"></span></button>
                 </div>
               </div>
             </article>
           </div>
 
           <div class="grid-3">
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">物理按键与快捷键</span>
-                <span class="card-badge">可真实按键</span>
-              </div>
-              <div class="control-list">
-                <div class="shortcut-item" id="scCmd">
-                  <span style="font-size: 12.5px;">Spotlight · Ask AI</span>
-                  <span class="keycap-group"><kbd class="keycap" data-key="Control">Ctrl</kbd><kbd class="keycap" data-key="k">K</kbd></span>
-                </div>
-                <div class="shortcut-item" id="scSpace">
-                  <span style="font-size: 12.5px;">开关灵动岛</span>
-                  <span class="keycap-group"><kbd class="keycap" data-key=" ">Space</kbd></span>
-                </div>
-                <div class="shortcut-item" id="scEsc">
-                  <span style="font-size: 12.5px;">收起任意浮层</span>
-                  <span class="keycap-group"><kbd class="keycap" data-key="Escape">Esc</kbd></span>
-                </div>
+            <article class="glass-card glass-rim">
+              <div class="card-top"><span class="card-title">① 通知与媒体</span><span class="card-badge">visionOS 分区</span></div>
+              <p class="card-desc">白噪音 · 柔和雨声正在轻播，窗口最小化时自动降低动画功耗。</p>
+            </article>
+            <article class="glass-card glass-rim">
+              <div class="card-top"><span class="card-title">② 核心快捷控制</span><span class="card-badge">一触直达</span></div>
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-glass magnetic" type="button" id="gridAskAiBtn" style="height:32px;padding:0 12px;font-size:12px;">打开 Ask AI</button>
+                <button class="btn btn-subtle magnetic" type="button" data-toast="已切入勿扰专注状态" style="height:32px;padding:0 12px;font-size:12px;">勿扰专注</button>
               </div>
             </article>
-
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">macOS 27 桌面布局</span>
-                <span class="card-badge">可一键切换</span>
-              </div>
-              <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.65;">
-                通顶通底的 <strong style="color: var(--text-primary);">Edge-to-Edge 通边侧栏</strong> 让背景环境光柔和透出；点左上角按钮即可在“桌面侧栏态”与“iOS 悬浮胶囊态”之间即时切换。
-              </p>
-            </article>
-
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">新电脑开箱即用</span>
-                <span class="card-badge">零额外下载</span>
-              </div>
-              <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.65;">
-                字体、精细矢量 SVG 图标与程序运行环境全离线打包进 <strong style="color: var(--text-primary);">Setup.exe</strong>，断网新电脑安装完直接启动。
-              </p>
+            <article class="glass-card glass-rim">
+              <div class="card-top"><span class="card-title">③ 氛围与外观</span><span class="card-badge">三套同步</span></div>
+              <p class="card-desc">浅色、深色与夜间护眼 4.0 同步收敛玻璃反光，深夜盯屏同样柔和清晰。</p>
             </article>
           </div>
         </section>
 
-        <!-- 页面 2：五平台生态范式（watchOS 27 + visionOS 27） -->
-        <section class="page" id="page-ecosystem">
-          <div class="page-header">
+        <!-- 页面 3：情景改写与滚动边缘检验 -->
+        <section class="page" id="page-ai">
+          <div class="page-head">
             <div>
-              <h1>watchOS 27 + visionOS 27 桌面映射范式</h1>
-              <p>把迷你情景挂件、动态高频网格、三分区控制中心与悬停展开通知自然融进 Windows 桌面</p>
+              <h1>随处改写、情景建议与滚动边缘检验</h1>
+              <p>向下滚动本页，观察顶部融合顶栏自动激活的 Apple Scroll Edge 光学过渡效果。</p>
             </div>
           </div>
 
-          <div class="grid-2">
-            <!-- watchOS 27 Smart Stack 情景堆叠卡 -->
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">Smart Stack 情景堆叠挂件（watchOS 27）</span>
-                <button class="btn btn-tinted" style="height:28px; padding:0 11px; font-size:11.5px;" type="button" id="nextStackBtn">下一张卡片</button>
-              </div>
-              <div class="stack-stage" id="stackStage" title="点击或滚动切换情景卡片">
-                <div class="stack-card" data-pos="0">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="card-badge" style="background: var(--accent-soft); color: var(--accent);">当下最相关</span>
-                    <span style="font-size:11.5px; color:var(--text-muted);">1 / 3 · 点击或滚轮切换</span>
-                  </div>
-                  <div>
-                    <div style="font-size:22px; font-weight:600; font-variant-numeric:tabular-nums;">24:30</div>
-                    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">深度专注进行中 · 桌面迷你挂件首推形态</div>
-                  </div>
-                </div>
-                <div class="stack-card" data-pos="1">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="card-badge">剪贴板智能摘要</span>
-                    <span style="font-size:11.5px; color:var(--text-muted);">2 / 3</span>
-                  </div>
-                  <div>
-                    <div style="font-size:16px; font-weight:600;">已暂存 4 张近期截图</div>
-                    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">轻点即可批量压缩并归档到今日文件夹</div>
-                  </div>
-                </div>
-                <div class="stack-card" data-pos="2">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="card-badge">日程提醒</span>
-                    <span style="font-size:11.5px; color:var(--text-muted);">3 / 3</span>
-                  </div>
-                  <div>
-                    <div style="font-size:16px; font-weight:600;">18:00 版本 Git 归档检查</div>
-                    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">按时间与场景自动浮到 Smart Stack 顶层</div>
-                  </div>
-                </div>
-              </div>
-              <p style="font-size: 12px; color: var(--text-muted);">适合桌面角落迷你悬浮窗或系统托盘小面板，零冗余直达当下最重要的一件事。</p>
-            </article>
-
-            <!-- watchOS 27 Dynamic App Grid 动态高频网格 -->
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">Dynamic App Grid 动态高频网格</span>
-                <span class="card-badge">常用入口自动聚拢突出</span>
-              </div>
-              <div class="watch-grid">
-                <button class="watch-orb hot" type="button" data-toast="高频核心功能 · 一键直达">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                  <span>快捷专注（最常用）</span>
-                </button>
-                <button class="watch-orb" type="button" data-toast="已打开文档快搜">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                  <span>快搜</span>
-                </button>
-                <button class="watch-orb" type="button" data-toast="已打开截图收纳">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3"/></svg>
-                  <span>截图</span>
-                </button>
-                <button class="watch-orb" type="button" data-toast="已打开笔记草稿">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  <span>便签</span>
-                </button>
-                <button class="watch-orb" type="button" data-toast="已打开离线打包检查">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>打包</span>
-                </button>
-                <button class="watch-orb hot" type="button" id="gridAskAiBtn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>
-                  <span>Ask AI 助手</span>
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <!-- visionOS 27 三分区控制中心 + 悬停聚焦自动展开 -->
-          <article class="glass-card specular-card">
-            <div class="card-head">
-              <span class="card-title">三分区控制中心 & 悬停聚焦展开（visionOS 27）</span>
-              <span class="card-badge">通知播放 / 核心控制 / 氛围环境</span>
+          <article class="content-card glass-rim" style="margin-bottom:16px;">
+            <div class="card-top">
+              <span class="card-title">Write Anywhere 原地轻量改写</span>
+              <span class="card-badge">可随时撤销</span>
             </div>
-            <div class="vision-zones">
-              <!-- 分区 1：通知与播放（支持悬停 380ms 自动展开） -->
-              <div class="vision-zone">
-                <div class="zone-label">① 通知与媒体（鼠标悬停 0.4s 自动展开）</div>
-                <div class="gaze-notice" id="gazeNotice">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <strong style="font-size: 13px;">离线安装包校验通过</strong>
-                    <span class="card-badge" style="color: var(--accent);">悬停展开</span>
-                  </div>
-                  <div class="gaze-extra">
-                    <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px;">
-                      已核验无外部 CDN 字体、无本机硬编码路径，目标新电脑断网可直接安装运行。
-                    </p>
-                    <button class="btn btn-primary" style="height:28px; font-size:11.5px;" type="button" data-toast="已打开 release/v1.0.0/ 交付目录">查看 v1.0.0 文件夹</button>
-                  </div>
-                </div>
-              </div>
+            <div id="rewriteSample" style="padding:14px 16px;border-radius:14px;background:var(--subtle);font-size:13.5px;line-height:1.65;color:var(--text-primary);">本周五下午三点前，我们需要把新版 Windows 桌面客户端打包为离线 Setup.exe，并在一台全新断网电脑上确认字体与图标正常显示。</div>
+            <div class="btn-row">
+              <button class="btn btn-primary magnetic ripple-target" type="button" data-rewrite="concise">精简一句话</button>
+              <button class="btn btn-glass magnetic ripple-target" type="button" data-rewrite="todo">提取检查清单</button>
+              <button class="btn btn-subtle magnetic ripple-target" type="button" data-rewrite="reset">撤销还原</button>
+            </div>
+          </article>
 
-              <!-- 分区 2：核心快捷控制 -->
-              <div class="vision-zone">
-                <div class="zone-label">② 核心控制</div>
-                <div class="control-row" style="padding: 8px 11px;">
-                  <span class="control-label" style="font-size: 12.5px;">窗口置顶悬浮</span>
-                  <button class="ios-switch" role="switch" aria-checked="false" type="button" data-switch="窗口置顶悬浮"><span class="thumb"></span></button>
-                </div>
-                <div class="control-row" style="padding: 8px 11px;">
-                  <span class="control-label" style="font-size: 12.5px;">勿扰静默提醒</span>
-                  <button class="ios-switch" role="switch" aria-checked="true" type="button" data-switch="勿扰静默提醒"><span class="thumb"></span></button>
-                </div>
-              </div>
-
-              <!-- 分区 3：氛围与环境光切换 -->
-              <div class="vision-zone">
-                <div class="zone-label">③ 氛围环境</div>
-                <div class="palette-bar" role="group" aria-label="界面配色">
-                  <div class="palette-options">
-                    <button class="palette-choice" type="button" data-set-palette="mist" aria-pressed="true">静海雾蓝</button>
-                    <button class="palette-choice" type="button" data-set-palette="oat" aria-pressed="false">暖纸燕麦</button>
-                    <button class="palette-choice" type="button" data-set-palette="graphite" aria-pressed="false">静谧石墨</button>
-                  </div>
-                </div>
-              </div>
+          <article class="content-card glass-rim" style="margin-bottom:16px;">
+            <div class="card-top">
+              <span class="card-title">滚动边缘过渡验证长列表</span>
+              <span class="card-badge">Scroll Edge Effect</span>
+            </div>
+            <p class="card-desc" style="margin-bottom:12px;">向下滚动页面时，顶栏平滑切换为半透柔焦与轻柔分界，文字经过玻璃下方不脏、不糊、不抢按钮视线。</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="padding:12px 14px;border-radius:12px;background:var(--subtle);font-size:13px;">01 · 离线字体与矢量 SVG 图标全部内置，杜绝断网电脑回退宋体。</div>
+              <div style="padding:12px 14px;border-radius:12px;background:var(--subtle);font-size:13px;">02 · 仅导航层使用 Liquid Glass，长文阅读区保持高可读低干扰。</div>
+              <div style="padding:12px 14px;border-radius:12px;background:var(--subtle);font-size:13px;">03 · 鼠标静止自动休眠动画帧循环，笔记本风扇安静低功耗。</div>
+              <div style="padding:12px 14px;border-radius:12px;background:var(--subtle);font-size:13px;">04 · 快速连点标签或灵动岛中途无缝反转，无锁定卡顿感。</div>
+              <div style="padding:12px 14px;border-radius:12px;background:var(--subtle);font-size:13px;">05 · 任何弹层按 Esc 立即收回，并把键盘焦点交回原触发按钮。</div>
             </div>
           </article>
         </section>
 
-        <!-- 页面 3：情景建议与分层检验 -->
-        <section class="page" id="page-ai">
-          <div class="page-header">
-            <div>
-              <h1>情景建议、随处改写与分层检验</h1>
-              <p>还原 Apple OS 27 隐形融入的智能交互，同时验证嵌套圆角与去廉价红线</p>
-            </div>
-          </div>
-          <div class="grid-2">
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">Write Anywhere & Contextual Suggestions</span>
-                <span class="card-badge">按需启用</span>
-              </div>
-              <div style="padding: 14px; border-radius: 14px; background: var(--surface-subtle); font-size: 13px; line-height: 1.65;" id="rewriteSample">
-                本周五下午三点前，我们需要把新版 Windows 桌面客户端打包为离线 Setup.exe，并在一台全新断网电脑上确认字体与图标正常显示。
-              </div>
-              <div class="suggest-bar">
-                <button class="suggest-chip" type="button" data-rewrite="concise">精简为一句话</button>
-                <button class="suggest-chip" type="button" data-rewrite="todo">提取待办清单</button>
-                <button class="suggest-chip" type="button" data-rewrite="reset">恢复原文</button>
-              </div>
-            </article>
-
-            <article class="glass-card specular-card">
-              <div class="card-head">
-                <span class="card-title">嵌套圆角对齐与去 AI 味红线</span>
-                <span class="card-badge">外 22px = 内 14px + 距 8px</span>
-              </div>
-              <div style="padding: 8px; border-radius: 22px; background: var(--surface-subtle); border: 1px solid var(--glass-outer-stroke); margin-bottom: 10px;">
-                <div style="padding: 14px; border-radius: 14px; background: var(--surface-solid); box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                  <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 4px;">同心弧度贴合</div>
-                  <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.55;">
-                    无紫粉霓虹、无 Emoji 图标、无嵌套重度模糊、无原生系统丑弹窗。
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- 页面 4：OS 27 参数速查 -->
+        <!-- 页面 4：苹果设计理念与工程参数速查 -->
         <section class="page" id="page-specs">
-          <div class="page-header">
+          <div class="page-head">
             <div>
-              <h1>Apple OS 27 全生态设计参数速查</h1>
-              <p>AI 开发软件时直接按这套基准 1:1 落地，随时可按需微调任何数值</p>
+              <h1>Apple 理念与 OS 27 工程参数速查</h1>
+              <p>AI 写代码时直接对照这里的光学、物理弹簧与跟手微交互参数即可 1:1 复刻同款手感。</p>
             </div>
           </div>
-          <div class="spec-grid">
-            <article class="glass-card">
-              <div class="card-head"><span class="card-title">Liquid Glass 27 浅色材质区间</span></div>
-              <div class="spec-row"><span class="spec-key">Ultraclear（0%）</span><span class="spec-val">alpha 0.36 · blur 16px · sat 210%</span></div>
-              <div class="spec-row"><span class="spec-key">Standard（50%）</span><span class="spec-val">alpha 0.63 · blur 23px · sat 180%</span></div>
-              <div class="spec-row"><span class="spec-key">Fully Tinted（100%）</span><span class="spec-val">alpha 0.90 · blur 30px · sat 150%</span></div>
-              <div class="spec-row"><span class="spec-key">嵌套圆角公式</span><span class="spec-val">外圆角 = 内圆角 + 内边距</span></div>
-            </article>
-            <article class="glass-card">
-              <div class="card-head"><span class="card-title">五平台交互物理参数</span></div>
-              <div class="spec-row"><span class="spec-key">按钮按压 / 回弹</span><span class="spec-val">scale(0.962) · 75ms / 220ms 弹簧</span></div>
-              <div class="spec-row"><span class="spec-key">悬浮胶囊切换</span><span class="spec-val">340ms · 横向拉伸 1.12x</span></div>
-              <div class="spec-row"><span class="spec-key">visionOS 悬停展开延迟</span><span class="spec-val">380ms（防鼠标路过误触）</span></div>
-              <div class="spec-row"><span class="spec-key">Smart Stack 翻卡</span><span class="spec-val">320ms 弹性层级递进</span></div>
-            </article>
-          </div>
+
+          <article class="content-card glass-rim">
+            <div class="card-top"><span class="card-title">核心光学、弹簧与指针参数</span><span class="card-badge">1:1 落地标准</span></div>
+            <table class="spec-table">
+              <tr><td>光学材质分层</td><td>backdrop-filter 柔焦提亮 + 1.25px 随光标角度流转镜面亮边（mask-composite: exclude）</td></tr>
+              <tr><td>玻璃使用红线</td><td>仅用于导航/控制/浮层；严禁玻璃叠玻璃（Glass on Glass）；正文对比度 ≥ 4.5:1</td></tr>
+              <tr><td>同心圆角阶梯</td><td>外窗口 26px → 卡片 22px → 内嵌控件 14px → 工具按钮 10px → 物理键帽 6px</td></tr>
+              <tr><td>Apple 物理弹簧</td><td>二阶弹簧算子：导航/展层 stiffness 380 / damping 31；微控件 460 / 29；随时中途可打断</td></tr>
+              <tr><td>指针跟随交互</td><td>磁吸严格限幅 ±3px；焦点卡微倾严格限幅 ±1.6°；静止自动休眠 rAF 零空闲功耗</td></tr>
+              <tr><td>三档透度变体</td><td>Clear（0.34 / 15px / 210%）· Regular（0.62 / 22px / 180%）· Tinted（0.90 / 30px / 145%）</td></tr>
+            </table>
+          </article>
         </section>
       </main>
 
-      <!-- 底部悬浮液态玻璃导航胶囊（切至“悬浮胶囊态”时出现） -->
-      <nav class="floating-dock-wrap" aria-label="悬浮导航">
-        <div class="floating-dock" id="floatingDock">
+      <!-- 底部悬浮液态导航胶囊（真实物理弹簧滑块 + 速度水滴拉伸） -->
+      <div class="floating-dock-wrap">
+        <nav class="floating-dock glass-rim" id="floatingDock" aria-label="悬浮导航">
           <div class="dock-indicator" id="dockIndicator"></div>
-          <button class="dock-item active" type="button" data-page="overview"><span>控件与材质</span></button>
-          <button class="dock-item" type="button" data-page="ecosystem"><span>五平台范式</span></button>
-          <button class="dock-item" type="button" data-page="ai"><span>情景与分层</span></button>
-          <button class="dock-item" type="button" data-page="specs"><span>OS 27 参数</span></button>
-        </div>
-      </nav>
+          <button class="dock-item active magnetic" type="button" data-page="overview">液态玻璃与光学</button>
+          <button class="dock-item magnetic" type="button" data-page="ecosystem">五平台范式</button>
+          <button class="dock-item magnetic" type="button" data-page="ai">情景与滚动</button>
+          <button class="dock-item magnetic" type="button" data-page="specs">理念与参数</button>
+        </nav>
+      </div>
     </div>
 
-    <!-- Ctrl+K Spotlight + Ask AI 命令面板 -->
-    <div class="modal-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Spotlight 命令面板">
-      <div class="cmd-palette">
+    <!-- Spotlight + Ask AI 命令面板 -->
+    <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Spotlight 命令面板">
+      <div class="cmd-box">
         <div class="cmd-input-row">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--text-muted);"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input class="cmd-input" id="cmdInput" type="text" placeholder="输入命令，或直接提问（如：怎么保证新电脑零下载打开？）" />
-          <kbd class="keycap">Esc</kbd>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input class="cmd-input" id="cmdInput" type="text" placeholder="输入命令，或直接向 Ask AI 提问…" />
+          <span class="keycap" data-key="Escape">Esc</span>
         </div>
-        <div class="cmd-list" id="cmdList">
-          <button class="cmd-item" type="button" id="askAiRow" style="display:none;">
-            <span id="askAiText">向 AI 提问</span>
-            <span style="color: var(--accent); font-size: 11.5px; font-weight: 600;">Ask AI · Enter</span>
-          </button>
-          <button class="cmd-item" type="button" data-cmd="toggle-theme"><span>切换浅色 / 深色外观</span><span style="color: var(--text-muted); font-size: 12px;">Theme</span></button>
-          <button class="cmd-item" type="button" data-cmd="toggle-layout"><span>切换通边侧栏 / 悬浮胶囊布局</span><span style="color: var(--text-muted); font-size: 12px;">macOS 27</span></button>
-          <button class="cmd-item" type="button" data-cmd="preset-tinted"><span>切至高对比染色玻璃（Fully Tinted）</span><span style="color: var(--text-muted); font-size: 12px;">Liquid Glass 27</span></button>
-          <button class="cmd-item" type="button" data-cmd="open-island"><span>展开顶部灵动岛胶囊</span><span style="color: var(--text-muted); font-size: 12px;">Dynamic Pill</span></button>
+        <div class="cmd-list">
+          <button class="cmd-row" id="askAiRow" type="button" style="display:none;color:var(--accent);font-weight:600;"><span id="askAiText">向 AI 提问</span><span>Enter</span></button>
+          <div class="cmd-ai-answer" id="cmdAiAnswer"></div>
+          <button class="cmd-row" type="button" data-cmd="toggle-layout"><span>切换通边侧栏 / 悬浮导航胶囊</span><span style="color:var(--text-secondary);">布局</span></button>
+          <button class="cmd-row" type="button" data-cmd="toggle-theme"><span>切换浅色 / 深色外观</span><span style="color:var(--text-secondary);">外观</span></button>
+          <button class="cmd-row" type="button" data-cmd="preset-tinted"><span>一键切至 Tinted 高对比染色实底</span><span style="color:var(--text-secondary);">光学</span></button>
+          <button class="cmd-row" type="button" data-cmd="open-island"><span>展开灵动岛测试可打断弹簧</span><span style="color:var(--text-secondary);">Space</span></button>
         </div>
-        <div class="cmd-ai-answer" id="cmdAiAnswer"></div>
       </div>
     </div>
   </div>
 
   <script>
+    /* =========================================================================
+       轻量二阶物理弹簧引擎（支持 60–240Hz、速度继承、首帧可打断、静止零功耗休眠）
+       ========================================================================= */
     const root = document.documentElement;
-    function switchColors(setting, value) {
-      if (root.dataset[setting] === value) return;
-      root.classList.add("switching-colors");
-      root.dataset[setting] = value;
-      // 先让新配色同时生效，再恢复控件原有的悬停与按压过渡。
-      void root.offsetWidth;
-      root.classList.remove("switching-colors");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const springs = new Set();
+    let rafId = 0;
+    let lastTs = 0;
+
+    class Spring {
+      constructor(initial, stiffness = 380, damping = 31, onUpdate = null) {
+        this.x = initial; this.target = initial; this.v = 0;
+        this.stiffness = stiffness; this.damping = damping;
+        this.onUpdate = onUpdate;
+        springs.add(this);
+      }
+      set(target, impulse = 0) {
+        this.target = target;
+        this.v += impulse;
+        if (reducedMotion.matches) {
+          this.x = target; this.v = 0;
+          if (this.onUpdate) this.onUpdate(this.x, 0);
+          return;
+        }
+        wakeLoop();
+      }
+      snap(val) {
+        this.x = val; this.target = val; this.v = 0;
+        if (this.onUpdate) this.onUpdate(this.x, 0);
+      }
+      step(dt) {
+        const sub = dt > 0.016 ? 2 : 1;
+        const h = Math.min(dt, 0.032) / sub;
+        for (let i = 0; i < sub; i++) {
+          const force = -this.stiffness * (this.x - this.target) - this.damping * this.v;
+          this.v += force * h;
+          this.x += this.v * h;
+        }
+        if (Math.abs(this.x - this.target) < 0.002 && Math.abs(this.v) < 0.002) {
+          this.x = this.target; this.v = 0;
+          if (this.onUpdate) this.onUpdate(this.x, 0);
+          return false;
+        }
+        if (this.onUpdate) this.onUpdate(this.x, this.v);
+        return true;
+      }
     }
-    const paletteButtons = document.querySelectorAll("[data-set-palette]");
-    paletteButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        switchColors("palette", button.dataset.setPalette);
-        paletteButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.setPalette === root.dataset.palette)));
+
+    const dynamicUpdaters = [];
+    function wakeLoop() {
+      if (rafId) return;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.032) || 0.016;
+      lastTs = now;
+      let active = false;
+      springs.forEach((sp) => { if (sp.step(dt)) active = true; });
+      for (const fn of dynamicUpdaters) { if (fn(dt)) active = true; }
+      if (active) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    /* =========================================================================
+       全局单监听跟手交互引擎：
+       1. 1.25px 玻璃折射亮边与临近追光（Proximity Angular Specular Rim）
+       2. iPadOS 风格细腻指针磁吸（±3px）
+       3. 克制的焦点卡 1.5° 景深微倾
+       4. 精确落点柔光微涟漪
+       ========================================================================= */
+    let cursorFxEnabled = true;
+    const desktopWindow = document.getElementById("desktopWindow");
+    const ambientCursorOrb = document.getElementById("ambientCursorOrb");
+    const orbX = new Spring(600, 90, 20);
+    const orbY = new Spring(320, 90, 20);
+    dynamicUpdaters.push(() => {
+      if (!cursorFxEnabled) return false;
+      ambientCursorOrb.style.left = orbX.x.toFixed(1) + "px";
+      ambientCursorOrb.style.top = orbY.x.toFixed(1) + "px";
+      return Math.abs(orbX.x - orbX.target) > 0.2 || Math.abs(orbY.x - orbY.target) > 0.2;
+    });
+
+    const rimEls = [...document.querySelectorAll(".glass-rim")];
+    let pointerClientX = -999, pointerClientY = -999, pointerPending = false;
+
+    function updateSpecularRims() {
+      pointerPending = false;
+      if (!cursorFxEnabled) return;
+      const winRect = desktopWindow.getBoundingClientRect();
+      orbX.set(pointerClientX - winRect.left);
+      orbY.set(pointerClientY - winRect.top);
+      for (const el of rimEls) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        // 临近 220px 内提前唤醒折光亮边，像真实桌面玻璃感知光源接近
+        if (
+          pointerClientX > r.left - 220 && pointerClientX < r.right + 220 &&
+          pointerClientY > r.top - 220 && pointerClientY < r.bottom + 220
+        ) {
+          el.style.setProperty("--mx", (pointerClientX - r.left).toFixed(1) + "px");
+          el.style.setProperty("--my", (pointerClientY - r.top).toFixed(1) + "px");
+        }
+      }
+    }
+    desktopWindow.addEventListener("pointermove", (e) => {
+      pointerClientX = e.clientX;
+      pointerClientY = e.clientY;
+      if (!pointerPending) {
+        pointerPending = true;
+        requestAnimationFrame(updateSpecularRims);
+      }
+    });
+
+    // iPadOS 风格细腻指针磁吸（限幅 ±3px，弹簧平滑回归）
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      const sx = new Spring(0, 420, 28);
+      const sy = new Spring(0, 420, 28);
+      const sc = new Spring(1, 460, 28);
+      const apply = () => {
+        el.style.transform = `translate3d(${sx.x.toFixed(2)}px, ${sy.x.toFixed(2)}px, 0) scale(${sc.x.toFixed(4)})`;
+      };
+      sx.onUpdate = apply; sy.onUpdate = apply; sc.onUpdate = apply;
+      el.addEventListener("pointermove", (e) => {
+        if (!cursorFxEnabled) return;
+        const r = el.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        sx.set(nx * 3.0);
+        sy.set(ny * 2.4);
+      });
+      el.addEventListener("pointerleave", () => { sx.set(0); sy.set(0); sc.set(1); });
+      el.addEventListener("pointerdown", () => { sc.set(0.962); });
+      el.addEventListener("pointerup", () => { sc.set(1); });
+    });
+
+    // 克制 1.5° 景深微倾（仅大焦点卡，绝不晕眼）
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      const rx = new Spring(0, 260, 26);
+      const ry = new Spring(0, 260, 26);
+      const apply = () => {
+        if (!cursorFxEnabled || (Math.abs(rx.x) < 0.01 && Math.abs(ry.x) < 0.01)) {
+          card.style.transform = "";
+          return;
+        }
+        card.style.transform = `perspective(1000px) rotateX(${rx.x.toFixed(2)}deg) rotateY(${ry.x.toFixed(2)}deg)`;
+      };
+      rx.onUpdate = apply; ry.onUpdate = apply;
+      card.addEventListener("pointermove", (e) => {
+        if (!cursorFxEnabled) return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        rx.set(-py * 3.0); // 最大 ±1.5°
+        ry.set(px * 3.2);  // 最大 ±1.6°
+      });
+      card.addEventListener("pointerleave", () => { rx.set(0); ry.set(0); });
+    });
+
+    // 光学折射演示区内的液态悬浮胶囊（细腻跟手飘移）
+    const refractionStage = document.getElementById("refractionStage");
+    const refractionLens = document.getElementById("refractionLens");
+    const lensX = new Spring(0, 260, 24);
+    const lensY = new Spring(0, 260, 24);
+    const applyLens = () => {
+      const stretch = 1 + Math.min(Math.abs(lensX.v) * 0.00018, 0.08);
+      refractionLens.style.transform = `translate3d(${lensX.x.toFixed(2)}px, ${lensY.x.toFixed(2)}px, 0) scaleX(${stretch.toFixed(4)})`;
+    };
+    lensX.onUpdate = applyLens; lensY.onUpdate = applyLens;
+    refractionStage.addEventListener("pointermove", (e) => {
+      if (!cursorFxEnabled) return;
+      const r = refractionStage.getBoundingClientRect();
+      lensX.set(Math.max(-42, Math.min(42, (e.clientX - r.left - r.width / 2) * 0.42)));
+      lensY.set(Math.max(-14, Math.min(14, (e.clientY - r.top - r.height / 2) * 0.36)));
+    });
+    refractionStage.addEventListener("pointerleave", () => { lensX.set(0); lensY.set(0); });
+
+    // 精确落点微涟漪
+    document.querySelectorAll(".ripple-target").forEach((btn) => {
+      btn.addEventListener("pointerdown", (e) => {
+        if (reducedMotion.matches) return;
+        const r = btn.getBoundingClientRect();
+        const rip = document.createElement("span");
+        rip.className = "tap-ripple";
+        const size = Math.max(r.width, r.height) * 0.9;
+        rip.style.width = rip.style.height = size + "px";
+        rip.style.left = (e.clientX - r.left) + "px";
+        rip.style.top = (e.clientY - r.top) + "px";
+        btn.appendChild(rip);
+        setTimeout(() => rip.remove(), 460);
       });
     });
+
+    // 跟手交互总开关
+    const toggleCursorFxBtn = document.getElementById("toggleCursorFxBtn");
+    const cursorFxText = document.getElementById("cursorFxText");
+    toggleCursorFxBtn.addEventListener("click", () => {
+      cursorFxEnabled = !cursorFxEnabled;
+      root.dataset.cursorFx = cursorFxEnabled ? "on" : "off";
+      toggleCursorFxBtn.classList.toggle("active", cursorFxEnabled);
+      cursorFxText.textContent = cursorFxEnabled ? "跟手交互：开" : "跟手交互：关";
+      notifyIsland(cursorFxEnabled ? "已开启折射追光、指针磁吸与微倾" : "已切入极静模式（关闭跟手微效）");
+    });
+
+    /* =========================================================================
+       灵动岛：真实可打断物理弹簧 Morphing 展开/收起
+       ========================================================================= */
     const islandTrigger = document.getElementById("islandTrigger");
+    const islandLabel = document.getElementById("islandLabel");
     const islandPopover = document.getElementById("islandPopover");
-    const islandSummary = document.getElementById("islandSummary");
-    const islandDot = document.getElementById("islandDot");
     const islandBarFill = document.getElementById("islandBarFill");
     const islandPct = document.getElementById("islandPct");
+    let islandOpen = false;
     let toastTimer = null;
 
-    function notifyIsland(text, accentColor) {
-      islandSummary.textContent = text;
-      islandDot.style.background = accentColor || "var(--accent)";
-      islandTrigger.animate(
-        [{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }],
-        { duration: 300, easing: "cubic-bezier(0.32, 1.18, 0.42, 1)" }
-      );
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        islandSummary.textContent = "已就绪 · 点击展开灵动胶囊";
-        islandDot.style.background = "var(--accent)";
-      }, 2600);
-    }
+    const islandSpring = new Spring(0, 380, 29, (val) => {
+      const clamped = Math.max(0, Math.min(1.15, val));
+      const scale = 0.84 + clamped * 0.16;
+      const ty = (1 - clamped) * -10;
+      islandPopover.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      islandPopover.style.opacity = Math.max(0, Math.min(1, clamped)).toFixed(3);
+    });
 
     function toggleIsland(force) {
-      const next = typeof force === "boolean" ? force : !islandPopover.classList.contains("open");
-      islandPopover.classList.toggle("open", next);
-      islandTrigger.setAttribute("aria-expanded", String(next));
+      islandOpen = typeof force === "boolean" ? force : !islandOpen;
+      islandTrigger.setAttribute("aria-expanded", String(islandOpen));
+      islandPopover.classList.toggle("interactive", islandOpen);
+      islandSpring.set(islandOpen ? 1 : 0);
+    }
+    function notifyIsland(msg) {
+      clearTimeout(toastTimer);
+      islandLabel.textContent = msg;
+      toastTimer = setTimeout(() => {
+        islandLabel.textContent = "光学引擎就绪 · 点我测试弹簧打断";
+      }, 2400);
     }
     islandTrigger.addEventListener("click", (e) => { e.stopPropagation(); toggleIsland(); });
     document.getElementById("closeIslandBtn").addEventListener("click", () => toggleIsland(false));
@@ -1404,116 +1591,154 @@
       islandBarFill.style.width = "100%"; islandPct.textContent = "100%";
       setTimeout(() => {
         toggleIsland(false);
-        notifyIsland("Setup.exe 离线包构建完成", "var(--accent)");
+        notifyIsland("Setup.exe 离线包构建完成");
         setTimeout(() => { islandBarFill.style.width = "76%"; islandPct.textContent = "76%"; }, 450);
-      }, 420);
+      }, 380);
     });
 
-    // Liquid Glass 27 无级透度滑块（同步驱动侧栏与主卡片滑块）
+    /* =========================================================================
+       底部悬浮胶囊 & 通边侧栏：真实速度感知可打断物理弹簧导航
+       ========================================================================= */
+    const dock = document.getElementById("floatingDock");
+    const dockIndicator = document.getElementById("dockIndicator");
+    const dockItems = [...dock.querySelectorAll(".dock-item")];
+    const sideIndicator = document.getElementById("sideIndicator");
+    const sideItems = [...document.querySelectorAll(".side-item")];
+
+    const dockX = new Spring(0, 370, 29);
+    const dockW = new Spring(110, 370, 29);
+    const renderDock = () => {
+      const stretchX = 1 + Math.min(Math.abs(dockX.v) * 0.00011, 0.14);
+      const stretchY = 1 - Math.min(Math.abs(dockX.v) * 0.00004, 0.05);
+      dockIndicator.style.width = dockW.x.toFixed(1) + "px";
+      dockIndicator.style.transform = `translate3d(${dockX.x.toFixed(2)}px, 0, 0) scale(${stretchX.toFixed(4)}, ${stretchY.toFixed(4)})`;
+    };
+    dockX.onUpdate = renderDock; dockW.onUpdate = renderDock;
+
+    const sideY = new Spring(0, 390, 31, (y) => {
+      sideIndicator.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    });
+
+    function moveIndicators(pageKey, snap = false) {
+      const targetDock = dockItems.find((b) => b.dataset.page === pageKey);
+      if (targetDock && targetDock.offsetWidth > 0) {
+        const dx = targetDock.offsetLeft - 5;
+        if (snap) { dockX.snap(dx); dockW.snap(targetDock.offsetWidth); }
+        else { dockX.set(dx); dockW.set(targetDock.offsetWidth); }
+      }
+      const targetSide = sideItems.find((b) => b.dataset.page === pageKey);
+      if (targetSide) {
+        if (snap) sideY.snap(targetSide.offsetTop);
+        else sideY.set(targetSide.offsetTop);
+      }
+    }
+
+    function switchPage(pageKey) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + pageKey));
+      sideItems.forEach((b) => b.classList.toggle("active", b.dataset.page === pageKey));
+      dockItems.forEach((b) => b.classList.toggle("active", b.dataset.page === pageKey));
+      moveIndicators(pageKey, false);
+    }
+    document.querySelectorAll("[data-page]").forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+    window.addEventListener("resize", () => {
+      const cur = dock.querySelector(".dock-item.active")?.dataset.page || "overview";
+      moveIndicators(cur, true);
+    });
+    requestAnimationFrame(() => moveIndicators("overview", true));
+
+    /* =========================================================================
+       无级液态玻璃滑块 + 分段控制器弹簧滑块
+       ========================================================================= */
     const tintSliderMain = document.getElementById("tintSliderMain");
     const tintSliderSide = document.getElementById("tintSliderSide");
     const tintVal = document.getElementById("tintVal");
     const mainTintBadge = document.getElementById("mainTintBadge");
     const sideTintLabel = document.getElementById("sideTintLabel");
+    const segIndicator = document.getElementById("segIndicator");
+
+    const segSpring = new Spring(1, 390, 30, (idx) => {
+      segIndicator.style.transform = `translate3d(${(idx * 100).toFixed(2)}%, 0, 0)`;
+    });
 
     function applyGlassTint(pct) {
       const t = Math.max(0, Math.min(100, Number(pct))) / 100;
       const isDark = root.dataset.theme !== "light";
-      const alpha = isDark ? 0.34 + t * 0.54 : 0.36 + t * 0.54;
-      const strongAlpha = Math.min(0.96, alpha + 0.14);
-      const blur = Math.round(16 + t * 14);
-      const sat = Math.round(210 - t * 60);
+      const alpha = isDark ? 0.32 + t * 0.56 : 0.34 + t * 0.56;
+      const strongAlpha = Math.min(0.96, alpha + 0.16);
+      const blur = Math.round(15 + t * 15);
+      const sat = Math.round(210 - t * 65);
+      const rimBoost = 0.78 - t * 0.44;
       root.style.setProperty("--glass-alpha", alpha.toFixed(2));
       root.style.setProperty("--glass-strong-alpha", strongAlpha.toFixed(2));
       root.style.setProperty("--glass-blur", blur + "px");
       root.style.setProperty("--glass-sat", sat + "%");
+      root.style.setProperty("--rim-boost", rimBoost.toFixed(2));
 
       const index = t < 0.33 ? 0 : t < 0.72 ? 1 : 2;
-      const stage = ["超清透", "均衡标准", "染色高实底"][index];
-      document.getElementById("segIndicator").style.transform = 'translateX(' + index * 100 + '%)';
+      const stage = ["Clear 超清透", "Regular 均衡", "Tinted 染色实底"][index];
+      const shortStage = ["Clear", "Regular", "Tinted"][index];
+      segSpring.set(index);
       document.querySelectorAll(".seg-btn").forEach((btn, i) => btn.classList.toggle("active", i === index));
       document.getElementById("segResult").textContent = "当前：" + stage;
-      tintSliderMain.value = String(Math.round(t * 100));
-      tintSliderSide.value = String(Math.round(t * 100));
-      tintSliderMain.style.setProperty("--pct", Math.round(t * 100) + "%");
-      tintSliderSide.style.setProperty("--pct", Math.round(t * 100) + "%");
-      tintVal.textContent = Math.round(t * 100) + "%";
-      mainTintBadge.textContent = `${stage} ${Math.round(t * 100)}%`;
-      sideTintLabel.textContent = `${stage} ${Math.round(t * 100)}%`;
+      const pInt = Math.round(t * 100);
+      tintSliderMain.value = String(pInt);
+      tintSliderSide.value = String(pInt);
+      tintSliderMain.style.setProperty("--pct", pInt + "%");
+      tintSliderSide.style.setProperty("--pct", pInt + "%");
+      tintVal.textContent = pInt + "%";
+      mainTintBadge.textContent = `${shortStage} ${pInt}%`;
+      sideTintLabel.textContent = `${shortStage} ${pInt}%`;
     }
     tintSliderMain.addEventListener("input", (e) => applyGlassTint(e.target.value));
     tintSliderSide.addEventListener("input", (e) => applyGlassTint(e.target.value));
-    applyGlassTint(50);
-
-    // 浅/深切换
-    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const theme = btn.dataset.setTheme;
-        switchColors("theme", theme);
-        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b === btn));
-        applyGlassTint(tintSliderMain.value);
-        notifyIsland("液态玻璃 · " + btn.textContent, "var(--accent)");
-      });
-    });
-
-    // 通边侧栏 / 悬浮胶囊布局切换
-    const layoutBtnText = document.getElementById("layoutBtnText");
-    function toggleLayout() {
-      const next = root.getAttribute("data-layout") === "sidebar" ? "dock" : "sidebar";
-      root.setAttribute("data-layout", next);
-      layoutBtnText.textContent = next === "sidebar" ? "切悬浮胶囊" : "切通边侧栏";
-      notifyIsland(next === "sidebar" ? "macOS 27 通边液态侧栏" : "iOS 27 悬浮导航胶囊", "var(--accent)");
-      requestAnimationFrame(() => {
-        const activeDock = document.querySelector(".dock-item.active");
-        if (activeDock) moveDockIndicator(activeDock, false);
-      });
-    }
-    document.getElementById("toggleLayoutBtn").addEventListener("click", toggleLayout);
-
-    // 统一页面导航切换（同步侧栏与底部悬浮胶囊）
-    const dock = document.getElementById("floatingDock");
-    const dockIndicator = document.getElementById("dockIndicator");
-    const dockItems = [...dock.querySelectorAll(".dock-item")];
-
-    function moveDockIndicator(target, withStretch) {
-      if (!target || target.offsetWidth === 0) return;
-      const dx = target.offsetLeft - 6;
-      dockIndicator.style.setProperty("--dx", dx + "px");
-      dockIndicator.style.width = target.offsetWidth + "px";
-      dockIndicator.style.transform = `translateX(${dx}px)`;
-      if (withStretch) {
-        dockIndicator.classList.add("stretching");
-        clearTimeout(dockIndicator._t);
-        dockIndicator._t = setTimeout(() => dockIndicator.classList.remove("stretching"), 140);
-      }
-    }
-
-    function switchPage(pageKey, withStretch) {
-      document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + pageKey));
-      document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.page === pageKey));
-      dockItems.forEach((b) => {
-        const active = b.dataset.page === pageKey;
-        b.classList.toggle("active", active);
-        if (active) moveDockIndicator(b, withStretch);
-      });
-    }
-    document.querySelectorAll("[data-page]").forEach((btn) => {
-      btn.addEventListener("click", () => switchPage(btn.dataset.page, true));
-    });
-    window.addEventListener("resize", () => {
-      const active = dock.querySelector(".dock-item.active");
-      if (active) moveDockIndicator(active, false);
-    });
-    requestAnimationFrame(() => moveDockIndicator(dockItems[0], false));
-
-    // 分段控制器联动玻璃预设
     document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyGlassTint(btn.dataset.tintPreset));
     });
+    applyGlassTint(50);
 
-    // 按钮与加载态
-    document.querySelectorAll("[data-win-tip]").forEach((btn) => btn.addEventListener("click", () => notifyIsland(btn.dataset.winTip, "var(--accent)")));
-    document.querySelectorAll("[data-toast]").forEach((btn) => btn.addEventListener("click", () => notifyIsland(btn.dataset.toast, "var(--accent)")));
+    // 配色与明暗切换
+    document.querySelectorAll("[data-set-palette]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.dataset.palette = btn.dataset.setPalette;
+        document.querySelectorAll("[data-set-palette]").forEach((b) => b.classList.toggle("active", b === btn));
+        notifyIsland("已切换配色：" + btn.textContent.trim());
+      });
+    });
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.dataset.theme = btn.dataset.setTheme;
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b === btn));
+        applyGlassTint(tintSliderMain.value);
+        notifyIsland("外观切换：" + btn.textContent.trim());
+      });
+    });
+
+    // 通边侧栏 / 悬浮胶囊切换
+    const layoutBtnText = document.getElementById("layoutBtnText");
+    function toggleLayout() {
+      const next = root.dataset.layout === "sidebar" ? "dock" : "sidebar";
+      root.dataset.layout = next;
+      layoutBtnText.textContent = next === "sidebar" ? "切悬浮胶囊" : "切通边侧栏";
+      notifyIsland(next === "sidebar" ? "macOS 27 通边液态侧栏" : "iOS 27 悬浮导航胶囊");
+      setTimeout(() => {
+        const cur = dock.querySelector(".dock-item.active")?.dataset.page || "overview";
+        moveIndicators(cur, true);
+      }, 350);
+    }
+    document.getElementById("toggleLayoutBtn").addEventListener("click", toggleLayout);
+
+    // Scroll Edge Effect（滚动经过顶栏自动触发光学过渡）
+    const contentScroll = document.getElementById("contentScroll");
+    const topbar = document.getElementById("topbar");
+    contentScroll.addEventListener("scroll", () => {
+      topbar.classList.toggle("scrolled", contentScroll.scrollTop > 10);
+    }, { passive: true });
+
+    // 按钮、加载态与开关
+    document.querySelectorAll("[data-win-tip]").forEach((b) => b.addEventListener("click", () => notifyIsland(b.dataset.winTip)));
+    document.querySelectorAll("[data-toast]").forEach((b) => b.addEventListener("click", () => notifyIsland(b.dataset.toast)));
     const loadingBtn = document.getElementById("loadingBtn");
     loadingBtn.addEventListener("click", () => {
       if (loadingBtn.disabled) return;
@@ -1523,27 +1748,22 @@
       setTimeout(() => {
         loadingBtn.disabled = false;
         loadingBtn.textContent = "点击体验加载态";
-        notifyIsland("任务完成，按钮宽度全程稳定", "var(--accent)");
-      }, 1100);
+        notifyIsland("加载完成，按钮宽度全程零抖动");
+      }, 1050);
     });
-
-    // iOS 开关
     document.querySelectorAll(".ios-switch").forEach((sw) => {
       sw.addEventListener("click", () => {
         const next = sw.getAttribute("aria-checked") !== "true";
         sw.setAttribute("aria-checked", String(next));
-        notifyIsland(`${sw.dataset.switch}：${next ? "已开启" : "已关闭"}`, next ? "var(--accent)" : "var(--text-muted)");
+        notifyIsland(`${sw.dataset.switch}：${next ? "已开启" : "已关闭"}`);
       });
     });
 
-    // watchOS 27 Smart Stack 翻卡
+    // watchOS Smart Stack 翻卡
     const stackStage = document.getElementById("stackStage");
     const stackCards = [...stackStage.querySelectorAll(".stack-card")];
     function cycleStack() {
-      stackCards.forEach((c) => {
-        const cur = Number(c.dataset.pos);
-        c.dataset.pos = String((cur + 2) % 3);
-      });
+      stackCards.forEach((c) => { c.dataset.pos = String((Number(c.dataset.pos) + 2) % 3); });
     }
     document.getElementById("nextStackBtn").addEventListener("click", cycleStack);
     stackStage.addEventListener("click", cycleStack);
@@ -1553,10 +1773,10 @@
       if (wheelLock) return;
       wheelLock = true;
       cycleStack();
-      setTimeout(() => { wheelLock = false; }, 260);
+      setTimeout(() => { wheelLock = false; }, 220);
     }, { passive: false });
 
-    // visionOS 27 悬停 380ms 聚焦自动展开通知
+    // visionOS 380ms 悬停聚焦展开通知
     const gazeNotice = document.getElementById("gazeNotice");
     let gazeTimer = null;
     gazeNotice.addEventListener("mouseenter", () => {
@@ -1568,7 +1788,7 @@
       gazeNotice.classList.remove("expanded");
     });
 
-    // Write Anywhere & Contextual Suggestions 演示
+    // Write Anywhere 情景改写
     const rewriteSample = document.getElementById("rewriteSample");
     const sampleTexts = {
       reset: "本周五下午三点前，我们需要把新版 Windows 桌面客户端打包为离线 Setup.exe，并在一台全新断网电脑上确认字体与图标正常显示。",
@@ -1579,59 +1799,36 @@
       btn.addEventListener("click", () => {
         rewriteSample.style.whiteSpace = "pre-line";
         rewriteSample.textContent = sampleTexts[btn.dataset.rewrite];
-        notifyIsland("情景建议已原地应用（支持随时撤销）", "var(--accent)");
+        notifyIsland("情景改写已原地应用");
       });
     });
 
-    // 光标镜面微光
-    document.querySelectorAll(".specular-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // Spotlight + Ask AI 命令面板
+    // Spotlight + Ask AI
     const cmdBackdrop = document.getElementById("cmdBackdrop");
     const cmdInput = document.getElementById("cmdInput");
     const askAiRow = document.getElementById("askAiRow");
     const askAiText = document.getElementById("askAiText");
     const cmdAiAnswer = document.getElementById("cmdAiAnswer");
-
     function setCmdOpen(open) {
       cmdBackdrop.classList.toggle("open", open);
-      if (open) {
-        toggleIsland(false);
-        cmdAiAnswer.classList.remove("show");
-        setTimeout(() => cmdInput.focus(), 60);
-      } else {
-        cmdInput.value = "";
-        askAiRow.style.display = "none";
-        cmdAiAnswer.classList.remove("show");
-      }
+      if (open) { toggleIsland(false); cmdAiAnswer.classList.remove("show"); setTimeout(() => cmdInput.focus(), 60); }
+      else { cmdInput.value = ""; askAiRow.style.display = "none"; cmdAiAnswer.classList.remove("show"); }
     }
     function runAskAi() {
       const q = cmdInput.value.trim();
       if (!q) return;
-      cmdAiAnswer.innerHTML = `<strong style="color:var(--text-primary);">Ask AI 即时回答：</strong>针对“${q.replace(/</g, "&lt;")}”，WinForge 建议直接采用离线打包方案并遵循 Apple OS 27 液态玻璃规范——无需跳转整页即可原地获取解答与一键执行建议。`;
+      cmdAiAnswer.innerHTML = `<strong style="color:var(--text-primary);">Ask AI 即时回答：</strong>针对“${q.replace(/</g, "&lt;")}”，建议遵循 Apple 设计理念的“内容优先 + 仅导航层用液态玻璃”原则，并配合离线打包零依赖交付。`;
       cmdAiAnswer.classList.add("show");
     }
     cmdInput.addEventListener("input", () => {
       const q = cmdInput.value.trim();
-      if (q) {
-        askAiRow.style.display = "flex";
-        askAiText.textContent = `向 AI 提问：“${q}”`;
-      } else {
-        askAiRow.style.display = "none";
-        cmdAiAnswer.classList.remove("show");
-      }
+      askAiRow.style.display = q ? "flex" : "none";
+      if (q) askAiText.textContent = `向 AI 提问：“${q}”`;
+      else cmdAiAnswer.classList.remove("show");
     });
     cmdInput.addEventListener("keydown", (e) => { if (e.key === "Enter" && cmdInput.value.trim()) runAskAi(); });
     askAiRow.addEventListener("click", runAskAi);
-
     document.getElementById("openCmdBtn").addEventListener("click", () => setCmdOpen(true));
-    document.getElementById("openCmdTopBtn").addEventListener("click", () => setCmdOpen(true));
     document.getElementById("gridAskAiBtn").addEventListener("click", () => setCmdOpen(true));
     document.getElementById("scCmd").addEventListener("click", () => setCmdOpen(true));
     document.getElementById("scSpace").addEventListener("click", () => toggleIsland());
@@ -1642,17 +1839,10 @@
       btn.addEventListener("click", () => {
         const act = btn.dataset.cmd;
         setCmdOpen(false);
-        if (act === "toggle-theme") {
-          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          document.querySelector(`[data-set-theme="${next}"]`).click();
-        } else if (act === "toggle-layout") {
-          toggleLayout();
-        } else if (act === "preset-tinted") {
-          applyGlassTint(96);
-          notifyIsland("已切至 Fully Tinted 染色高对比", "var(--accent)");
-        } else if (act === "open-island") {
-          toggleIsland(true);
-        }
+        if (act === "toggle-layout") toggleLayout();
+        else if (act === "toggle-theme") document.querySelector(`[data-set-theme="${root.dataset.theme === "dark" ? "light" : "dark"}"]`).click();
+        else if (act === "preset-tinted") { applyGlassTint(96); notifyIsland("已切至 Tinted 高对比染色实底"); }
+        else if (act === "open-island") toggleIsland(true);
       });
     });
 
@@ -1665,8 +1855,7 @@
     document.addEventListener("keydown", (e) => {
       flashKeycap(e.key);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        flashKeycap("Control"); flashKeycap("k");
+        e.preventDefault(); flashKeycap("Control"); flashKeycap("k");
         setCmdOpen(!cmdBackdrop.classList.contains("open"));
       } else if (e.key === "Escape") {
         setCmdOpen(false); toggleIsland(false); gazeNotice.classList.remove("expanded");

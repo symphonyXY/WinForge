@@ -2,15 +2,17 @@
 
 > **协作最高前提：你没有任何软件开发基础，全程通过 Vibe Coding 实现项目。** 你说清楚想用电脑做什么、亲手试效果。AI 负责提建议、出中文方案、写代码、测试和打包。新项目会把这份约定写进自己的 README.md，换对话或换 AI 工具都可以接着做。
 
-WinForge 是一套可以整包复制的 Windows 桌面软件设计与开发手册。先在两份离线样板间挑喜欢的手感，再让 AI 按同一套规则做成自己的软件。
+WinForge 是一套可以整包复制的 Windows 桌面软件设计与开发手册。先在三份离线样板间亲手试手感、自由拼搭喜欢的组合，再让 AI 按同一套规则做成自己的软件。
 
 ---
 
 ## 核心特色
 
-1. **双核心顶级审美与跨平台范式（1:1 复刻 + 支持局部混搭）**
-   - **Apple OS 27 全生态液态玻璃**（融合 iOS 27 / macOS 27 Golden Gate / iPadOS 27 / watchOS 27 / visionOS 27）：均匀折射与高对比度精修、**Ultraclear ↔ Fully Tinted 无级透度滑块**、macOS 27 通边液态玻璃侧栏与统一工具条、watchOS 27 Smart Stack 迷你情景挂件与动态高频网格、visionOS 27 三分区控制中心与悬停聚焦展开、灵动岛胶囊与丝滑弹簧回弹。
-   - **OriginOS 7 空间光影与原子交互**：**Dynamic Translucent Material 三档动态半透明材质**（Realistic 拟真 / Natural 自然 / Soft 柔和）、**Dynamic Glow 光随手走实时交互光晕**、Fluid Motion 水滴拉伸与速度感知 Q 弹弹簧、模块化原子卡片原位放大、**Origin Workbench 多任务卡片工作台**、**Origin Island + Snap & Go 主动情景原子岛**、夜间护眼 4.0（以及受控可选的 Glint / Wiggle 轻趣味风味）。
+1. **Apple 底层设计哲学 + 双核心旗舰体系（纯血统 + 6 部位自由组合）**
+   - **全仓统一底层哲学**：基于 Apple Human Interface Guidelines（内容优先、先做减法、清晰层级、同心圆角、禁止玻璃叠玻璃、物理因果可打断），让界面从骨子里安静耐看、绝无廉价模板味。
+   - **Apple OS 27 全生态液态玻璃**（iOS 27 / macOS 27 Golden Gate / iPadOS 27 / watchOS 27 / visionOS 27）：光学折射边缘与随光标角度流动的 1px 镜面亮边、滚动边缘光学过渡、**Clear ↔ Regular ↔ Tinted 无级透度滑块**、macOS 27 通边液态侧栏与统一工具条、iPadOS 指针磁吸、watchOS 27 Smart Stack 情景卡与 visionOS 27 三分区控制中心。
+   - **OriginOS 7 空间光影与原子交互**：蓝河流畅引擎首帧可打断物理体验、**动态透彩三档材质**（Realistic 拟真 / Natural 自然 / Soft 柔和）、**Dynamic Glow 双层随手光晕与触点微涟漪**、原子动效 7.0 水滴流体与速度感知 Q 弹弹簧、原子卡片原位放大、**AI 原子工作台（Origin Workbench）**、**Origin Island + Snap & Go 情景原子岛**与夜间护眼 4.0。
+   - **三大旗舰手感重点打磨**：光学液态玻璃折射亮边 + 真实二阶可打断物理弹簧引擎 + 细腻克制的跟随鼠标交互（边缘追光、轻微磁吸、Dynamic Glow 柔光、焦点卡 `1°–2°` 微倾），同时保证高刷流畅与护眼清晰。
    - **按需加载的桌面 AI 与情景交互范式**：仅在做带 AI/智能建议的软件时启用，覆盖 Spotlight Ask AI、随处润色改写、情景建议胶囊、多模板摘要与高亮视图、AI 舒适阅读模式与透明可审计的代理隐私活动日志。
 2. **三套低饱和配色，一键试看**
    - 静海雾蓝适合效率、文件整理和 AI 助手。暖纸燕麦适合阅读、写作和长时专注。静谧石墨适合修图剪辑、数据和专业工具。两份样板间都支持浅色、深色、夜间护眼 4.0。[选色建议与精确色值](.agents/skills/winforge/references/color-palettes.md)
@@ -23,14 +25,17 @@ WinForge 是一套可以整包复制的 Windows 桌面软件设计与开发手�
 
 ---
 
-## 先看效果：双击打开两份离线样板间
+## 先看效果：双击打开三份离线样板间
 
-下面两份交互样板间**无需联网、无需安装任何环境**，直接用 Edge 或 Chrome 浏览器双击就能打开试玩，亲自体验无级液态玻璃、三档动态材质、通边侧栏、Smart Stack、三分区控制中心、Dynamic Glow、Origin Workbench、Snap & Go 原子岛与原位放大：
+下面三份交互样板间**无需联网、无需安装任何环境**，直接用 Edge 或 Chrome 浏览器双击就能打开试玩，亲手感受随鼠标流转的液态玻璃亮边、狂点也能中途打断的真实物理弹簧、细腻指针磁吸、Dynamic Glow 柔光、Workbench 工作台，以及自由拼搭并一键复制组合提示词：
 
-- **Apple OS 27 全生态液态玻璃样板间**：[.agents/skills/winforge/showcases/apple-liquid-glass.html](.agents/skills/winforge/showcases/apple-liquid-glass.html)
-- **OriginOS 7 光影原子样板间**：[.agents/skills/winforge/showcases/originos-atomic-light.html](.agents/skills/winforge/showcases/originos-atomic-light.html)
+- **Apple OS 27 液态玻璃纯血统样板间**：[.agents/skills/winforge/showcases/apple-liquid-glass.html](.agents/skills/winforge/showcases/apple-liquid-glass.html)
+- **OriginOS 7 光影原子纯血统样板间**：[.agents/skills/winforge/showcases/originos-atomic-light.html](.agents/skills/winforge/showcases/originos-atomic-light.html)
+- **双风格「6 大部位自由组合」桌面样板间（支持一键复制提示词）**：[.agents/skills/winforge/showcases/custom-fusion-studio.html](.agents/skills/winforge/showcases/custom-fusion-studio.html)
 
-> **试色顺序**：双击任一 HTML，在首页「界面配色」依次点三个名字，再从顶栏切到深色或护眼 4.0。Apple 可以同时拖「液态玻璃连续透度」，OriginOS 可以切「拟真 / 自然 / 柔和」看卡片边缘和跟手光晕。
+> **推荐试玩顺序**：
+> 1. 先双击打开任意一份纯血统样板间，慢慢移动鼠标感受玻璃边缘随光标流转的 1px 折光、按钮的轻微磁吸，再故意快速连点导航或动态岛感受“中途无缝打断的物理弹簧”。
+> 2. 再打开**自由组合样板间**，先试 3 套一键黄金预设，再按「导航骨架 / 材质光学 / 内容区范式 / 顶部岛 / 弹簧曲线 / 鼠标互动与配色」6 大部位自由拼搭；拼出最顺手的一套后，直接点**「一键复制组合提示词」**粘贴发给 AI 开工！
 
 > 以后你觉得某个圆角、玻璃通透度、三档材质或回弹手感还可以更好，直接打开样板间指出哪里要调，让 AI 同步改好样板间和规则手册，后面做的所有软件就会自动沿用你调好的新审美。
 
@@ -109,17 +114,19 @@ WinForge/
 └── .agents/skills/winforge/                             # 完整可独立拷贝的 Skill 包
     ├── SKILL.md                                         # 总指挥入口、行为铁律与按需阅读地图
     ├── references/
+    │   ├── apple-design-philosophy.md                   # Apple 设计理念：全仓通用底层设计哲学与自检清单
     │   ├── workflow-and-vibe-coding.md                  # 零基础协作约定、分轮规划与动工门槛
     │   ├── color-palettes.md                            # 三套配色、九组色值与按用途选色
     │   ├── style-apple-ios.md                           # Apple OS 27 全生态液态玻璃 1:1 手册
     │   ├── style-originos.md                            # OriginOS 7 空间光影与原子交互 1:1 手册
-    │   ├── motion-and-craft-guardrails.md               # 背景/按键/按钮/动效细节与去 AI 味红线
+    │   ├── motion-and-craft-guardrails.md               # 液态玻璃光学、可打断弹簧、跟手交互、6部位混搭与避坑红线
     │   ├── ai-and-contextual-patterns.md                # 【按需】桌面 AI 与情景交互范式手册
     │   ├── architecture-and-packaging.md                # 离线打包、按版本发布、上线核验与旧版回收
     │   └── project-hygiene-and-standards.md             # 文件夹分区、一次一提交与云端同步时机
     └── showcases/
-        ├── apple-liquid-glass.html                      # Apple OS 27 全生态液态玻璃交互样板间
-        └── originos-atomic-light.html                   # OriginOS 7 光影原子交互样板间
+        ├── apple-liquid-glass.html                      # Apple OS 27 全生态液态玻璃纯血统样板间
+        ├── originos-atomic-light.html                   # OriginOS 7 光影原子纯血统样板间
+        └── custom-fusion-studio.html                    # 双风格 6 大部位自由组合桌面样板间（支持一键复制提示词）
 ```
 
 ---

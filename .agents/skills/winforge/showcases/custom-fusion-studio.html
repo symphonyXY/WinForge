@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="zh-CN"
+  data-theme="light"
+  data-palette="mist"
+  data-shell="sidebar"
+  data-optics="hybrid"
+  data-mat="natural"
+  data-content="fusion"
+  data-island="origin"
+  data-spring="origin"
+  data-fx-rim="on"
+  data-fx-magnet="on"
+  data-fx-glow="on"
+  data-fx-tilt="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinForge 自由组合样板间 · Apple × OriginOS 6 大部位随心拼搭</title>
+  <style>
+    /* =========================================================================
+       WinForge 自由组合桌面样板间（真实桌面软件仿真 + 6 大部位实时拼搭 + 一键复制提示词）
+       底层哲学：Apple 设计理念（内容优先 · 克制减法 · 同心圆角 · 禁止玻璃叠玻璃）
+       ========================================================================= */
+    :root {
+      --font-sans: "SF Pro Display", "Plus Jakarta Sans", "Inter", "HarmonyOS Sans SC", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+
+      /* 动态光学参数（受 Apple 连续滑块 / OriginOS 三档材质 / 混合折射实时驱动） */
+      --surf-alpha: 0.68;
+      --surf-blur: 22px;
+      --surf-sat: 185%;
+      --rim-boost: 0.70;
+
+      --glass-bg: color-mix(in srgb, var(--surface-solid) calc(var(--surf-alpha) * 100%), transparent);
+      --glass-strong: color-mix(in srgb, var(--surface-solid) calc(min(0.95, var(--surf-alpha) + 0.16) * 100%), transparent);
+      --card-radius: 24px;
+      --inner-radius: 14px;
+      --card-shadow: 0 14px 36px -12px rgb(0 0 0 / 13%), 0 2px 8px rgb(0 0 0 / 4%);
+      --island-border: rgb(255 255 255 / 15%);
+    }
+
+    /* 三套低饱和配色 × 三种明暗外观（完整共享 references/color-palettes.md 九组 sRGB） */
+    [data-palette="mist"][data-theme="light"] {
+      --window-bg: #E7EDF1; --surface-solid: #F6F9FB; --ambient: #B6C8D5; --highlight: #E3EDF4;
+      --text-primary: #202E39; --text-secondary: #404F5A; --accent: #34556D; --on-accent: #F9FBFC;
+    }
+    [data-palette="mist"][data-theme="dark"] {
+      --window-bg: #161E25; --surface-solid: #232D36; --ambient: #394A58; --highlight: #8198A8;
+      --text-primary: #E3EAF0; --text-secondary: #C1CDD6; --accent: #B8CDDD; --on-accent: #182631;
+    }
+    [data-palette="mist"][data-theme="eyecare"] {
+      --window-bg: #181D21; --surface-solid: #252B30; --ambient: #303A41; --highlight: #677984;
+      --text-primary: #D6DCDD; --text-secondary: #B7C1C5; --accent: #ABBFCB; --on-accent: #1C282E;
+    }
+    [data-palette="oat"][data-theme="light"] {
+      --window-bg: #F0ECE6; --surface-solid: #FBF8F3; --ambient: #D4C7B8; --highlight: #F4ECE1;
+      --text-primary: #302B27; --text-secondary: #53483E; --accent: #625143; --on-accent: #FCFAF6;
+    }
+    [data-palette="oat"][data-theme="dark"] {
+      --window-bg: #211E1B; --surface-solid: #312C28; --ambient: #4C433B; --highlight: #A99B8E;
+      --text-primary: #EFE8E0; --text-secondary: #D3C7BC; --accent: #D5C4B4; --on-accent: #2C241E;
+    }
+    [data-palette="oat"][data-theme="eyecare"] {
+      --window-bg: #201D1A; --surface-solid: #2B2724; --ambient: #38322D; --highlight: #817468;
+      --text-primary: #DFD8CF; --text-secondary: #BFB5AA; --accent: #C3B4A6; --on-accent: #29221D;
+    }
+    [data-palette="graphite"][data-theme="light"] {
+      --window-bg: #ECECEC; --surface-solid: #FAFAFA; --ambient: #C4C4C4; --highlight: #ECECEC;
+      --text-primary: #272727; --text-secondary: #494949; --accent: #494949; --on-accent: #FAFAFA;
+    }
+    [data-palette="graphite"][data-theme="dark"] {
+      --window-bg: #1A1A1A; --surface-solid: #2C2C2C; --ambient: #444444; --highlight: #989898;
+      --text-primary: #EAEAEA; --text-secondary: #CBCBCB; --accent: #CCCCCC; --on-accent: #222222;
+    }
+    [data-palette="graphite"][data-theme="eyecare"] {
+      --window-bg: #1C1C1C; --surface-solid: #272727; --ambient: #303030; --highlight: #727272;
+      --text-primary: #DADADA; --text-secondary: #BABABA; --accent: #B9B9B9; --on-accent: #202020;
+    }
+
+    :root {
+      color-scheme: light;
+      --stage-bg: color-mix(in srgb, var(--window-bg) 74%, var(--ambient));
+      --subtle: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+      --hover: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
+      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+      --rim: color-mix(in srgb, var(--highlight) 78%, white);
+      --rim-hot: color-mix(in srgb, white 92%, var(--highlight));
+      --glow-spot: color-mix(in srgb, var(--accent) 18%, var(--highlight));
+      --island-bg: #1E2228;
+      --island-text: #F2F5F7;
+      --island-muted: #BFC7CE;
+      --window-border: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
+      --window-shadow: 0 36px 96px -22px rgb(0 0 0 / 23%), 0 4px 18px rgb(0 0 0 / 7%);
+    }
+    :root:is([data-theme="dark"], [data-theme="eyecare"]) {
+      color-scheme: dark;
+      --rim: color-mix(in srgb, var(--highlight) 38%, transparent);
+      --rim-hot: color-mix(in srgb, var(--highlight) 88%, white);
+      --glow-spot: color-mix(in srgb, var(--accent) 24%, transparent);
+      --island-bg: #14171A;
+      --window-border: var(--rim);
+      --card-shadow: 0 22px 48px -14px rgb(0 0 0 / 56%), 0 2px 10px rgb(0 0 0 / 30%);
+      --window-shadow: 0 40px 104px -18px rgb(0 0 0 / 70%);
+    }
+    [data-theme="eyecare"] {
+      --rim-hot: color-mix(in srgb, var(--highlight) 62%, transparent);
+      --glow-spot: color-mix(in srgb, var(--accent) 16%, transparent);
+      --island-text: #DDE2E4;
+    }
+
+    /* 按内容范式自动微调圆角基因（Apple 22px vs OriginOS 26px vs 融合 24px） */
+    [data-content="apple"]  { --card-radius: 22px; --inner-radius: 13px; }
+    [data-content="atomic"] { --card-radius: 26px; --inner-radius: 15px; }
+    [data-content="fusion"] { --card-radius: 24px; --inner-radius: 14px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(960px 640px at 14% 12%, color-mix(in srgb, var(--ambient) 45%, transparent), transparent 64%),
+        radial-gradient(860px 580px at 86% 86%, color-mix(in srgb, var(--highlight) 42%, transparent), transparent 64%),
+        var(--stage-bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       主桌面软件仿真窗口（实时响应 3 种导航骨架：sidebar / dock / topbar）
+       ========================================================================= */
+    .app-window {
+      position: relative;
+      width: min(1320px, 100%);
+      height: min(840px, 100%);
+      max-height: 100%;
+      border-radius: 26px;
+      background: var(--window-bg);
+      border: 1px solid var(--window-border);
+      box-shadow: var(--window-shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 228px 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      transition: grid-template-columns 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-shell="dock"] .app-window,
+    [data-shell="topbar"] .app-window {
+      grid-template-columns: 0px 1fr;
+    }
+
+    /* 柔和环境光层 + 光标流动氛围光 */
+    .ambient-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .amb { position: absolute; border-radius: 999px; filter: blur(72px); opacity: 0.62; }
+    .amb-1 { width: 460px; height: 460px; left: -90px; top: -100px; background: radial-gradient(circle, var(--ambient), transparent 72%); }
+    .amb-2 { width: 520px; height: 440px; right: -110px; bottom: -130px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, var(--ambient)), transparent 74%); }
+    .amb-3 { width: 340px; height: 320px; left: 42%; top: 24%; background: radial-gradient(circle, var(--highlight), transparent 72%); opacity: 0.45; }
+    .amb-cursor {
+      position: absolute; width: 380px; height: 380px; border-radius: 999px;
+      background: radial-gradient(circle, var(--glow-spot), transparent 68%);
+      filter: blur(46px); opacity: 0.50;
+      transform: translate3d(-50%, -50%, 0); left: 50%; top: 50%;
+      transition: opacity 260ms ease;
+    }
+    [data-fx-glow="off"] .amb-cursor { opacity: 0; }
+    [data-theme="eyecare"] .amb { opacity: 0.34; }
+    [data-theme="eyecare"] .amb-cursor { opacity: 0.24; }
+
+    /* =========================================================================
+       独立可控的双层光影表面（边缘追光 data-fx-rim + 内部 Dynamic Glow data-fx-glow）
+       ========================================================================= */
+    .fx-surface { position: relative; isolation: isolate; overflow: hidden; }
+    .fx-surface::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.25px;
+      background: radial-gradient(
+        280px circle at var(--px, -420px) var(--py, -420px),
+        var(--rim-hot),
+        color-mix(in srgb, var(--accent) 28%, var(--rim-hot)) 42%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none; z-index: 4;
+      opacity: calc(0.38 + var(--rim-boost, 0.70) * 0.62);
+      transition: opacity 220ms ease;
+    }
+    .fx-surface::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(
+        330px circle at var(--px, -420px) var(--py, -420px),
+        var(--glow-spot),
+        transparent 66%
+      );
+      pointer-events: none; z-index: 1; opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .fx-surface:hover::after { opacity: 0.42; }
+    :root:not([data-theme="light"]) .fx-surface:hover::after { opacity: 0.50; }
+    [data-fx-rim="off"] .fx-surface::before { opacity: 0 !important; }
+    [data-fx-glow="off"] .fx-surface::after { opacity: 0 !important; }
+
+    .tap-ripple {
+      position: absolute; border-radius: 999px; pointer-events: none; z-index: 2;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, var(--rim-hot)), transparent 70%);
+      transform: translate(-50%, -50%) scale(0.14); opacity: 0.7;
+      animation: rFade 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rFade { to { transform: translate(-50%, -50%) scale(2.7); opacity: 0; } }
+
+    /* =========================================================================
+       ① 左侧通边液态侧栏（仅 data-shell="sidebar" 激活）
+       ========================================================================= */
+    .sidebar {
+      position: relative; z-index: 6; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+      padding: 14px 12px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      -webkit-backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      border-right: 1px solid var(--window-border);
+      box-shadow: inset -1px 0 0 color-mix(in srgb, var(--highlight) 26%, transparent), inset 0 1px 0 var(--rim);
+      overflow: hidden;
+      transition: opacity 240ms ease, padding 280ms ease;
+    }
+    [data-shell="dock"] .sidebar,
+    [data-shell="topbar"] .sidebar {
+      opacity: 0; padding-left: 0; padding-right: 0; pointer-events: none; border-right-color: transparent;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
+      color: var(--on-accent); display: grid; place-items: center;
+      box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--accent) 48%, transparent), inset 0 1px 0 rgb(255 255 255 / 35%);
+    }
+    .brand-title { font-size: 13.5px; font-weight: 650; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); }
+
+    .side-nav { position: relative; display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 0; }
+    .side-indicator {
+      position: absolute; left: 0; right: 0; top: 0; height: 36px; border-radius: 11px;
+      background: var(--surface-solid);
+      box-shadow: 0 4px 14px -3px rgb(0 0 0 / 12%), inset 0 1px 0 var(--rim-hot);
+      pointer-events: none; z-index: 0; will-change: transform;
+    }
+    .side-item {
+      position: relative; z-index: 1; height: 36px; padding: 0 11px;
+      border: none; background: transparent; border-radius: 11px;
+      display: flex; align-items: center; gap: 9px;
+      color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer; text-align: left;
+    }
+    .side-item.active { color: var(--text-primary); font-weight: 650; }
+
+    .side-summary {
+      margin-top: auto; flex-shrink: 0; padding: 10px 12px; border-radius: 15px;
+      background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+      border: 1px solid var(--hover);
+      font-size: 11.5px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .side-summary strong { color: var(--text-primary); display: block; margin-bottom: 4px; font-size: 12px; }
+
+    /* =========================================================================
+       右侧主工作舞台 + 顶栏 + 动态岛 + 底部水滴胶囊
+       ========================================================================= */
+    .main-stage {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; height: 100%; min-width: 0; min-height: 0;
+    }
+
+    .topbar {
+      position: relative; z-index: 20;
+      height: 54px; padding: 0 14px 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-shrink: 0;
+      transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
+    }
+    .topbar.scrolled {
+      background: color-mix(in srgb, var(--surface-solid) calc(var(--surf-alpha) * 90%), transparent);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: 0 10px 24px -14px rgb(0 0 0 / 16%), inset 0 -1px 0 var(--hover);
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; }
+    .top-brand-mini { display: none; align-items: center; gap: 8px; }
+    [data-shell="dock"] .top-brand-mini,
+    [data-shell="topbar"] .top-brand-mini { display: flex; }
+
+    /* 紧凑顶栏导航（仅 data-shell="topbar" 显示） */
+    .top-inline-nav {
+      display: none; padding: 3px; border-radius: 999px;
+      background: var(--subtle); border: 1px solid var(--hover);
+    }
+    [data-shell="topbar"] .top-inline-nav { display: inline-flex; gap: 2px; }
+    .top-inline-nav button {
+      height: 26px; padding: 0 11px; border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .top-inline-nav button.active {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 600;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+    }
+
+    .win-controls { display: inline-flex; gap: 4px; margin-left: 2px; }
+    .win-btn {
+      width: 32px; height: 28px; border-radius: 9px; border: none;
+      background: transparent; color: var(--text-secondary);
+      display: grid; place-items: center; cursor: pointer; will-change: transform;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .win-btn:hover { background: var(--hover); color: var(--text-primary); }
+    .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
+
+    /* ④ 顶部动态岛（可无缝切换 Apple 灵动岛 vs OriginOS Snap & Go 原子岛） */
+    .island-anchor {
+      position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+      z-index: 35; display: flex; flex-direction: column; align-items: center;
+    }
+    .island-pill {
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--island-border);
+      background: var(--island-bg); color: var(--island-text);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 10px 26px -6px rgb(0 0 0 / 34%), inset 0 1px 0 rgb(255 255 255 / 16%);
+      will-change: transform;
+    }
+    .island-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    .island-tag {
+      font-size: 10.5px; font-weight: 650; padding: 2px 7px; border-radius: 999px;
+      background: rgb(255 255 255 / 12%); color: var(--island-text);
+    }
+    .island-popover {
+      position: absolute; top: 42px; width: 340px;
+      padding: 16px 18px; border-radius: 22px;
+      background: var(--island-bg); color: var(--island-text);
+      border: 1px solid var(--island-border);
+      box-shadow: 0 26px 58px -14px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 16%);
+      transform-origin: top center;
+      pointer-events: none; opacity: 0; will-change: transform, opacity;
+    }
+    .island-popover.interactive { pointer-events: auto; }
+
+    /* =========================================================================
+       真实桌面软件模拟画布（星澜工作台 · 随 6 大部位实时重构呈现）
+       ========================================================================= */
+    .canvas-scroll {
+      position: relative; flex: 1; overflow-y: auto;
+      padding: 12px 24px 92px;
+    }
+    .canvas-scroll::-webkit-scrollbar { width: 6px; }
+    .canvas-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      border-radius: 999px;
+    }
+
+    .hero-strip {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .hero-strip h1 { font-size: 22px; font-weight: 650; letter-spacing: -0.025em; }
+    .hero-strip p { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+
+    .preset-strip {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .preset-chip {
+      height: 32px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--hover);
+      background: var(--glass-bg); color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; will-change: transform;
+      box-shadow: inset 0 1px 0 var(--rim);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .preset-chip.active {
+      background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600;
+    }
+
+    /* 通用高颜值按钮 */
+    .btn {
+      position: relative; overflow: hidden;
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; will-change: transform;
+      transition: filter 140ms ease, background 140ms ease;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      border: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white), var(--accent));
+      color: var(--on-accent);
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--accent) 50%, transparent), inset 0 1px 0 rgb(255 255 255 / 32%);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-glass {
+      border: 1px solid var(--hover);
+      background: var(--glass-strong); color: var(--text-primary);
+      box-shadow: inset 0 1px 0 var(--rim);
+    }
+    .btn-glass:hover { background: var(--surface-solid); }
+
+    /* 内容卡片体系 */
+    .work-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 15px; }
+    .bento-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .surface-card {
+      border-radius: var(--card-radius);
+      padding: 18px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      -webkit-backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), var(--card-shadow);
+      will-change: transform;
+      transition: border-radius 240ms ease;
+    }
+    .surface-card.solid-content {
+      background: var(--glass-strong);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .surface-card.clickable { cursor: pointer; }
+    .c-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; position: relative; z-index: 3; }
+    .c-title { font-size: 14.5px; font-weight: 650; }
+    .c-pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .c-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; position: relative; z-index: 3; }
+    .c-big { font-size: 32px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 2px; position: relative; z-index: 3; }
+
+    /* 根据 ③ 主内容区范式 控制哪些区块高亮/显现 */
+    .block-origin, .block-apple { transition: opacity 220ms ease; }
+    [data-content="apple"] .block-origin-only { display: none; }
+    [data-content="atomic"] .block-apple-only { display: none; }
+
+    /* Workbench 多任务条 */
+    .wb-mini-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; position: relative; z-index: 3; }
+    .wb-tab {
+      height: 30px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid var(--hover); background: var(--subtle);
+      color: var(--text-secondary); font-family: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; will-change: transform;
+    }
+    .wb-tab.active { background: var(--surface-solid); color: var(--text-primary); font-weight: 650; box-shadow: 0 3px 10px rgb(0 0 0 / 8%); }
+    .wb-panel {
+      padding: 14px 16px; border-radius: var(--inner-radius);
+      background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+      border: 1px solid var(--hover);
+      font-size: 13px; line-height: 1.7; color: var(--text-primary);
+      position: relative; z-index: 3;
+    }
+
+    /* Smart Stack 迷你情景堆叠卡（严格禁止后层透字） */
+    .mini-stack { position: relative; height: 126px; margin-top: 10px; cursor: pointer; z-index: 3; }
+    .ms-card {
+      position: absolute; inset: 0 0 16px 0;
+      border-radius: 16px; padding: 14px 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--window-border);
+      box-shadow: 0 10px 22px -10px rgb(0 0 0 / 16%), inset 0 1px 0 var(--rim);
+      transition: transform 320ms cubic-bezier(0.28, 1.14, 0.36, 1), opacity 220ms ease;
+    }
+    .ms-inner { transition: opacity 160ms ease; }
+    .ms-card[data-pos="0"] { transform: translateY(0) scale(1); z-index: 3; opacity: 1; }
+    .ms-card[data-pos="0"] .ms-inner { opacity: 1; }
+    .ms-card[data-pos="1"] { transform: translateY(10px) scale(0.95); z-index: 2; opacity: 0.78; }
+    .ms-card[data-pos="1"] .ms-inner { opacity: 0; }
+    .ms-card[data-pos="2"] { transform: translateY(18px) scale(0.90); z-index: 1; opacity: 0.50; }
+    .ms-card[data-pos="2"] .ms-inner { opacity: 0; }
+
+    /* visionOS 三分区控制条 */
+    .tri-zone { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; position: relative; z-index: 3; }
+    .tri-tile {
+      padding: 11px 10px; border-radius: var(--inner-radius);
+      background: var(--subtle); border: 1px solid var(--hover);
+      text-align: left; cursor: pointer; font-family: inherit; color: var(--text-primary);
+      will-change: transform;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .tri-tile:hover { background: var(--surface-solid); }
+    .tri-tile.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .tri-tile strong { display: block; font-size: 12px; margin-bottom: 2px; }
+    .tri-tile span { font-size: 11px; color: var(--text-secondary); }
+
+    /* 底部水滴悬浮胶囊（仅 data-shell="dock" 显示） */
+    .bottom-dock-wrap {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      z-index: 26; opacity: 0; pointer-events: none;
+      transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-shell="dock"] .bottom-dock-wrap { opacity: 1; pointer-events: auto; }
+    .bottom-dock {
+      position: relative; display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px; border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      -webkit-backdrop-filter: blur(var(--surf-blur)) saturate(var(--surf-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), 0 18px 38px -10px rgb(0 0 0 / 24%);
+    }
+    .dock-pill-bg {
+      position: absolute; left: 5px; top: 5px; bottom: 5px; border-radius: 999px;
+      background: var(--surface-solid);
+      box-shadow: 0 5px 16px -3px rgb(0 0 0 / 14%), inset 0 1px 0 var(--rim-hot);
+      pointer-events: none; will-change: transform, width;
+    }
+    .dock-btn {
+      position: relative; z-index: 1; height: 34px; padding: 0 15px;
+      border: none; border-radius: 999px; background: transparent;
+      color: var(--text-secondary); font-family: inherit; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; will-change: transform;
+    }
+    .dock-btn.active { color: var(--accent); font-weight: 650; }
+
+    /* =========================================================================
+       右侧悬浮可收放「6 大部位自由拼搭工作台」抽屉 + 右下悬浮呼出胶囊
+       ========================================================================= */
+    .studio-fab {
+      position: absolute; right: 18px; bottom: 18px; z-index: 42;
+      height: 40px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--window-border));
+      background: var(--surface-solid); color: var(--text-primary);
+      font-family: inherit; font-size: 12.5px; font-weight: 650;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 16px 36px -8px rgb(0 0 0 / 24%), inset 0 1px 0 var(--rim-hot);
+      will-change: transform;
+    }
+    .studio-drawer {
+      position: absolute; top: 56px; right: 14px; bottom: 14px; width: 364px; z-index: 45;
+      max-height: calc(100% - 70px);
+      border-radius: 22px;
+      background: var(--surface-solid);
+      border: 1px solid var(--window-border);
+      box-shadow: 0 30px 76px -14px rgb(0 0 0 / 34%), inset 0 1px 0 var(--rim-hot);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translate3d(400px, 0, 0);
+      opacity: 0; pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .studio-drawer.open { pointer-events: auto; }
+    .drawer-head {
+      flex-shrink: 0;
+      padding: 13px 16px; border-bottom: 1px solid var(--hover);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 12px 15px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer-body::-webkit-scrollbar { width: 5px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-primary) 18%, transparent); border-radius: 999px; }
+
+    .part-group { display: flex; flex-direction: column; gap: 7px; }
+    .part-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 650; color: var(--text-primary);
+    }
+    .part-label span:last-child { font-weight: 500; font-size: 11px; color: var(--text-secondary); }
+    .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: var(--subtle); border: 1px solid var(--hover); }
+    .seg-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-opt {
+      height: 30px; padding: 0 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .seg-opt.active {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 650;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    }
+
+    .fx-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .fx-chip {
+      height: 32px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid var(--hover); background: var(--subtle);
+      color: var(--text-secondary); font-family: inherit; font-size: 11.5px; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    .fx-chip.on {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 36%, transparent); font-weight: 600;
+    }
+
+    .range-box {
+      padding: 8px 10px; border-radius: 12px; background: var(--subtle);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    input[type="range"].studio-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) var(--pct, 50%), var(--hover) var(--pct, 50%));
+      outline: none; cursor: pointer;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 999px;
+      background: #FFFFFF; border: 1px solid rgb(0 0 0 / 12%); box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    }
+
+    .drawer-foot {
+      flex-shrink: 0;
+      padding: 12px 15px 14px; border-top: 1px solid var(--hover);
+      display: flex; gap: 8px; background: var(--surface-solid);
+    }
+
+    /* 原子卡原位放大 & 提示词预览弹层 */
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 60;
+      background: rgb(0 0 0 / 28%); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: min(560px, 100%); border-radius: 24px; padding: 22px 24px;
+      background: var(--surface-solid); border: 1px solid var(--window-border);
+      box-shadow: 0 32px 80px -16px rgb(0 0 0 / 40%), inset 0 1px 0 var(--rim-hot);
+      transform: scale(0.95) translateY(8px);
+      transition: transform 260ms cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card { transform: scale(1) translateY(0); }
+    .prompt-pre {
+      margin: 12px 0 16px; padding: 14px 16px; border-radius: 14px;
+      background: var(--subtle); border: 1px solid var(--hover);
+      font-family: inherit; font-size: 13px; line-height: 1.7;
+      color: var(--text-primary); white-space: pre-wrap; user-select: all;
+      max-height: 280px; overflow-y: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 1020px) {
+      .island-anchor { display: none; }
+      .canvas-scroll { padding-bottom: 108px; }
+    }
+    @media (max-width: 980px) {
+      .app-window { grid-template-columns: 0px 1fr; }
+      .sidebar { opacity: 0; pointer-events: none; }
+      .work-grid { grid-template-columns: 1fr; }
+      .studio-drawer { width: min(356px, calc(100% - 28px)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-window" id="appWindow">
+    <!-- 环境光与光标随动柔光 -->
+    <div class="ambient-stage" aria-hidden="true">
+      <div class="amb amb-1"></div>
+      <div class="amb amb-2"></div>
+      <div class="amb amb-3"></div>
+      <div class="amb-cursor" id="ambCursor"></div>
+    </div>
+
+    <!-- ① 左侧通边液态侧栏（Apple 骨架模式显现） -->
+    <aside class="sidebar" aria-label="主侧栏">
+      <div class="brand-row">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"></path><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"></path></svg>
+        </div>
+        <div>
+          <div class="brand-title">星澜桌面工作台</div>
+          <div class="brand-sub">WinForge 自由组合仿真</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <div class="side-indicator" id="sideIndicator"></div>
+        <button class="side-item active" type="button" data-nav="today">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+          <span>今日专注与整理</span>
+        </button>
+        <button class="side-item" type="button" data-nav="inbox">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"></path></svg>
+          <span>截图与文档归档</span>
+        </button>
+        <button class="side-item" type="button" data-nav="notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+          <span>灵感笔记草稿</span>
+        </button>
+      </nav>
+
+      <div class="side-summary" id="sideComboSummary">
+        <strong>当前拼搭摘要</strong>
+        <span id="summaryText">Apple 通边侧栏 · 混合折射 · OriginOS 弹簧</span>
+      </div>
+    </aside>
+
+    <!-- 主工作舞台 -->
+    <div class="main-stage">
+      <!-- ④ 顶部动态岛（可在 Apple 灵动岛 ↔ OriginOS Snap & Go 原子岛间实时切换） -->
+      <div class="island-anchor">
+        <button class="island-pill magnetic" id="islandPill" type="button" aria-expanded="false">
+          <span class="island-dot"></span>
+          <span class="island-tag" id="islandTag">Snap & Go</span>
+          <span id="islandLabel">识别到 3 张新截图 · 点我体验弹簧</span>
+        </button>
+        <div class="island-popover" id="islandPopover" role="dialog" aria-label="顶部动态岛详情">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="islandPopTitle" style="font-size:13.5px;">OriginOS 情景原子岛</strong>
+            <span id="islandSpringBadge" style="font-size:11px;color:var(--island-muted);">OriginOS Q 弹</span>
+          </div>
+          <p id="islandPopDesc" style="font-size:12.5px;color:var(--island-muted);line-height:1.6;margin-bottom:14px;">切换右侧「物理弹簧手感」后再连点顶部胶囊，就能立刻对比 Apple 精准阻尼与 OriginOS Q 弹回弹的手感差别。</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button class="btn btn-glass" id="closeIslandBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;background:rgb(255 255 255 / 10%);color:var(--island-text);border-color:rgb(255 255 255 / 14%);">收起</button>
+            <button class="btn btn-primary" id="islandActionBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;">一键归档</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一体化融合顶栏 -->
+      <header class="topbar" id="topbar">
+        <div class="top-left">
+          <div class="top-brand-mini">
+            <div class="brand-icon" style="width:28px;height:28px;border-radius:9px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"></path></svg>
+            </div>
+            <span class="brand-title">星澜工作台</span>
+          </div>
+          <div class="top-inline-nav" role="navigation" aria-label="顶栏快捷导航">
+            <button type="button" class="active" data-nav="today">今日专注</button>
+            <button type="button" data-nav="inbox">文件归档</button>
+            <button type="button" data-nav="notes">灵感草稿</button>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <button class="btn btn-glass magnetic" id="topOpenStudioBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"></path></svg>
+            <span>自由拼搭面板</span>
+          </button>
+          <div class="win-controls">
+            <button class="win-btn magnetic" type="button" data-tip="最小化窗口" aria-label="最小化">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h8"></path></svg>
+            </button>
+            <button class="win-btn magnetic" type="button" data-tip="最大化 / 还原" aria-label="最大化">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="2"></rect></svg>
+            </button>
+            <button class="win-btn close magnetic" type="button" data-tip="安全退出并保存状态" aria-label="关闭">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m3 3 6 6M9 3 3 9"></path></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 模拟桌面应用内容区 -->
+      <main class="canvas-scroll" id="canvasScroll">
+        <div class="hero-strip">
+          <div>
+            <h1 id="stageHeading">今日专注与桌面整理</h1>
+            <p id="stageSub">先点下方 3 套黄金预设感受不同混搭，再打开右下角「自由拼搭」微调 6 大部位，满意后一键复制给 AI 开工。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary magnetic ripple-target" id="quickCopyBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>一键复制当前组合提示词</span>
+            </button>
+            <button class="btn btn-glass magnetic ripple-target" id="previewPromptBtn" type="button">预览提示词</button>
+          </div>
+        </div>
+
+        <!-- 3 套一键黄金预设 -->
+        <div class="preset-strip" role="group" aria-label="一键黄金组合预设">
+          <button class="preset-chip active magnetic" type="button" data-preset="apple-origin">预设 A · Apple 骨架 × OriginOS 光影（推荐）</button>
+          <button class="preset-chip magnetic" type="button" data-preset="origin-apple">预设 B · OriginOS 原子骨架 × Apple 液态玻璃</button>
+          <button class="preset-chip magnetic" type="button" data-preset="minimal-pro">预设 C · 极简全能效率融合（安静办公）</button>
+        </div>
+
+        <!-- 真实软件工作台布局 -->
+        <div class="work-grid">
+          <div class="col-stack">
+            <!-- Bento 原子焦点双卡（支持点击原位展开查看详情） -->
+            <div class="bento-2">
+              <article class="surface-card fx-surface tilt-card clickable ripple-target" data-expand-title="专注番茄与桌面静音" data-expand-body="当前处于深度专注第 2 轮。融合方案同时吸收 Apple 的克制字号阶梯与 OriginOS 的大数字一眼直达，工作时绝不弹出杂乱提醒。">
+                <div class="c-head">
+                  <span class="c-title">当前专注倒计时</span>
+                  <span class="c-pill">进行中</span>
+                </div>
+                <div class="c-big" id="focusClock">24:18</div>
+                <p class="c-desc">点击卡片预览原位详情；移动光标感受 1.25px 折光亮边与 1.5° 微倾。</p>
+              </article>
+
+              <article class="surface-card fx-surface tilt-card clickable ripple-target" data-expand-title="截图自动归档预览" data-expand-body="下载目录新捕获 12 张截图，将按月份归档并自动给同名文件编号，原图 100% 保留，随时一键撤销。">
+                <div class="c-head">
+                  <span class="c-title">待整理新截图</span>
+                  <span class="c-pill">12 张</span>
+                </div>
+                <div class="c-big">94%</div>
+                <p class="c-desc">本月已完成自动整理；每次操作写入大白话中文活动日志。</p>
+              </article>
+            </div>
+
+            <!-- OriginOS Workbench 多任务并行区（在 fusion / atomic 模式下显示） -->
+            <article class="surface-card solid-content fx-surface block-origin-only">
+              <div class="c-head">
+                <span class="c-title">Origin Workbench 多任务并行工作区</span>
+                <span class="c-pill">一屏多任务保活</span>
+              </div>
+              <p class="c-desc">切换不同并行任务，上下文状态互不丢失；内容正文采用高可读底面，遵守 Apple 内容优先原则。</p>
+              <div class="wb-mini-tabs">
+                <button class="wb-tab active magnetic" type="button" data-wb="plan">新版规划清单</button>
+                <button class="wb-tab magnetic" type="button" data-wb="files">待归档文件 (12)</button>
+                <button class="wb-tab magnetic" type="button" data-wb="log">隐私活动日志</button>
+              </div>
+              <div class="wb-panel" id="wbPanel">
+                • <strong>界面骨架</strong>：可一键切换 Apple 通边液态侧栏、OriginOS 底部水滴胶囊或极简顶栏。<br />
+                • <strong>核心交互</strong>：所有切换、动态岛、磁吸按钮全部由实时二阶物理弹簧驱动，中途点击无缝反转。<br />
+                • <strong>交付铁律</strong>：离线 <code>Setup.exe</code> 内置字体与运行环境，断网新电脑双击直接启动。
+              </div>
+            </article>
+          </div>
+
+          <div class="col-stack">
+            <!-- watchOS Smart Stack 迷你挂件（fusion / apple 模式显示，严禁后层透字） -->
+            <article class="surface-card fx-surface tilt-card block-apple-only">
+              <div class="c-head">
+                <span class="c-title">watchOS Smart Stack 情景挂件</span>
+                <button class="btn btn-glass magnetic" id="nextMiniStackBtn" type="button" style="height:26px;padding:0 10px;font-size:11.5px;">翻卡</button>
+              </div>
+              <p class="c-desc">点击或滚轮翻动；被遮挡的后层卡片自动隐藏文字，绝不透字重影。</p>
+              <div class="mini-stack" id="miniStack">
+                <div class="ms-card" data-pos="0">
+                  <div class="ms-inner">
+                    <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;">今日下一件事 · 15:00</div>
+                    <strong style="font-size:15px;display:block;margin-bottom:4px;">导出离线 Setup.exe 验收包</strong>
+                    <span style="font-size:12px;color:var(--text-secondary);">将自动生成中文更新说明与 SHA-256 指纹</span>
+                  </div>
+                </div>
+                <div class="ms-card" data-pos="1">
+                  <div class="ms-inner">
+                    <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;">快捷回退保护</div>
+                    <strong style="font-size:15px;display:block;margin-bottom:4px;">本地 Git 已安全存档</strong>
+                    <span style="font-size:12px;color:var(--text-secondary);">任何大改前均保留可随时找回的干净版本</span>
+                  </div>
+                </div>
+                <div class="ms-card" data-pos="2">
+                  <div class="ms-inner">
+                    <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;">护眼对比度自检</div>
+                    <strong style="font-size:15px;display:block;margin-bottom:4px;">全部 9 组配色 ≥ 4.5:1</strong>
+                    <span style="font-size:12px;color:var(--text-secondary);">深色与护眼 4.0 自动收敛亮边反光</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- visionOS 三分区快捷控制（fusion / apple 模式显示） -->
+            <article class="surface-card fx-surface block-apple-only">
+              <div class="c-head">
+                <span class="c-title">visionOS 三分区快捷控制</span>
+                <span class="c-pill">一触直达</span>
+              </div>
+              <p class="c-desc">通知播放、核心控制与环境氛围分区清晰，不把二十个开关堆成一团。</p>
+              <div class="tri-zone">
+                <button class="tri-tile on magnetic" type="button" data-tri="雨声白噪音"><strong>柔和雨声</strong><span>轻播中</span></button>
+                <button class="tri-tile on magnetic" type="button" data-tri="勿扰静音"><strong>专注勿扰</strong><span>已开启</span></button>
+                <button class="tri-tile magnetic" type="button" data-tri="自动护眼"><strong>夜间护眼</strong><span>待切换</span></button>
+              </div>
+            </article>
+
+            <!-- 纯原子模式下的快捷说明卡（仅 atomic 模式补充右栏饱满度） -->
+            <article class="surface-card fx-surface block-origin-only">
+              <div class="c-head">
+                <span class="c-title">当前光学与弹簧实时参数</span>
+                <span class="c-pill" id="liveParamBadge">OriginOS Q 弹</span>
+              </div>
+              <div class="c-desc" id="liveParamText" style="line-height:1.85;">
+                骨架：Apple 通边液态侧栏<br />
+                光学：混合折射液态玻璃（透度 52%）<br />
+                弹簧：stiffness 330 / damping 21（首帧可打断）
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <!-- ① 底部水滴悬浮导航胶囊（OriginOS 骨架模式显现，支持速度拉伸与无缝打断） -->
+      <div class="bottom-dock-wrap">
+        <nav class="bottom-dock fx-surface" id="bottomDock" aria-label="底部悬浮导航">
+          <div class="dock-pill-bg" id="dockPillBg"></div>
+          <button class="dock-btn active magnetic" type="button" data-nav="today">今日专注</button>
+          <button class="dock-btn magnetic" type="button" data-nav="inbox">文件归档</button>
+          <button class="dock-btn magnetic" type="button" data-nav="notes">灵感草稿</button>
+        </nav>
+      </div>
+
+      <!-- 右下悬浮呼出自由拼搭胶囊 -->
+      <button class="studio-fab magnetic" id="studioFab" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
+        <span id="studioFabLabel">展开 6 部位自由拼搭</span>
+      </button>
+
+      <!-- 右侧可收放 6 大部位自由拼搭抽屉（弹簧滑入滑出） -->
+      <aside class="studio-drawer" id="studioDrawer" aria-label="6 大部位自由拼搭面板">
+        <div class="drawer-head">
+          <div>
+            <strong style="font-size:14px;">6 大部位自由组合</strong>
+            <div style="font-size:11px;color:var(--text-secondary);">实时热切换 · 拼好一键复制发给 AI</div>
+          </div>
+          <button class="win-btn" id="closeDrawerBtn" type="button" aria-label="收起面板">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 3 6 6M9 3 3 9"></path></svg>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- 部位 1：窗口与导航骨架 -->
+          <div class="part-group">
+            <div class="part-label"><span>① 窗口与导航骨架</span><span>决定空间秩序</span></div>
+            <div class="seg-grid">
+              <button class="seg-opt active" type="button" data-part="shell" data-val="sidebar">Apple 侧栏</button>
+              <button class="seg-opt" type="button" data-part="shell" data-val="dock">Origin 水滴栏</button>
+              <button class="seg-opt" type="button" data-part="shell" data-val="topbar">紧凑顶栏</button>
+            </div>
+          </div>
+
+          <!-- 部位 2：玻璃与材质光学 -->
+          <div class="part-group">
+            <div class="part-label"><span>② 玻璃与材质光学</span><span id="opticsValLabel">混合 52%</span></div>
+            <div class="seg-grid">
+              <button class="seg-opt" type="button" data-part="optics" data-val="apple">Apple 无级玻璃</button>
+              <button class="seg-opt" type="button" data-part="optics" data-val="origin">Origin 三档</button>
+              <button class="seg-opt active" type="button" data-part="optics" data-val="hybrid">混合折射</button>
+            </div>
+            <!-- 无级滑块（apple / hybrid 时显示） -->
+            <div class="range-box" id="glassRangeBox">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);">
+                <span>Clear 清透</span><span id="glassPctNum" style="color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums;">52%</span><span>Tinted 实底</span>
+              </div>
+              <input class="studio-range" id="glassRange" type="range" min="0" max="100" value="52" aria-label="玻璃连续透度" />
+            </div>
+            <!-- 三档材质（origin 时显示） -->
+            <div class="seg-grid" id="originMatBox" style="display:none;">
+              <button class="seg-opt" type="button" data-part="mat" data-val="realistic">Realistic 拟真</button>
+              <button class="seg-opt active" type="button" data-part="mat" data-val="natural">Natural 自然</button>
+              <button class="seg-opt" type="button" data-part="mat" data-val="soft">Soft 柔和</button>
+            </div>
+          </div>
+
+          <!-- 部位 3：主内容区交互范式 -->
+          <div class="part-group">
+            <div class="part-label"><span>③ 主内容区交互范式</span><span>模块组合</span></div>
+            <div class="seg-grid">
+              <button class="seg-opt active" type="button" data-part="content" data-val="fusion">双范式融合</button>
+              <button class="seg-opt" type="button" data-part="content" data-val="atomic">原子工作台</button>
+              <button class="seg-opt" type="button" data-part="content" data-val="apple">分栏三分区</button>
+            </div>
+          </div>
+
+          <!-- 部位 4：顶部动态岛 -->
+          <div class="part-group">
+            <div class="part-label"><span>④ 顶部动态岛形态</span><span>居中交互岛</span></div>
+            <div class="seg-grid cols-2">
+              <button class="seg-opt" type="button" data-part="island" data-val="apple">Apple 灵动岛</button>
+              <button class="seg-opt active" type="button" data-part="island" data-val="origin">Origin 情景原子岛</button>
+            </div>
+          </div>
+
+          <!-- 部位 5：动效弹簧手感 -->
+          <div class="part-group">
+            <div class="part-label"><span>⑤ 物理弹簧手感</span><span>实时切换物理参数</span></div>
+            <div class="seg-grid cols-2">
+              <button class="seg-opt" type="button" data-part="spring" data-val="apple">Apple 精准阻尼</button>
+              <button class="seg-opt active" type="button" data-part="spring" data-val="origin">Origin Q 弹流体</button>
+            </div>
+          </div>
+
+          <!-- 部位 6：鼠标跟随交互 + 配色外观 -->
+          <div class="part-group">
+            <div class="part-label"><span>⑥ 鼠标跟随交互与配色外观</span><span>独立细调</span></div>
+            <div class="fx-grid">
+              <button class="fx-chip on" type="button" data-fx="rim"><span>玻璃边缘追光</span><span>开</span></button>
+              <button class="fx-chip on" type="button" data-fx="magnet"><span>指针轻微磁吸</span><span>开</span></button>
+              <button class="fx-chip on" type="button" data-fx="glow"><span>Dynamic Glow</span><span>开</span></button>
+              <button class="fx-chip on" type="button" data-fx="tilt"><span>焦点 1.5° 微倾</span><span>开</span></button>
+            </div>
+            <div class="seg-grid" style="margin-top:4px;">
+              <button class="seg-opt active" type="button" data-part="palette" data-val="mist">静海雾蓝</button>
+              <button class="seg-opt" type="button" data-part="palette" data-val="oat">暖纸燕麦</button>
+              <button class="seg-opt" type="button" data-part="palette" data-val="graphite">静谧石墨</button>
+            </div>
+            <div class="seg-grid">
+              <button class="seg-opt active" type="button" data-part="theme" data-val="light">浅色</button>
+              <button class="seg-opt" type="button" data-part="theme" data-val="dark">深色</button>
+              <button class="seg-opt" type="button" data-part="theme" data-val="eyecare">夜间护眼 4.0</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-foot">
+          <button class="btn btn-primary magnetic" id="drawerCopyBtn" type="button" style="flex:1;">一键复制组合提示词</button>
+          <button class="btn btn-glass magnetic" id="drawerPreviewBtn" type="button">预览</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 通用详情与提示词预览弹窗 -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="详情预览">
+      <div class="modal-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <h2 id="modalTitle" style="font-size:18px;font-weight:650;">当前组合提示词预览</h2>
+          <button class="btn btn-glass" id="closeModalBtn" type="button" style="height:30px;padding:0 12px;font-size:12px;">关闭 (Esc)</button>
+        </div>
+        <div class="prompt-pre" id="modalBody"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;" id="modalFooter">
+          <button class="btn btn-primary magnetic" id="modalCopyBtn" type="button">复制发给 AI 开工</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       实时可变参数的二阶可打断物理弹簧引擎（支持热切换 Apple ↔ OriginOS 手感）
+       ========================================================================= */
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const springs = new Set();
+    let rafId = 0, lastTs = 0;
+
+    const SPRING_PROFILES = {
+      apple:  { nav: [380, 31], micro: [460, 29], stretch: 0.00010, maxStretch: 0.12, pressScale: 0.962, label: "Apple 精准阻尼 (380/31)" },
+      origin: { nav: [330, 21], micro: [420, 19], stretch: 0.00015, maxStretch: 0.16, pressScale: 0.935, label: "OriginOS Q 弹流体 (330/21)" }
+    };
+
+    const state = {
+      shell: "sidebar",
+      optics: "hybrid",
+      glassPct: 52,
+      mat: "natural",
+      content: "fusion",
+      island: "origin",
+      spring: "origin",
+      fx: { rim: true, magnet: true, glow: true, tilt: true },
+      palette: "mist",
+      theme: "light",
+      nav: "today"
+    };
+
+    class Spring {
+      constructor(initial, group = "nav", onUpdate = null) {
+        this.x = initial; this.target = initial; this.v = 0;
+        this.group = group; this.onUpdate = onUpdate;
+        springs.add(this);
+      }
+      params() { return SPRING_PROFILES[state.spring][this.group] || [360, 26]; }
+      set(target, impulse = 0) {
+        this.target = target; this.v += impulse;
+        if (reducedMotion.matches) { this.x = target; this.v = 0; if (this.onUpdate) this.onUpdate(this.x, 0); return; }
+        wakeLoop();
+      }
+      snap(val) { this.x = val; this.target = val; this.v = 0; if (this.onUpdate) this.onUpdate(this.x, 0); }
+      step(dt) {
+        const [stiffness, damping] = this.params();
+        const sub = dt > 0.016 ? 2 : 1;
+        const h = Math.min(dt, 0.032) / sub;
+        for (let i = 0; i < sub; i++) {
+          const f = -stiffness * (this.x - this.target) - damping * this.v;
+          this.v += f * h;
+          this.x += this.v * h;
+        }
+        if (Math.abs(this.x - this.target) < 0.002 && Math.abs(this.v) < 0.002) {
+          this.x = this.target; this.v = 0;
+          if (this.onUpdate) this.onUpdate(this.x, 0);
+          return false;
+        }
+        if (this.onUpdate) this.onUpdate(this.x, this.v);
+        return true;
+      }
+    }
+
+    const updaters = [];
+    function wakeLoop() {
+      if (rafId) return;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.032) || 0.016;
+      lastTs = now;
+      let active = false;
+      springs.forEach((s) => { if (s.step(dt)) active = true; });
+      for (const fn of updaters) { if (fn(dt)) active = true; }
+      rafId = active ? requestAnimationFrame(tick) : 0;
+    }
+
+    /* =========================================================================
+       单监听全局跟手交互层（4 项特效各自独立实时受控）
+       ========================================================================= */
+    const appWindow = document.getElementById("appWindow");
+    const ambCursor = document.getElementById("ambCursor");
+    const ambX = new Spring(600, "nav");
+    const ambY = new Spring(320, "nav");
+    updaters.push(() => {
+      if (!state.fx.glow) return false;
+      ambCursor.style.left = ambX.x.toFixed(1) + "px";
+      ambCursor.style.top = ambY.x.toFixed(1) + "px";
+      return Math.abs(ambX.x - ambX.target) > 0.2 || Math.abs(ambY.x - ambY.target) > 0.2;
+    });
+
+    const fxSurfaces = [...document.querySelectorAll(".fx-surface")];
+    let pX = -999, pY = -999, pPending = false;
+    function syncPointerFx() {
+      pPending = false;
+      if (!state.fx.rim && !state.fx.glow) return;
+      const wr = appWindow.getBoundingClientRect();
+      if (state.fx.glow) { ambX.set(pX - wr.left); ambY.set(pY - wr.top); }
+      for (const el of fxSurfaces) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (pX > r.left - 220 && pX < r.right + 220 && pY > r.top - 220 && pY < r.bottom + 220) {
+          el.style.setProperty("--px", (pX - r.left).toFixed(1) + "px");
+          el.style.setProperty("--py", (pY - r.top).toFixed(1) + "px");
+        }
+      }
+    }
+    appWindow.addEventListener("pointermove", (e) => {
+      pX = e.clientX; pY = e.clientY;
+      if (!pPending) { pPending = true; requestAnimationFrame(syncPointerFx); }
+    });
+
+    // 磁吸与按压弹簧（实时跟随 state.spring 与 state.fx.magnet）
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      const sx = new Spring(0, "micro");
+      const sy = new Spring(0, "micro");
+      const sc = new Spring(1, "micro");
+      const apply = () => {
+        el.style.transform = `translate3d(${sx.x.toFixed(2)}px, ${sy.x.toFixed(2)}px, 0) scale(${sc.x.toFixed(4)})`;
+      };
+      sx.onUpdate = apply; sy.onUpdate = apply; sc.onUpdate = apply;
+      el.addEventListener("pointermove", (e) => {
+        if (!state.fx.magnet) return;
+        const r = el.getBoundingClientRect();
+        sx.set(((e.clientX - r.left) / r.width - 0.5) * 6.0);
+        sy.set(((e.clientY - r.top) / r.height - 0.5) * 4.8);
+      });
+      el.addEventListener("pointerleave", () => { sx.set(0); sy.set(0); sc.set(1); });
+      el.addEventListener("pointerdown", () => { sc.set(SPRING_PROFILES[state.spring].pressScale); });
+      el.addEventListener("pointerup", () => { sc.set(1); });
+    });
+
+    // 克制 1.5° 景深微倾（独立受控于 state.fx.tilt）
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      const rx = new Spring(0, "nav");
+      const ry = new Spring(0, "nav");
+      const apply = () => {
+        if (!state.fx.tilt || (Math.abs(rx.x) < 0.01 && Math.abs(ry.x) < 0.01)) { card.style.transform = ""; return; }
+        card.style.transform = `perspective(1000px) rotateX(${rx.x.toFixed(2)}deg) rotateY(${ry.x.toFixed(2)}deg)`;
+      };
+      rx.onUpdate = apply; ry.onUpdate = apply;
+      card.addEventListener("pointermove", (e) => {
+        if (!state.fx.tilt) return;
+        const r = card.getBoundingClientRect();
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 3.0);
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 3.0);
+      });
+      card.addEventListener("pointerleave", () => { rx.set(0); ry.set(0); });
+    });
+
+    // 点击落点柔光微涟漪
+    document.querySelectorAll(".ripple-target").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => {
+        if (reducedMotion.matches) return;
+        const r = el.getBoundingClientRect();
+        const rip = document.createElement("span");
+        rip.className = "tap-ripple";
+        const size = Math.min(220, Math.max(r.width, r.height) * 0.78);
+        rip.style.width = rip.style.height = size + "px";
+        rip.style.left = (e.clientX - r.left) + "px";
+        rip.style.top = (e.clientY - r.top) + "px";
+        el.appendChild(rip);
+        setTimeout(() => rip.remove(), 460);
+      });
+    });
+
+    /* =========================================================================
+       核心状态同步引擎：6 大部位实时驱动视觉、光学、布局与物理弹簧
+       ========================================================================= */
+    const glassRange = document.getElementById("glassRange");
+    const glassRangeBox = document.getElementById("glassRangeBox");
+    const originMatBox = document.getElementById("originMatBox");
+    const glassPctNum = document.getElementById("glassPctNum");
+    const opticsValLabel = document.getElementById("opticsValLabel");
+    const islandTag = document.getElementById("islandTag");
+    const islandLabel = document.getElementById("islandLabel");
+    const islandPopTitle = document.getElementById("islandPopTitle");
+    const islandSpringBadge = document.getElementById("islandSpringBadge");
+    const summaryText = document.getElementById("summaryText");
+    const liveParamBadge = document.getElementById("liveParamBadge");
+    const liveParamText = document.getElementById("liveParamText");
+
+    const LABELS = {
+      shell:   { sidebar: "Apple 通边液态侧栏", dock: "OriginOS 底部水滴胶囊", topbar: "紧凑一体化融合顶栏" },
+      optics:  { apple: "Apple 无级液态玻璃", origin: "OriginOS 三档动态材质", hybrid: "混合折射液态玻璃" },
+      mat:     { realistic: "Realistic 拟真", natural: "Natural 自然", soft: "Soft 柔和" },
+      content: { fusion: "双范式全能融合", atomic: "OriginOS 原子卡 + Workbench", apple: "Apple 分栏 + 三分区 + Smart Stack" },
+      island:  { apple: "Apple 灵动岛胶囊", origin: "OriginOS Snap & Go 情景原子岛" },
+      spring:  { apple: "Apple 精准顺滑阻尼", origin: "OriginOS 7 Q 弹流体速度弹簧" },
+      palette: { mist: "静海雾蓝", oat: "暖纸燕麦", graphite: "静谧石墨" },
+      theme:   { light: "浅色", dark: "深色", eyecare: "夜间护眼 4.0" }
+    };
+
+    function applyOptics() {
+      const isDark = state.theme !== "light";
+      const isEye = state.theme === "eyecare";
+      if (state.optics === "origin") {
+        glassRangeBox.style.display = "none";
+        originMatBox.style.display = "grid";
+        const map = {
+          realistic: { a: isEye ? 0.62 : isDark ? 0.46 : 0.50, b: 15, s: 198, r: 0.90 },
+          natural:   { a: isEye ? 0.86 : isDark ? 0.74 : 0.78, b: 22, s: 165, r: 0.62 },
+          soft:      { a: isEye ? 0.94 : isDark ? 0.90 : 0.92, b: 30, s: 135, r: 0.36 }
+        }[state.mat];
+        root.style.setProperty("--surf-alpha", map.a.toFixed(2));
+        root.style.setProperty("--surf-blur", map.b + "px");
+        root.style.setProperty("--surf-sat", map.s + "%");
+        root.style.setProperty("--rim-boost", map.r.toFixed(2));
+        opticsValLabel.textContent = LABELS.mat[state.mat];
+      } else {
+        glassRangeBox.style.display = "flex";
+        originMatBox.style.display = "none";
+        const t = state.glassPct / 100;
+        const baseA = isDark ? 0.33 : 0.35;
+        const a = baseA + t * 0.55;
+        const b = Math.round(15 + t * 15);
+        const s = Math.round((state.optics === "hybrid" ? 215 : 205) - t * 60);
+        const r = (state.optics === "hybrid" ? 0.86 : 0.76) - t * 0.42;
+        root.style.setProperty("--surf-alpha", a.toFixed(2));
+        root.style.setProperty("--surf-blur", b + "px");
+        root.style.setProperty("--surf-sat", s + "%");
+        root.style.setProperty("--rim-boost", r.toFixed(2));
+        glassRange.value = String(state.glassPct);
+        glassRange.style.setProperty("--pct", state.glassPct + "%");
+        glassPctNum.textContent = state.glassPct + "%";
+        opticsValLabel.textContent = `${state.optics === "apple" ? "Apple" : "混合"} ${state.glassPct}%`;
+      }
+    }
+
+    function syncAllUI(silent = false) {
+      root.dataset.shell = state.shell;
+      root.dataset.optics = state.optics;
+      root.dataset.mat = state.mat;
+      root.dataset.content = state.content;
+      root.dataset.island = state.island;
+      root.dataset.spring = state.spring;
+      root.dataset.palette = state.palette;
+      root.dataset.theme = state.theme;
+      root.dataset.fxRim = state.fx.rim ? "on" : "off";
+      root.dataset.fxMagnet = state.fx.magnet ? "on" : "off";
+      root.dataset.fxGlow = state.fx.glow ? "on" : "off";
+      root.dataset.fxTilt = state.fx.tilt ? "on" : "off";
+
+      applyOptics();
+
+      // 同步抽屉按钮高亮
+      document.querySelectorAll("[data-part]").forEach((btn) => {
+        btn.classList.toggle("active", state[btn.dataset.part] === btn.dataset.val);
+      });
+      document.querySelectorAll("[data-fx]").forEach((btn) => {
+        const on = state.fx[btn.dataset.fx];
+        btn.classList.toggle("on", on);
+        btn.lastElementChild.textContent = on ? "开" : "关";
+      });
+
+      // 同步顶部岛文案形态
+      if (state.island === "apple") {
+        islandTag.textContent = "Dynamic Pill";
+        islandPopTitle.textContent = "Apple 灵动岛胶囊";
+        if (!silent) sayIsland("已切换至 Apple 灵动岛胶囊");
+      } else {
+        islandTag.textContent = "Snap & Go";
+        islandPopTitle.textContent = "OriginOS 情景原子岛";
+        if (!silent) sayIsland("已切换至 OriginOS Snap & Go 原子岛");
+      }
+      islandSpringBadge.textContent = state.spring === "apple" ? "Apple 精准阻尼" : "OriginOS Q 弹";
+
+      // 同步摘要文字
+      const optShort = state.optics === "origin" ? LABELS.mat[state.mat] : `${LABELS.optics[state.optics]} ${state.glassPct}%`;
+      summaryText.textContent = `${LABELS.shell[state.shell]} · ${optShort} · ${LABELS.spring[state.spring]}`;
+      liveParamBadge.textContent = state.spring === "apple" ? "Apple 精准阻尼" : "OriginOS Q 弹";
+      liveParamText.innerHTML =
+        `骨架：${LABELS.shell[state.shell]}<br />` +
+        `光学：${optShort}<br />` +
+        `弹簧：${SPRING_PROFILES[state.spring].label}`;
+
+      requestAnimationFrame(() => syncNavIndicators(true));
+    }
+
+    // 3 套一键黄金预设
+    const PRESETS = {
+      "apple-origin": {
+        shell: "sidebar", optics: "hybrid", glassPct: 52, mat: "natural", content: "fusion", island: "origin", spring: "origin",
+        fx: { rim: true, magnet: true, glow: true, tilt: true }
+      },
+      "origin-apple": {
+        shell: "dock", optics: "apple", glassPct: 44, mat: "natural", content: "atomic", island: "apple", spring: "apple",
+        fx: { rim: true, magnet: true, glow: false, tilt: true }
+      },
+      "minimal-pro": {
+        shell: "topbar", optics: "origin", glassPct: 70, mat: "soft", content: "apple", island: "origin", spring: "apple",
+        fx: { rim: true, magnet: true, glow: false, tilt: false }
+      }
+    };
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(state, { ...p, fx: { ...p.fx } });
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        syncAllUI(true);
+        sayIsland("已应用预设：" + btn.textContent.split("·")[1].trim());
+      });
+    });
+
+    // 6 部位自由按钮绑定
+    document.querySelectorAll("[data-part]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const part = btn.dataset.part;
+        state[part] = btn.dataset.val;
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+        syncAllUI(true);
+        sayIsland(`已切换：${LABELS[part]?.[state[part]] || state[part]}`);
+      });
+    });
+    glassRange.addEventListener("input", (e) => {
+      state.glassPct = Number(e.target.value);
+      applyOptics();
+      const optShort = `${LABELS.optics[state.optics]} ${state.glassPct}%`;
+      summaryText.textContent = `${LABELS.shell[state.shell]} · ${optShort} · ${LABELS.spring[state.spring]}`;
+    });
+    document.querySelectorAll("[data-fx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.fx;
+        state.fx[k] = !state.fx[k];
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+        syncAllUI(true);
+      });
+    });
+
+    /* =========================================================================
+       导航同步（侧栏 / 底部水滴胶囊 / 紧凑顶栏三处同步 + 物理弹簧滑移）
+       ========================================================================= */
+    const sideIndicator = document.getElementById("sideIndicator");
+    const dockPillBg = document.getElementById("dockPillBg");
+    const sideY = new Spring(0, "nav", (y) => { sideIndicator.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`; });
+    const dockX = new Spring(0, "nav");
+    const dockW = new Spring(90, "nav");
+    const renderDock = () => {
+      const prof = SPRING_PROFILES[state.spring];
+      const sx = 1 + Math.min(Math.abs(dockX.v) * prof.stretch, prof.maxStretch);
+      const sy = 1 - Math.min(Math.abs(dockX.v) * (prof.stretch * 0.38), 0.06);
+      dockPillBg.style.width = dockW.x.toFixed(1) + "px";
+      dockPillBg.style.transform = `translate3d(${dockX.x.toFixed(2)}px, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+    };
+    dockX.onUpdate = renderDock; dockW.onUpdate = renderDock;
+
+    const NAV_COPY = {
+      today: { h: "今日专注与桌面整理", s: "先点下方 3 套黄金预设感受不同混搭，再打开右下角「自由拼搭」微调 6 大部位，满意后一键复制给 AI 开工。" },
+      inbox: { h: "截图与文档自动归档", s: "拖入文件夹自动按月整理并保留原图，每一次批量处理都可一键撤销并写入中文日志。" },
+      notes: { h: "灵感笔记与 AI 轻改写", s: "遵循 Apple 内容优先原则：阅读与写作区域保持极度安静清晰，仅导航与控制层使用液态玻璃。" }
+    };
+
+    function syncNavIndicators(snap = false) {
+      const sBtn = document.querySelector(`.side-item[data-nav="${state.nav}"]`);
+      if (sBtn && sBtn.offsetHeight > 0) {
+        if (snap) sideY.snap(sBtn.offsetTop); else sideY.set(sBtn.offsetTop);
+      }
+      const dBtn = document.querySelector(`.dock-btn[data-nav="${state.nav}"]`);
+      if (dBtn && dBtn.offsetWidth > 0) {
+        const dx = dBtn.offsetLeft - 5;
+        if (snap) { dockX.snap(dx); dockW.snap(dBtn.offsetWidth); }
+        else { dockX.set(dx); dockW.set(dBtn.offsetWidth); }
+      }
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.nav = btn.dataset.nav;
+        document.querySelectorAll("[data-nav]").forEach((b) => b.classList.toggle("active", b.dataset.nav === state.nav));
+        document.getElementById("stageHeading").textContent = NAV_COPY[state.nav].h;
+        document.getElementById("stageSub").textContent = NAV_COPY[state.nav].s;
+        syncNavIndicators(false);
+      });
+    });
+
+    /* =========================================================================
+       顶部动态岛 + 右侧拼搭抽屉（双可打断弹簧）
+       ========================================================================= */
+    const islandPill = document.getElementById("islandPill");
+    const islandPopover = document.getElementById("islandPopover");
+    let islandOpen = false, toastTimer = null;
+    const islandSpring = new Spring(0, "nav", (v) => {
+      const c = Math.max(0, Math.min(1.18, v));
+      islandPopover.style.transform = `translate3d(0, ${((1 - c) * -10).toFixed(2)}px, 0) scale(${(0.84 + c * 0.16).toFixed(4)})`;
+      islandPopover.style.opacity = Math.max(0, Math.min(1, c)).toFixed(3);
+    });
+    function toggleIsland(force) {
+      islandOpen = typeof force === "boolean" ? force : !islandOpen;
+      islandPill.setAttribute("aria-expanded", String(islandOpen));
+      islandPopover.classList.toggle("interactive", islandOpen);
+      islandSpring.set(islandOpen ? 1 : 0);
+    }
+    function sayIsland(msg) {
+      clearTimeout(toastTimer);
+      islandLabel.textContent = msg;
+      toastTimer = setTimeout(() => {
+        islandLabel.textContent = state.island === "apple" ? "灵动岛就绪 · 点我测试物理弹簧" : "识别到 3 张新截图 · 点我体验弹簧";
+      }, 2500);
+    }
+    islandPill.addEventListener("click", (e) => { e.stopPropagation(); toggleIsland(); });
+    document.getElementById("closeIslandBtn").addEventListener("click", () => toggleIsland(false));
+    document.getElementById("islandActionBtn").addEventListener("click", () => { toggleIsland(false); sayIsland("已按月份一键归档 3 张截图（可撤销）"); });
+
+    // 自由拼搭右侧抽屉弹簧
+    const studioDrawer = document.getElementById("studioDrawer");
+    const studioFab = document.getElementById("studioFab");
+    const studioFabLabel = document.getElementById("studioFabLabel");
+    let drawerOpen = false;
+    const drawerSpring = new Spring(0, "nav", (v) => {
+      const c = Math.max(0, Math.min(1.06, v));
+      studioDrawer.style.transform = `translate3d(${((1 - c) * 390).toFixed(1)}px, 0, 0)`;
+      studioDrawer.style.opacity = Math.max(0, Math.min(1, c * 1.2)).toFixed(3);
+    });
+    function toggleDrawer(force) {
+      drawerOpen = typeof force === "boolean" ? force : !drawerOpen;
+      studioDrawer.classList.toggle("open", drawerOpen);
+      studioFabLabel.textContent = drawerOpen ? "收起自由拼搭" : "展开 6 部位自由拼搭";
+      drawerSpring.set(drawerOpen ? 1 : 0);
+    }
+    studioFab.addEventListener("click", () => toggleDrawer());
+    document.getElementById("topOpenStudioBtn").addEventListener("click", () => toggleDrawer());
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+
+    /* =========================================================================
+       一键生成并复制「我的专属组合提示词」给 AI 直接开工
+       ========================================================================= */
+    function buildPromptText() {
+      const opticsDesc = state.optics === "origin"
+        ? `OriginOS 7 动态透彩材质（默认 ${LABELS.mat[state.mat]} 档，并支持 Realistic / Natural / Soft 三档切换）`
+        : `${LABELS.optics[state.optics]}（默认透度 ${state.glassPct}%，支持 0% Clear 到 100% Tinted 连续调节与 1.25px 随光标流转镜面亮边）`;
+      const fxOn = [];
+      if (state.fx.rim) fxOn.push("玻璃 1.25px 边缘随光标追光");
+      if (state.fx.magnet) fxOn.push("按钮/导航 ±3px 轻微指针磁吸");
+      if (state.fx.glow) fxOn.push("Dynamic Glow 随手柔光与落点微涟漪");
+      if (state.fx.tilt) fxOn.push("焦点大卡片 1.5° 克制景深微倾");
+      const fxLine = fxOn.length ? fxOn.join("、") : "极静办公模式（关闭追光、磁吸与微倾）";
+
+      return [
+        "用 winforge 帮我做一个 Windows 桌面软件（【把这里改成你想做的软件名字与用途】）。",
+        "底层请严格遵循 WinForge 的 Apple 设计理念（内容优先、克制减法、同心圆角、严禁玻璃叠玻璃、正文对比度 ≥ 4.5:1），并按我在自由组合样板间里试好的这套 6 部位组合来实现：",
+        `1. 窗口与导航骨架：${LABELS.shell[state.shell]} + 一体化融合顶栏与精修圆润 Windows 窗口控制键`,
+        `2. 玻璃与材质光学：${opticsDesc}`,
+        `3. 主内容区交互范式：${LABELS.content[state.content]}`,
+        `4. 顶部动态岛：${LABELS.island[state.island]}`,
+        `5. 物理弹簧手感：${LABELS.spring[state.spring]}（使用真实二阶弹簧算子，动画中途点击必须可随时无缝打断）`,
+        `6. 鼠标跟随与配色外观：开启 ${fxLine}；配色选「${LABELS.palette[state.palette]}」，默认「${LABELS.theme[state.theme]}」并支持浅色 / 深色 / 夜间护眼 4.0 切换。`,
+        "我没有软件开发基础，请先给我一轮大白话选项和中文规划方案，等我说「按这个做」再写代码；最终交付断网新电脑装完即用的离线 Setup.exe。"
+      ].join("\n");
+    }
+
+    async function copyPromptToClipboard() {
+      const text = buildPromptText();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        sayIsland("已复制专属组合提示词，直接粘贴给 AI 即可开工");
+      } catch {
+        openPromptModal();
+        sayIsland("请从预览框中按 Ctrl+C 复制组合提示词");
+      }
+    }
+
+    // 弹窗（复用：既展示提示词预览，也展示原子卡片点击详情）
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalFooter = document.getElementById("modalFooter");
+
+    function openPromptModal() {
+      modalTitle.textContent = "专属组合提示词预览（可直接发给 AI）";
+      modalBody.textContent = buildPromptText();
+      modalFooter.style.display = "flex";
+      modalBackdrop.classList.add("open");
+    }
+    function openInfoModal(title, body) {
+      modalTitle.textContent = title;
+      modalBody.textContent = body;
+      modalFooter.style.display = "none";
+      modalBackdrop.classList.add("open");
+    }
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+
+    document.getElementById("quickCopyBtn").addEventListener("click", copyPromptToClipboard);
+    document.getElementById("drawerCopyBtn").addEventListener("click", copyPromptToClipboard);
+    document.getElementById("modalCopyBtn").addEventListener("click", () => { copyPromptToClipboard(); closeModal(); });
+    document.getElementById("previewPromptBtn").addEventListener("click", openPromptModal);
+    document.getElementById("drawerPreviewBtn").addEventListener("click", openPromptModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+    document.querySelectorAll("[data-expand-title]").forEach((card) => {
+      card.addEventListener("click", () => openInfoModal(card.dataset.expandTitle, card.dataset.expandBody));
+    });
+
+    /* =========================================================================
+       工作台内部微交互：Workbench 切换、Smart Stack 翻卡、三分区控、倒计时与滚动边缘
+       ========================================================================= */
+    const WB_HTML = {
+      plan: "• <strong>界面骨架</strong>：可一键切换 Apple 通边液态侧栏、OriginOS 底部水滴胶囊或极简顶栏。<br />• <strong>核心交互</strong>：所有切换、动态岛、磁吸按钮全部由实时二阶物理弹簧驱动，中途点击无缝反转。<br />• <strong>交付铁律</strong>：离线 <code>Setup.exe</code> 内置字体与运行环境，断网新电脑双击直接启动。",
+      files: "• <code>2026-12/会议纪要_01.png</code> · 待移入「我的整理/2026-12」<br />• <code>2026-12/报价单截图.png</code> · 同名保留原图并自动顺延编号<br />• 归档完成后自动写入大白话日志，随时支持一键撤销。",
+      log: "21:10 · 本地 Git 自动存档当前稳定版本，随时可退回<br />21:02 · 核验三套配色 × 三种外观（9 组）文字对比度均 ≥ 4.5:1<br />20:55 · 生成离线交付目录 <code>release/v1.0.0/</code> 与 SHA-256 校验文件"
+    };
+    const wbPanel = document.getElementById("wbPanel");
+    document.querySelectorAll(".wb-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".wb-tab").forEach((x) => x.classList.toggle("active", x === t));
+        wbPanel.innerHTML = WB_HTML[t.dataset.wb];
+      });
+    });
+
+    const miniStack = document.getElementById("miniStack");
+    const msCards = [...miniStack.querySelectorAll(".ms-card")];
+    function cycleMiniStack() {
+      msCards.forEach((c) => { c.dataset.pos = String((Number(c.dataset.pos) + 2) % 3); });
+    }
+    document.getElementById("nextMiniStackBtn").addEventListener("click", cycleMiniStack);
+    miniStack.addEventListener("click", cycleMiniStack);
+    let wl = false;
+    miniStack.addEventListener("wheel", (e) => {
+      e.preventDefault(); if (wl) return; wl = true; cycleMiniStack(); setTimeout(() => { wl = false; }, 220);
+    }, { passive: false });
+
+    document.querySelectorAll(".tri-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const on = tile.classList.toggle("on");
+        tile.querySelector("span").textContent = on ? "已开启" : "已关闭";
+        if (tile.dataset.tri === "自动护眼") {
+          state.theme = on ? "eyecare" : "light";
+          syncAllUI(true);
+        }
+        sayIsland(`${tile.dataset.tri}：${on ? "已开启" : "已关闭"}`);
+      });
+    });
+
+    document.querySelectorAll("[data-tip]").forEach((b) => b.addEventListener("click", () => sayIsland(b.dataset.tip)));
+
+    // 实时专注时钟
+    let sec = 24 * 60 + 18;
+    const focusClock = document.getElementById("focusClock");
+    setInterval(() => {
+      sec = sec > 0 ? sec - 1 : 25 * 60;
+      focusClock.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }, 1000);
+
+    // 滚动边缘过渡
+    const canvasScroll = document.getElementById("canvasScroll");
+    const topbar = document.getElementById("topbar");
+    canvasScroll.addEventListener("scroll", () => { topbar.classList.toggle("scrolled", canvasScroll.scrollTop > 10); }, { passive: true });
+
+    // 全局键盘与外部点击
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeModal(); toggleIsland(false); if (drawerOpen) toggleDrawer(false); }
+    });
+    document.addEventListener("click", (e) => {
+      if (!islandPopover.contains(e.target) && !islandPill.contains(e.target)) toggleIsland(false);
+    });
+    window.addEventListener("resize", () => syncNavIndicators(true));
+
+    // 初始化
+    syncAllUI(true);
+  </script>
+</body>
+</html>

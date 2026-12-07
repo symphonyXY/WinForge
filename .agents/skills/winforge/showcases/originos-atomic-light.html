@@ -1,642 +1,694 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="mist" data-material="natural" data-glint="off">
+<html lang="zh-CN" data-theme="light" data-palette="mist" data-material="natural" data-cursor-fx="on" data-flavor="off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WinForge 审美样板间 · OriginOS 7 光影原子</title>
   <style>
     /* =========================================================================
-       OriginOS 7 空间光影与原子交互设计令牌（离线零外链，1:1 手感基准）
-       覆盖：Dynamic Translucent Material（Realistic/Natural/Soft 三档）·
-            Dynamic Glow 随手光晕 · Origin Workbench 多任务工作台 ·
-            Origin Island Snap & Go · 夜间护眼 4.0 · 可选 Glint/Wiggle 风味
+       OriginOS 7 空间光影与原子交互 · 旗舰离线样板间（零外链、零 Emoji）
+       基因：蓝河流畅引擎首帧可打断 · 动态透彩三档材质 · Dynamic Glow 双层随手光晕 ·
+             原子动效 7.0 水滴流体与速度感知弹簧 · AI 原子工作台 · Snap & Go 原子岛
        ========================================================================= */
     :root {
-      --font-sans: "Plus Jakarta Sans", "Inter", "HarmonyOS Sans SC", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
-      --spring-bouncy: cubic-bezier(0.34, 1.45, 0.64, 1);
-      --spring-atomic: cubic-bezier(0.22, 1.12, 0.36, 1);
-      --spring-fluid: cubic-bezier(0.24, 1.04, 0.36, 1);
+      --font-sans: "Plus Jakarta Sans", "HarmonyOS Sans SC", "Inter", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
 
-      --card-blur: 22px;
-      --card-sat: 165%;
-      --card-opacity: 78%;
-      --card-bg: color-mix(in srgb, var(--surface-solid) var(--card-opacity), transparent);
-      --card-strong: color-mix(in srgb, var(--surface-solid) 96%, transparent);
-      --card-subtle: var(--subtle);
-      --card-hover: var(--hover);
-      --card-border: color-mix(in srgb, var(--rim) var(--edge-opacity, 86%), transparent);
-      --card-shadow: 0 14px 36px -12px rgb(0 0 0 / 15%), inset 0 1px 0 var(--card-border);
-      --card-shadow-hover: 0 20px 46px -12px rgb(0 0 0 / 22%), inset 0 1px 0 var(--rim);
-      --glow-color: color-mix(in srgb, var(--accent) 12%, transparent);
-      --pill-bg: color-mix(in srgb, var(--surface-solid) 89%, transparent);
-      --pill-active: var(--surface-solid);
-      --pill-shadow: 0 16px 40px -10px rgb(0 0 0 / 22%), inset 0 1px 0 var(--rim);
+      /* 三档动态透彩材质默认（Natural 自然） */
+      --mat-alpha: 0.78;
+      --mat-blur: 22px;
+      --mat-sat: 165%;
+      --mat-rim-boost: 0.62;
+      --ambient-power: 0.72;
+
+      --card-bg: color-mix(in srgb, var(--surface-solid) calc(var(--mat-alpha) * 100%), transparent);
+      --card-shadow: 0 14px 34px -12px rgb(0 0 0 / 12%), 0 2px 8px rgb(0 0 0 / 4%);
+      --island-border: rgb(255 255 255 / 15%);
     }
-    [data-theme="dark"] { --card-opacity: 74%; }
-    [data-theme="eyecare"] { --card-opacity: 86%; }
-    :root:not([data-theme="light"]) {
-      --card-shadow: 0 18px 42px -12px rgb(0 0 0 / 55%), inset 0 1px 0 var(--card-border);
-      --card-shadow-hover: 0 24px 52px -12px rgb(0 0 0 / 64%), inset 0 1px 0 var(--rim);
-    }
-    [data-material="realistic"] {
-      --card-opacity: 50%; --card-blur: 15px; --card-sat: 198%; --edge-opacity: 98%;
-    }
-    [data-material="soft"] {
-      --card-opacity: 92%; --card-blur: 30px; --card-sat: 135%; --edge-opacity: 62%;
-    }
-    [data-theme="dark"][data-material="realistic"] { --card-opacity: 46%; }
-    [data-theme="dark"][data-material="soft"] { --card-opacity: 90%; }
-    [data-theme="eyecare"][data-material="realistic"] { --card-opacity: 62%; }
-    [data-theme="eyecare"][data-material="soft"] { --card-opacity: 94%; }
-    /* 三套配色与两种材质共用同一份色表，见 references/color-palettes.md。 */
+
+    /* 三档材质变量映射（严格对齐 references/style-originos.md） */
+    [data-material="realistic"] { --mat-alpha: 0.50; --mat-blur: 15px; --mat-sat: 198%; --mat-rim-boost: 0.92; }
+    [data-material="natural"]   { --mat-alpha: 0.78; --mat-blur: 22px; --mat-sat: 165%; --mat-rim-boost: 0.62; }
+    [data-material="soft"]      { --mat-alpha: 0.92; --mat-blur: 30px; --mat-sat: 135%; --mat-rim-boost: 0.36; }
+
+    [data-theme="dark"][data-material="realistic"]    { --mat-alpha: 0.46; }
+    [data-theme="dark"][data-material="natural"]      { --mat-alpha: 0.74; }
+    [data-theme="dark"][data-material="soft"]         { --mat-alpha: 0.90; }
+    [data-theme="eyecare"][data-material="realistic"] { --mat-alpha: 0.62; }
+    [data-theme="eyecare"][data-material="natural"]   { --mat-alpha: 0.86; }
+    [data-theme="eyecare"][data-material="soft"]      { --mat-alpha: 0.94; }
+
+    /* 三套低饱和配色 × 三种明暗外观（完整沿用 references/color-palettes.md 九组 sRGB） */
     [data-palette="mist"][data-theme="light"] {
-      --window-bg: #E7EDF1;
-      --surface-solid: #F6F9FB;
-      --ambient: #B6C8D5;
-      --highlight: #E3EDF4;
-      --text-primary: #202E39;
-      --text-secondary: #404F5A;
-      --accent: #34556D;
-      --on-accent: #F9FBFC;
+      --window-bg: #E7EDF1; --surface-solid: #F6F9FB; --ambient: #B6C8D5; --highlight: #E3EDF4;
+      --text-primary: #202E39; --text-secondary: #404F5A; --accent: #34556D; --on-accent: #F9FBFC;
     }
-
     [data-palette="mist"][data-theme="dark"] {
-      --window-bg: #161E25;
-      --surface-solid: #232D36;
-      --ambient: #394A58;
-      --highlight: #8198A8;
-      --text-primary: #E3EAF0;
-      --text-secondary: #C1CDD6;
-      --accent: #B8CDDD;
-      --on-accent: #182631;
+      --window-bg: #161E25; --surface-solid: #232D36; --ambient: #394A58; --highlight: #8198A8;
+      --text-primary: #E3EAF0; --text-secondary: #C1CDD6; --accent: #B8CDDD; --on-accent: #182631;
     }
-
     [data-palette="mist"][data-theme="eyecare"] {
-      --window-bg: #181D21;
-      --surface-solid: #252B30;
-      --ambient: #303A41;
-      --highlight: #677984;
-      --text-primary: #D6DCDD;
-      --text-secondary: #B7C1C5;
-      --accent: #ABBFCB;
-      --on-accent: #1C282E;
+      --window-bg: #181D21; --surface-solid: #252B30; --ambient: #303A41; --highlight: #677984;
+      --text-primary: #D6DCDD; --text-secondary: #B7C1C5; --accent: #ABBFCB; --on-accent: #1C282E;
     }
-
     [data-palette="oat"][data-theme="light"] {
-      --window-bg: #F0ECE6;
-      --surface-solid: #FBF8F3;
-      --ambient: #D4C7B8;
-      --highlight: #F4ECE1;
-      --text-primary: #302B27;
-      --text-secondary: #53483E;
-      --accent: #625143;
-      --on-accent: #FCFAF6;
+      --window-bg: #F0ECE6; --surface-solid: #FBF8F3; --ambient: #D4C7B8; --highlight: #F4ECE1;
+      --text-primary: #302B27; --text-secondary: #53483E; --accent: #625143; --on-accent: #FCFAF6;
     }
-
     [data-palette="oat"][data-theme="dark"] {
-      --window-bg: #211E1B;
-      --surface-solid: #312C28;
-      --ambient: #4C433B;
-      --highlight: #A99B8E;
-      --text-primary: #EFE8E0;
-      --text-secondary: #D3C7BC;
-      --accent: #D5C4B4;
-      --on-accent: #2C241E;
+      --window-bg: #211E1B; --surface-solid: #312C28; --ambient: #4C433B; --highlight: #A99B8E;
+      --text-primary: #EFE8E0; --text-secondary: #D3C7BC; --accent: #D5C4B4; --on-accent: #2C241E;
     }
-
     [data-palette="oat"][data-theme="eyecare"] {
-      --window-bg: #201D1A;
-      --surface-solid: #2B2724;
-      --ambient: #38322D;
-      --highlight: #817468;
-      --text-primary: #DFD8CF;
-      --text-secondary: #BFB5AA;
-      --accent: #C3B4A6;
-      --on-accent: #29221D;
+      --window-bg: #201D1A; --surface-solid: #2B2724; --ambient: #38322D; --highlight: #817468;
+      --text-primary: #DFD8CF; --text-secondary: #BFB5AA; --accent: #C3B4A6; --on-accent: #29221D;
     }
-
     [data-palette="graphite"][data-theme="light"] {
-      --window-bg: #ECECEC;
-      --surface-solid: #FAFAFA;
-      --ambient: #C4C4C4;
-      --highlight: #ECECEC;
-      --text-primary: #272727;
-      --text-secondary: #494949;
-      --accent: #494949;
-      --on-accent: #FAFAFA;
+      --window-bg: #ECECEC; --surface-solid: #FAFAFA; --ambient: #C4C4C4; --highlight: #ECECEC;
+      --text-primary: #272727; --text-secondary: #494949; --accent: #494949; --on-accent: #FAFAFA;
     }
-
     [data-palette="graphite"][data-theme="dark"] {
-      --window-bg: #1A1A1A;
-      --surface-solid: #2C2C2C;
-      --ambient: #444444;
-      --highlight: #989898;
-      --text-primary: #EAEAEA;
-      --text-secondary: #CBCBCB;
-      --accent: #CCCCCC;
-      --on-accent: #222222;
+      --window-bg: #1A1A1A; --surface-solid: #2C2C2C; --ambient: #444444; --highlight: #989898;
+      --text-primary: #EAEAEA; --text-secondary: #CBCBCB; --accent: #CCCCCC; --on-accent: #222222;
     }
-
     [data-palette="graphite"][data-theme="eyecare"] {
-      --window-bg: #1C1C1C;
-      --surface-solid: #272727;
-      --ambient: #303030;
-      --highlight: #727272;
-      --text-primary: #DADADA;
-      --text-secondary: #BABABA;
-      --accent: #B9B9B9;
-      --on-accent: #202020;
+      --window-bg: #1C1C1C; --surface-solid: #272727; --ambient: #303030; --highlight: #727272;
+      --text-primary: #DADADA; --text-secondary: #BABABA; --accent: #B9B9B9; --on-accent: #202020;
     }
 
     :root {
       color-scheme: light;
-      --text-muted: var(--text-secondary);
-      --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-      --accent-edge: color-mix(in srgb, var(--accent) 94%, var(--on-accent));
-      --stage-bg: color-mix(in srgb, var(--window-bg) 78%, var(--ambient));
-      --light-1: var(--ambient);
-      --light-2: color-mix(in srgb, var(--ambient) 68%, transparent);
-      --light-3: color-mix(in srgb, var(--highlight) 56%, transparent);
-      --subtle: color-mix(in srgb, var(--text-primary) 4%, transparent);
-      --hover: color-mix(in srgb, var(--text-primary) 8%, transparent);
+      --stage-bg: color-mix(in srgb, var(--window-bg) 74%, var(--ambient));
+      --subtle: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
+      --hover: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
+      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
       --rim: color-mix(in srgb, var(--highlight) 80%, white);
-      --sheen: color-mix(in srgb, var(--highlight) 34%, transparent);
-      --island-bg: #242424;
-      --island-text: #F1F1F1;
-      --island-muted: #C6C6C6;
-      --window-border: var(--subtle);
-      --window-shadow: 0 32px 86px -20px rgb(0 0 0 / 22%), 0 4px 18px rgb(0 0 0 / 7%);
+      --rim-hot: color-mix(in srgb, white 90%, var(--accent));
+      --glow-spot: color-mix(in srgb, var(--accent) 18%, var(--highlight));
+      --island-bg: #1E2227;
+      --island-text: #F2F5F7;
+      --island-muted: #BFC7CE;
+      --window-border: color-mix(in srgb, var(--text-primary) 8%, transparent);
+      --window-shadow: 0 36px 96px -22px rgb(0 0 0 / 22%), 0 4px 18px rgb(0 0 0 / 7%);
     }
     :root:is([data-theme="dark"], [data-theme="eyecare"]) {
       color-scheme: dark;
-      --rim: color-mix(in srgb, var(--highlight) 36%, transparent);
-      --sheen: color-mix(in srgb, var(--highlight) 10%, transparent);
-      --island-bg: #161616;
+      --rim: color-mix(in srgb, var(--highlight) 38%, transparent);
+      --rim-hot: color-mix(in srgb, var(--highlight) 86%, white);
+      --glow-spot: color-mix(in srgb, var(--accent) 24%, transparent);
+      --island-bg: #14171A;
       --window-border: var(--rim);
-      --window-shadow: 0 36px 96px -18px rgb(0 0 0 / 65%);
+      --card-shadow: 0 22px 46px -14px rgb(0 0 0 / 56%), 0 2px 10px rgb(0 0 0 / 30%);
+      --window-shadow: 0 40px 102px -18px rgb(0 0 0 / 70%);
     }
     [data-theme="eyecare"] {
-      --light-3: color-mix(in srgb, var(--highlight) 20%, transparent);
-      --island-text: #DCDCDC;
-    }
-
-    .palette-bar {
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      margin: 0 0 16px; color: var(--text-secondary); font-size: 12px; font-weight: 600;
-    }
-    .palette-options {
-      display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 16px;
-      background: var(--subtle); border: 1px solid var(--hover);
-    }
-    .palette-choice {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 12px;
-      background: transparent; color: var(--text-secondary); border: 1px solid transparent;
-      font: inherit; cursor: pointer; transition: transform 200ms ease;
-    }
-    .palette-choice::before {
-      content: ""; width: 12px; height: 12px; border-radius: 50%;
-      background: linear-gradient(140deg, var(--sample) 50%, color-mix(in srgb, var(--sample) 45%, white) 51%);
-      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
-    }
-    [data-set-palette="mist"] { --sample: #839CAB; }
-    [data-set-palette="oat"] { --sample: #AA9A89; }
-    [data-set-palette="graphite"] { --sample: #8B8B8B; }
-    .palette-choice:hover { background: var(--hover); }
-    .palette-choice[aria-pressed="true"] {
-      color: var(--text-primary); background: var(--surface-solid); border-color: var(--rim);
-      box-shadow: 0 2px 5px rgb(0 0 0 / 10%), inset 0 -2px 0 var(--accent);
-    }
-    .palette-choice:active { transform: scale(0.96); }
-    button:focus-visible, [role="slider"]:focus-visible, input[type="range"]:focus-visible {
-      outline: 2px solid var(--accent); outline-offset: 2px;
-    }
-    /* 昼夜切换时文字和底色一起落位，避免经过灰字灰底的中间帧。 */
-    .switching-colors, .switching-colors *, .switching-colors *::before, .switching-colors *::after {
-      transition-property: transform, opacity !important;
+      --rim-hot: color-mix(in srgb, var(--highlight) 60%, transparent);
+      --glow-spot: color-mix(in srgb, var(--accent) 16%, transparent);
+      --island-text: #DDE2E4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%; font-family: var(--font-sans); color: var(--text-primary);
-      background: var(--stage-bg); -webkit-font-smoothing: antialiased;
-      transition: background 280ms ease, color 220ms ease;
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(960px 620px at 18% 12%, color-mix(in srgb, var(--ambient) 46%, transparent), transparent 64%),
+        radial-gradient(860px 580px at 84% 86%, color-mix(in srgb, var(--highlight) 44%, transparent), transparent 64%),
+        var(--stage-bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
     }
-    body { display: flex; align-items: center; justify-content: center; padding: 20px; overflow: hidden; }
 
-    /* 全景光影无边框窗口 */
-    .app-window {
-      position: relative; width: min(1180px, 100%); height: min(770px, calc(100vh - 40px));
-      border-radius: 26px; background: var(--window-bg); border: 1px solid var(--window-border);
-      box-shadow: var(--window-shadow); overflow: hidden; display: flex; flex-direction: column;
-      isolation: isolate; transition: background 280ms ease, border-color 280ms ease;
+    .origin-window {
+      position: relative;
+      width: min(1220px, 100%);
+      height: min(820px, calc(100vh - 40px));
+      border-radius: 28px;
+      background: var(--window-bg);
+      border: 1px solid var(--window-border);
+      box-shadow: var(--window-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* 自然弥散光影层 */
-    .sky-lights { opacity: 0.72; position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; transition: opacity 320ms ease; }
-    .glow-blob { position: absolute; border-radius: 50%; filter: blur(88px); animation: breathe 16s ease-in-out infinite alternate; transition: background 360ms ease; }
-    .g1 { width: 500px; height: 500px; top: -160px; left: -60px; background: var(--light-1); }
-    .g2 { width: 450px; height: 450px; top: 40px; right: -120px; background: var(--light-2); animation-delay: -4s; }
-    .g3 { width: 430px; height: 430px; bottom: -180px; left: 28%; background: var(--light-3); animation-delay: -8s; }
-    @keyframes breathe { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(24px, -16px, 0) scale(1.08); } }
+    /* 沉浸晨光 / 深空环境光层（受阻尼推杆实时调控 + 光标环境光呼应） */
+    .ambient-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .amb-blob {
+      position: absolute; border-radius: 999px; filter: blur(74px);
+      opacity: calc(var(--ambient-power, 0.72) * 0.85);
+      transition: opacity 200ms ease;
+    }
+    .amb-1 { width: 480px; height: 480px; left: -100px; top: -120px; background: radial-gradient(circle, var(--ambient), transparent 72%); }
+    .amb-2 { width: 540px; height: 440px; right: -120px; bottom: -140px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, var(--ambient)), transparent 74%); }
+    .amb-3 { width: 380px; height: 340px; left: 42%; top: 18%; background: radial-gradient(circle, var(--highlight), transparent 72%); }
+    .amb-cursor {
+      position: absolute; width: 380px; height: 380px; border-radius: 999px;
+      background: radial-gradient(circle, var(--glow-spot), transparent 68%);
+      filter: blur(48px);
+      opacity: calc(var(--ambient-power, 0.72) * 0.65);
+      transform: translate3d(-50%, -50%, 0);
+      left: 50%; top: 45%;
+    }
+    [data-cursor-fx="off"] .amb-cursor { opacity: 0; }
+    [data-theme="eyecare"] .amb-blob { opacity: calc(var(--ambient-power, 0.72) * 0.42); }
+    [data-theme="eyecare"] .amb-cursor { opacity: calc(var(--ambient-power, 0.72) * 0.30); }
 
-    /* 全景融合顶栏 */
-    .titlebar {
-      height: 58px; padding: 0 16px 0 22px; display: grid; grid-template-columns: 1fr auto 1fr;
-      align-items: center; position: relative; z-index: 20; flex-shrink: 0;
+    /* =========================================================================
+       Dynamic Glow 双层随手光晕 + 1.25px 折射亮边（Proximity Border + Inner Glow）
+       ========================================================================= */
+    .glow-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
-    .origin-logo {
-      width: 30px; height: 30px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-edge) 100%);
-      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      display: grid; place-items: center; color: var(--on-accent);
+    .glow-card::before {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        290px circle at var(--gx, -420px) var(--gy, -420px),
+        var(--rim-hot),
+        color-mix(in srgb, var(--accent) 34%, var(--rim-hot)) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none; z-index: 4;
+      opacity: calc(0.35 + var(--mat-rim-boost, 0.62) * 0.65);
+      transition: opacity 220ms ease;
     }
-    .brand-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-    .brand-tag { font-size: 11px; color: var(--text-muted); }
+    .glow-card::after {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--gx, -420px) var(--gy, -420px),
+        var(--glow-spot),
+        transparent 66%
+      );
+      pointer-events: none; z-index: 1;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .glow-card:hover::after { opacity: 0.48; }
+    :root:not([data-theme="light"]) .glow-card:hover::after { opacity: 0.54; }
+    [data-cursor-fx="off"] .glow-card::before,
+    [data-cursor-fx="off"] .glow-card::after { opacity: 0 !important; }
 
-    /* Origin Island 原子岛 + Snap & Go */
-    .atomic-island-wrap { position: relative; display: flex; justify-content: center; }
-    .atomic-island {
-      height: 34px; padding: 0 15px; border-radius: 999px;
-      background: var(--island-bg); color: var(--island-text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 26px rgba(20, 20, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
-      transition: transform 320ms var(--spring-bouncy), box-shadow 220ms ease;
+    /* 可选趣味风味：Glint 斜向微光（仅当 data-flavor="on" 时生效） */
+    [data-flavor="on"] .glow-card:hover .glint-sheen {
+      opacity: 0.14;
+      transform: translateX(130%) skewX(-20deg);
     }
-    .atomic-island:hover { transform: scale(1.04); }
-    .atomic-island:active { transform: scale(0.94); transition-duration: 85ms; }
-    .pulse-ring { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; flex-shrink: 0; }
-    .pulse-ring::after {
-      content: ""; position: absolute; inset: -4px; border-radius: 50%;
-      border: 2px solid var(--accent); opacity: 0.45; animation: pulse 2s ease-out infinite;
+    .glint-sheen {
+      position: absolute; inset: -10% -60%; width: 46%;
+      background: linear-gradient(90deg, transparent, white, transparent);
+      opacity: 0; pointer-events: none; z-index: 2;
+      transform: translateX(-120%) skewX(-20deg);
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
     }
-    @keyframes pulse { 0% { transform: scale(0.75); opacity: 0.65; } 100% { transform: scale(1.65); opacity: 0; } }
 
-    .island-drawer {
-      position: absolute; top: 44px; left: 50%; width: 356px; padding: 18px; border-radius: 26px;
-      background: var(--island-bg); color: var(--island-text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(28px);
-      transform: translateX(-50%) scale(0.84) translateY(-10px); transform-origin: top center;
-      opacity: 0; pointer-events: none;
-      transition: transform 360ms var(--spring-atomic), opacity 200ms ease; z-index: 40;
+    /* 精确触点低饱和光波涟漪 */
+    .glow-ripple {
+      position: absolute; border-radius: 999px; pointer-events: none; z-index: 2;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, var(--rim-hot)), transparent 70%);
+      transform: translate(-50%, -50%) scale(0.14);
+      opacity: 0.72;
+      animation: oRipple 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .island-drawer.open { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+    @keyframes oRipple { to { transform: translate(-50%, -50%) scale(2.8); opacity: 0; } }
 
-    /* 顶栏右侧 */
-    .titlebar-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .theme-pill {
-      display: inline-flex; padding: 3px; border-radius: 999px;
-      background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+    /* =========================================================================
+       全景光影融合顶栏 + Origin Island 原子岛
+       ========================================================================= */
+    .topbar {
+      position: relative; z-index: 25;
+      height: 54px; padding: 0 14px 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0;
+      transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
     }
-    .theme-btn {
-      height: 26px; padding: 0 10px; border-radius: 999px; border: none; background: transparent;
-      color: var(--text-secondary); font-family: inherit; font-size: 11px; font-weight: 500;
-      cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 240ms var(--spring-bouncy);
+    .topbar.scrolled {
+      background: color-mix(in srgb, var(--surface-solid) calc(var(--mat-alpha) * 92%), transparent);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: 0 10px 26px -14px rgb(0 0 0 / 16%), inset 0 -1px 0 var(--hover);
     }
-    .theme-btn.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 34%, transparent); }
-    .theme-btn:active { transform: scale(0.92); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 12px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 85%, white), var(--accent));
+      color: var(--on-accent);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--accent) 48%, transparent), inset 0 1px 0 rgb(255 255 255 / 38%);
+    }
+    .brand-name { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 11px; color: var(--text-secondary); }
 
-    .win-controls { display: flex; align-items: center; gap: 4px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .pill-switch {
+      display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px;
+      background: var(--subtle); border: 1px solid var(--hover);
+    }
+    .pill-switch button {
+      height: 26px; padding: 0 10px; border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .pill-switch button.active {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 600;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+    }
+    .win-controls { display: inline-flex; gap: 5px; margin-left: 4px; }
     .win-btn {
-      width: 32px; height: 28px; border-radius: 10px; border: none; background: transparent;
-      color: var(--text-secondary); display: grid; place-items: center; cursor: pointer;
-      transition: background 150ms ease, color 150ms ease, transform 240ms var(--spring-bouncy);
+      width: 32px; height: 28px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text-secondary);
+      display: grid; place-items: center; cursor: pointer;
+      will-change: transform;
+      transition: background 140ms ease, color 140ms ease;
     }
-    .win-btn:hover { background: var(--card-hover); color: var(--text-primary); }
+    .win-btn:hover { background: var(--hover); color: var(--text-primary); }
     .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
-    .win-btn:active { transform: scale(0.88); }
 
-    /* 主工作区 */
+    /* Origin Island 居中深釉原子岛（可打断弹簧展开） */
+    .island-wrap {
+      position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+      z-index: 40; display: flex; flex-direction: column; align-items: center;
+    }
+    .island-btn {
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--island-border);
+      background: var(--island-bg); color: var(--island-text);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 12px 28px -6px rgb(0 0 0 / 34%), inset 0 1px 0 rgb(255 255 255 / 16%);
+      will-change: transform;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .island-drawer {
+      position: absolute; top: 42px; width: 344px;
+      padding: 16px 18px; border-radius: 24px;
+      background: var(--island-bg); color: var(--island-text);
+      border: 1px solid var(--island-border);
+      box-shadow: 0 28px 60px -14px rgb(0 0 0 / 52%), inset 0 1px 0 rgb(255 255 255 / 16%);
+      transform-origin: top center;
+      pointer-events: none; opacity: 0;
+      will-change: transform, opacity;
+    }
+    .island-drawer.interactive { pointer-events: auto; }
+
+    /* =========================================================================
+       主工作区与原子 Bento 网格
+       ========================================================================= */
     .workspace {
-      flex: 1; overflow-y: auto; padding: 6px 24px 92px;
-      scrollbar-width: thin; scrollbar-color: rgba(128, 128, 128, 0.30) transparent;
+      position: relative; z-index: 3;
+      flex: 1; overflow-y: auto;
+      padding: 14px 26px 104px;
     }
     .workspace::-webkit-scrollbar { width: 6px; }
-    .workspace::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.28); border-radius: 999px; }
+    .workspace::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      border-radius: 999px;
+    }
+    .view { display: none; animation: vIn 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active { display: block; }
+    @keyframes vIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view { display: none; }
-    .view.active { display: block; animation: viewIn 320ms var(--spring-fluid); }
-    @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-    .hero-bar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; gap: 14px; flex-wrap: wrap; }
-    .hero-bar h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.025em; }
+    .hero-bar {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .hero-bar h1 { font-size: 23px; font-weight: 650; letter-spacing: -0.025em; }
     .hero-bar p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
 
-    /* 材质三档切换条 */
-    .mat-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mat-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .mat-pill {
-      display: inline-flex; padding: 3px; border-radius: 999px;
-      background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+      position: relative; display: inline-flex; padding: 3px; gap: 2px;
+      border-radius: 999px; background: var(--subtle); border: 1px solid var(--hover);
     }
     .mat-btn {
-      height: 28px; padding: 0 12px; border-radius: 999px; border: none; background: transparent;
-      color: var(--text-secondary); font-family: inherit; font-size: 12px; font-weight: 500;
-      cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 240ms var(--spring-bouncy);
+      height: 30px; padding: 0 12px; border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
     }
-    .mat-btn.active { background: var(--pill-active); color: var(--accent); font-weight: 600; box-shadow: 0 4px 12px rgba(20, 20, 20, 0.12); }
-
-    /* 原子网格与 Dynamic Glow 实时交互光晕 */
-    .atomic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-    .span-2 { grid-column: span 2; }
-    .span-4 { grid-column: span 4; }
-
-    .atomic-card {
-      position: relative; border-radius: 26px; padding: 19px 20px;
-      background: var(--card-bg);
-      backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat));
-      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat));
-      border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 172px; overflow: hidden;
-      transition: transform 320ms var(--spring-atomic), box-shadow 260ms ease, background 220ms ease, border-color 220ms ease;
+    .mat-btn.active {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 600;
+      box-shadow: 0 3px 10px rgb(0 0 0 / 9%);
     }
-    /* Dynamic Glow 随手光晕层 */
-    .atomic-card::before {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), var(--glow-color), transparent 64%);
-      opacity: 0; transition: opacity 220ms ease;
+
+    .palette-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
     }
-    .atomic-card::before, .atomic-card::after { z-index: -1; }
-    .atomic-card:hover::before { opacity: 1; }
-
-    /* 可选 Glint 视角微光（默认关闭，开启后极克制斜向光泽掠过） */
-    [data-glint="on"] .atomic-card::after {
-      content: ""; position: absolute; inset: -40%; pointer-events: none;
-      background: linear-gradient(115deg, transparent 42%, var(--sheen) 50%, color-mix(in srgb, var(--accent) 12%, transparent) 54%, transparent 62%);
-      transform: translateX(var(--glint-x, -30%)) rotate(8deg);
-      transition: transform 280ms ease-out, opacity 240ms ease;
-      opacity: 0;
+    .palette-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .palette-options {
+      display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+      background: var(--subtle); border: 1px solid var(--hover);
     }
-    [data-glint="on"] .atomic-card:hover::after { opacity: 1; }
-
-    .atomic-card.expandable { cursor: pointer; }
-    .atomic-card.expandable:hover { transform: translateY(-3px) scale(1.008); box-shadow: var(--card-shadow-hover); }
-    .atomic-card.expandable:active { transform: scale(0.97); transition-duration: 85ms; }
-
-    /* 点击瞬间的克制光波脉冲 */
-    .glow-ripple {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
-      transform: translate(-50%, -50%) scale(0.1); opacity: 0.9;
-      animation: rippleOut 460ms ease-out forwards;
+    .palette-choice {
+      height: 28px; padding: 0 11px; border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
-    @keyframes rippleOut { to { transform: translate(-50%, -50%) scale(2.8); opacity: 0; } }
-
-    /* 可选 Wiggle 轻流体果冻微弹 */
-    @keyframes wiggleSoft {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.028, 0.975); }
-      68% { transform: scale(0.99, 1.012); }
-      100% { transform: scale(1); }
+    .palette-choice[aria-pressed="true"] {
+      background: var(--surface-solid); color: var(--text-primary); font-weight: 600;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
     }
-    .wiggle-hit { animation: wiggleSoft 420ms var(--spring-bouncy); }
+    .swatch { width: 10px; height: 10px; border-radius: 999px; border: 1px solid rgb(0 0 0 / 12%); }
 
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; position: relative; z-index: 1; }
-    .icon-badge { color: var(--accent); background: var(--accent-soft); width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; }
-    .expand-hint { font-size: 11px; color: var(--text-muted); padding: 4px 10px; border-radius: 999px; background: var(--card-subtle); }
-
-    .big-num { font-size: 36px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; position: relative; z-index: 1; }
-    .card-label { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; position: relative; z-index: 1; }
-    .card-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; position: relative; z-index: 1; }
-
-    /* Q 弹按钮 */
+    /* Q 弹按钮体系 */
     .o-btn {
-      height: 36px; padding: 0 16px; border-radius: 999px; border: none;
-      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      position: relative; overflow: hidden;
+      height: 36px; padding: 0 16px; border-radius: 999px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      position: relative; z-index: 1;
-      transition: transform 320ms var(--spring-bouncy), background 160ms ease, box-shadow 200ms ease;
+      cursor: pointer; will-change: transform;
+      transition: filter 140ms ease, background 140ms ease;
     }
-    .o-btn:active { transform: scale(0.935); transition-duration: 85ms; }
+    .o-btn:focus-visible, .dock-tab:focus-visible, .wb-slot:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
     .o-btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-edge) 100%);
-      color: var(--on-accent); box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--accent) 42%, transparent);
+      border: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white), var(--accent));
+      color: var(--on-accent);
+      box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 50%, transparent), inset 0 1px 0 rgb(255 255 255 / 32%);
     }
-    .o-btn-primary:hover { transform: translateY(-1px) scale(1.02); }
-    .o-btn-soft { background: var(--card-subtle); color: var(--text-primary); }
-    .o-btn-soft:hover { background: var(--card-hover); }
+    .o-btn-primary:hover { filter: brightness(1.06); }
+    .o-btn-soft {
+      border: 1px solid var(--hover);
+      background: var(--card-bg); color: var(--text-primary);
+      box-shadow: inset 0 1px 0 var(--rim);
+    }
+    .o-btn-soft:hover { background: var(--surface-solid); }
 
-    /* 厚胶囊阻尼推杆 */
-    .capsule-slider {
-      position: relative; height: 44px; border-radius: 16px; background: var(--card-subtle);
-      overflow: hidden; cursor: ew-resize; user-select: none; touch-action: none;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 14px; z-index: 1;
+    /* 原子 Bento 网格（饱满大圆角 26px + 内嵌 15px 严守同心比例） */
+    .atomic-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px;
     }
-    .capsule-fill {
-      position: absolute; inset: 0 auto 0 0; width: 72%; border-radius: 16px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-edge) 100%);
-      transition: width 90ms ease-out; pointer-events: none;
+    .span-2 { grid-column: span 2; }
+    .atomic-card {
+      border-radius: 26px;
+      padding: 20px 22px;
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      -webkit-backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), var(--card-shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 162px;
+      will-change: transform;
     }
-    .capsule-slider.dragging .capsule-fill { transition: none; }
-    .capsule-slider span { position: relative; z-index: 1; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .capsule-slider .cap-title { color: var(--text-primary); background: var(--surface-solid); padding: 3px 9px; border-radius: 999px; }
-    .capsule-slider .cap-val { background: var(--surface-solid); color: var(--text-primary); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; }
+    .atomic-card.expandable { cursor: pointer; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 3; }
+    .icon-badge {
+      width: 40px; height: 40px; border-radius: 15px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center;
+      box-shadow: inset 0 1px 0 var(--rim);
+    }
+    .expand-hint {
+      font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+      padding: 4px 9px; border-radius: 999px; background: var(--subtle);
+    }
+    .big-num {
+      font-size: 38px; font-weight: 650; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; line-height: 1.1; position: relative; z-index: 3;
+    }
+    .card-label { font-size: 15px; font-weight: 650; position: relative; z-index: 3; }
+    .card-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-top: 4px; position: relative; z-index: 3; }
 
-    /* Q 弹开关 */
+    /* 开关 */
     .o-switch {
-      width: 48px; height: 28px; border-radius: 999px; border: none; padding: 3px;
-      background: rgba(128, 128, 128, 0.28); cursor: pointer; transition: background 240ms ease; position: relative; z-index: 1;
+      position: relative; width: 46px; height: 26px; border-radius: 999px;
+      border: none; background: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      cursor: pointer; padding: 2px; transition: background 200ms ease;
     }
     .o-switch[aria-checked="true"] { background: var(--accent); }
     .o-switch .dot {
-      display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20); transition: transform 340ms var(--spring-bouncy);
+      display: block; width: 22px; height: 22px; border-radius: 999px;
+      background: #FFFFFF; box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
+      transition: transform 280ms cubic-bezier(0.34, 1.45, 0.64, 1);
     }
     .o-switch[aria-checked="true"] .dot { transform: translateX(20px); }
 
-    /* Origin Workbench 多任务卡片工作台 */
-    .workbench-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
-    .wb-slots { display: flex; flex-direction: column; gap: 10px; }
-    .wb-slot {
-      padding: 14px 16px; border-radius: 20px; border: 1px solid var(--card-border);
-      background: var(--card-bg); backdrop-filter: blur(var(--card-blur));
-      box-shadow: var(--card-shadow); cursor: pointer; text-align: left; color: var(--text-primary); font-family: inherit;
-      transition: transform 300ms var(--spring-atomic), border-color 180ms ease, box-shadow 220ms ease;
+    /* 厚胶囊阻尼推杆（带两端真实橡皮筋弹性形变 + 文字可读实底） */
+    .capsule-slider {
+      position: relative; height: 46px; border-radius: 16px;
+      margin-top: 14px;
+      background: var(--subtle); border: 1px solid var(--hover);
+      overflow: hidden; cursor: ew-resize; user-select: none;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px;
+      will-change: transform;
+      z-index: 3;
     }
-    .wb-slot:hover { transform: translateX(3px); }
-    .wb-slot.active {
-      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
-    .wb-stage {
-      min-height: 360px; border-radius: 26px; padding: 22px;
-      background: var(--card-bg); backdrop-filter: blur(var(--card-blur)) saturate(var(--card-sat));
-      border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-    }
-    .reader-box {
-      margin-top: 12px; padding: 18px 20px; border-radius: 18px; background: var(--card-subtle);
-      font-size: 13.5px; line-height: 1.75; color: var(--text-secondary);
-      transition: max-width 320ms var(--spring-fluid), font-size 220ms ease, line-height 220ms ease;
-    }
-    .reader-box.ai-reader {
-      max-width: 540px; font-size: 15px; line-height: 1.9; color: var(--text-primary);
-      background: var(--card-strong); box-shadow: var(--card-shadow);
-    }
-
-    /* FLIP 原位展开详情浮层 */
-    .detail-backdrop {
-      position: absolute; inset: 0; background: rgba(20, 20, 20, 0.24); backdrop-filter: blur(10px);
-      opacity: 0; pointer-events: none; transition: opacity 260ms ease; z-index: 45;
-    }
-    .detail-backdrop.open { opacity: 1; pointer-events: auto; }
-    .detail-sheet {
-      position: absolute; left: 50%; top: 50%; width: min(560px, calc(100% - 48px));
-      padding: 26px; border-radius: 30px; background: var(--surface-solid);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 36px 86px rgba(20, 20, 20, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transform-origin: center center; opacity: 0; pointer-events: none; z-index: 50;
-    }
-    .detail-sheet.open { opacity: 1; pointer-events: auto; }
-
-    /* 底部水滴悬浮导航胶囊 */
-    .dock-wrap { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 25; }
-    .origin-dock {
-      position: relative; display: flex; align-items: center; gap: 4px; padding: 6px;
-      border-radius: 999px; background: var(--pill-bg);
-      backdrop-filter: blur(26px) saturate(180%); border: 1px solid var(--card-border);
-      box-shadow: var(--pill-shadow);
-    }
-    .dock-bubble {
-      position: absolute; top: 6px; left: 6px; height: 38px; border-radius: 999px;
-      background: var(--pill-active); box-shadow: 0 6px 18px rgba(20, 20, 20, 0.14);
-      transition: transform 380ms var(--spring-bouncy), width 320ms var(--spring-atomic);
+    .capsule-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 72%;
+      border-radius: 15px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 84%, var(--ambient)), var(--accent));
       pointer-events: none;
     }
-    .dock-bubble.droplet { transform: translateX(var(--bx, 0px)) scaleX(1.14) scaleY(0.92); }
-    .dock-tab {
-      position: relative; z-index: 1; height: 38px; padding: 0 17px; border-radius: 999px;
-      border: none; background: transparent; color: var(--text-secondary);
-      font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px; transition: color 180ms ease;
+    .cap-pill-tag {
+      position: relative; z-index: 2;
+      padding: 4px 10px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+      color: var(--text-primary);
+      font-size: 12px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
     }
-    .dock-tab.active { color: var(--accent); font-weight: 600; }
-    .dock-tab.active svg { animation: iconHop 360ms var(--spring-bouncy); }
-    @keyframes iconHop { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(-3px) scale(1.12); } 100% { transform: translateY(0) scale(1); } }
 
-    @media (max-width: 720px) {
-      .titlebar { height: auto; min-height: 86px; grid-template-columns: 1fr auto; gap: 4px; padding-block: 6px; }
-      .atomic-island-wrap { grid-row: 2; grid-column: 1 / -1; }
+    /* AI 原子工作台（Workbench：多达 4 个活跃任务槽） */
+    .workbench-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+    .wb-slots { display: flex; flex-direction: column; gap: 10px; }
+    .wb-slot {
+      position: relative; width: 100%; padding: 14px 16px; border-radius: 20px;
+      border: 1px solid var(--window-border);
+      background: var(--card-bg);
+      color: var(--text-primary); font-family: inherit; text-align: left;
+      cursor: pointer; will-change: transform;
+      box-shadow: inset 0 1px 0 var(--rim);
+      transition: border-color 180ms ease, background 180ms ease;
     }
-    @media (max-width: 920px) {
-      .atomic-grid { grid-template-columns: repeat(2, 1fr); }
-      .workbench-layout { grid-template-columns: 1fr; }
+    .wb-slot.active {
+      background: var(--surface-solid);
+      border-color: color-mix(in srgb, var(--accent) 44%, var(--window-border));
+      box-shadow: 0 12px 26px -12px rgb(0 0 0 / 16%), inset 0 1px 0 var(--rim-hot);
     }
+    .wb-stage {
+      border-radius: 26px; padding: 22px 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      -webkit-backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), var(--card-shadow);
+    }
+    .reader-box {
+      margin-top: 16px; padding: 18px 20px; border-radius: 18px;
+      background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+      border: 1px solid var(--hover);
+      font-size: 13.5px; line-height: 1.8; color: var(--text-primary);
+      transition: max-width 300ms ease, font-size 220ms ease, line-height 220ms ease;
+    }
+    .reader-box.comfort { font-size: 15px; line-height: 2.0; letter-spacing: 0.01em; }
+
+    /* 底部水滴悬浮导航胶囊（速度驱动真实水滴拉伸 + 可打断弹簧） */
+    .dock-wrap {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      z-index: 30;
+    }
+    .origin-dock {
+      position: relative; display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px; border-radius: 999px;
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      -webkit-backdrop-filter: blur(var(--mat-blur)) saturate(var(--mat-sat));
+      border: 1px solid var(--window-border);
+      box-shadow: inset 0 1px 0 var(--rim), 0 18px 38px -10px rgb(0 0 0 / 24%);
+    }
+    .dock-bubble {
+      position: absolute; left: 6px; top: 6px; bottom: 6px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      box-shadow: 0 5px 16px -3px rgb(0 0 0 / 14%), inset 0 1px 0 var(--rim-hot);
+      pointer-events: none; will-change: transform, width;
+    }
+    .dock-tab {
+      position: relative; z-index: 1;
+      height: 36px; padding: 0 16px; border: none; border-radius: 999px;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px;
+      cursor: pointer; will-change: transform;
+      transition: color 140ms ease;
+    }
+    .dock-tab.active { color: var(--accent); font-weight: 650; }
+
+    /* 原子卡片首帧可打断 FLIP 展开详情层 */
+    .detail-backdrop {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgb(0 0 0 / 26%);
+      backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none;
+    }
+    .detail-backdrop.interactive { pointer-events: auto; }
+    .detail-sheet {
+      position: absolute; z-index: 55;
+      width: min(520px, calc(100% - 40px));
+      left: 50%; top: 50%;
+      padding: 24px 26px; border-radius: 28px;
+      background: var(--surface-solid);
+      border: 1px solid var(--window-border);
+      box-shadow: 0 34px 80px -14px rgb(0 0 0 / 38%), inset 0 1px 0 var(--rim-hot);
+      opacity: 0; pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .detail-sheet.interactive { pointer-events: auto; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 1040px) {
+      .island-wrap { position: static; transform: none; display: none; }
+      .workspace { padding-bottom: 112px; }
+    }
+    @media (max-width: 920px) {
+      .atomic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app-window" id="appWindow">
-    <div class="sky-lights" aria-hidden="true">
-      <div class="glow-blob g1"></div>
-      <div class="glow-blob g2"></div>
-      <div class="glow-blob g3"></div>
+  <div class="origin-window" id="originWindow">
+    <!-- 晨光 / 深空弥散光影层 -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="amb-blob amb-1"></div>
+      <div class="amb-blob amb-2"></div>
+      <div class="amb-blob amb-3"></div>
+      <div class="amb-cursor" id="ambCursor"></div>
     </div>
 
-    <!-- 全景融合顶栏 -->
-    <header class="titlebar">
+    <!-- Origin Island 情景原子岛 -->
+    <div class="island-wrap">
+      <button class="island-btn magnetic" id="islandBtn" type="button" aria-expanded="false">
+        <span class="pulse-dot"></span>
+        <span id="islandLabel">Origin Island · 专注运行中 24:59</span>
+      </button>
+      <div class="island-drawer" id="islandDrawer" role="dialog" aria-label="原子岛详情">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="drawerTitle" style="font-size:14px;">原子岛快捷控制</strong>
+          <span style="font-size:11.5px;color:var(--island-muted);">首帧可打断</span>
+        </div>
+        <p id="drawerDesc" style="font-size:12.5px;color:var(--island-muted);line-height:1.6;margin-bottom:14px;">承接专注计时、文件批处理与 Snap & Go 主动情景建议，展开途中再点一次立即顺滑弹回。</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="o-btn o-btn-soft" id="closeIslandBtn" type="button" style="height:32px;padding:0 13px;font-size:12px;background:rgb(255 255 255 / 10%);color:var(--island-text);border-color:rgb(255 255 255 / 14%);">收起</button>
+          <button class="o-btn o-btn-primary" id="toggleTimerFromIsland" type="button" style="height:32px;padding:0 14px;font-size:12px;">暂停 / 继续</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 全景光影融合顶栏 -->
+    <header class="topbar" id="topbar">
       <div class="brand">
-        <div class="origin-logo" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.2" fill="currentColor"></circle></svg>
         </div>
         <div>
-          <div class="brand-name">OriginOS 7 Studio</div>
-          <div class="brand-tag">光影原子 · 三档动态材质样板间</div>
+          <div class="brand-name">WinForge · OriginOS 7</div>
+          <div class="brand-sub">光影原子 · 蓝河可打断动效基准</div>
         </div>
       </div>
 
-      <!-- Origin Island 原子岛 + Snap & Go -->
-      <div class="atomic-island-wrap">
-        <button class="atomic-island" id="islandBtn" type="button">
-          <span class="pulse-ring"></span>
-          <span id="islandLabel">Origin Island · 专注运行中 24:59</span>
-        </button>
-        <div class="island-drawer" id="islandDrawer">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong id="drawerTitle" style="font-size: 14px;">原子岛快捷控制</strong>
-            <span style="font-size: 11.5px; color: var(--island-muted);">按 Esc 收起</span>
-          </div>
-          <p id="drawerDesc" style="font-size: 12.5px; color: var(--island-muted); line-height: 1.55; margin-bottom: 14px;">
-            承接专注计时、文件批处理与 Snap & Go 主动情景识别，不点 4 秒自动礼貌收回。
-          </p>
-          <div style="display:flex; gap:8px;" id="drawerActions">
-            <button class="o-btn o-btn-primary" style="flex:1; height:34px; font-size:12.5px;" type="button" id="toggleTimerFromIsland">暂停 / 继续</button>
-            <button class="o-btn" style="flex:1; height:34px; font-size:12.5px; background:rgba(255,255,255,0.12); color:#fff;" type="button" id="closeIslandBtn">收起</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 右侧：晨光 / 深空 / 夜间护眼 4.0 + 精修 Windows 窗口按钮 -->
-      <div class="titlebar-right">
-        <div class="theme-pill" role="group" aria-label="昼夜与护眼切换">
-          <button class="theme-btn active" data-theme-set="light" type="button">晨光</button>
-          <button class="theme-btn" data-theme-set="dark" type="button">深空</button>
-          <button class="theme-btn" data-theme-set="eyecare" type="button">护眼4.0</button>
+      <div class="topbar-right">
+        <button class="o-btn o-btn-soft magnetic" id="toggleCursorFxBtn" type="button" style="height:30px;padding:0 11px;font-size:11.5px;">跟手光晕：开</button>
+        <div class="pill-switch" role="group" aria-label="明暗与护眼外观">
+          <button type="button" class="active" data-set-theme="light">晨光浅</button>
+          <button type="button" data-set-theme="dark">深空暗</button>
+          <button type="button" data-set-theme="eyecare">护眼 4.0</button>
         </div>
         <div class="win-controls">
-          <button class="win-btn" type="button" title="最小化（示例）" data-say="已模拟最小化回弹">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          <button class="win-btn magnetic" type="button" data-say="已模拟最小化 Q 弹回弹" aria-label="最小化">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
           </button>
-          <button class="win-btn" type="button" title="最大化（示例）" data-say="已模拟窗口展开">
+          <button class="win-btn magnetic" type="button" data-say="已模拟窗口弹性展开" aria-label="最大化">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
           </button>
-          <button class="win-btn close" type="button" title="关闭（示例）" data-say="安全保存并干净退出">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <button class="win-btn close magnetic" type="button" data-say="安全保存状态并干净退出" aria-label="关闭">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
     </header>
 
     <!-- 主内容 -->
-    <main class="workspace">
-      <!-- 视图 1：原子工作台 -->
+    <main class="workspace" id="workspace">
+      <!-- 视图 1：光影材质与原子卡片 -->
       <section class="view active" id="view-atomic">
         <div class="hero-bar">
           <div>
             <h1>OriginOS 7 光影材质与原子卡片</h1>
-            <p>移动鼠标体验 Dynamic Glow 随手光晕，切换三档动态半透明材质，或点击卡片感受原位放大</p>
+            <p>移动鼠标体验双层 Dynamic Glow 边界追光与点击柔光涟漪；点击卡片感受首帧可打断 FLIP 原位放大。</p>
           </div>
           <div class="mat-bar">
-            <div class="mat-pill" role="group" aria-label="Dynamic Translucent Material 三档材质">
+            <div class="mat-pill" role="group" aria-label="动态透彩三档材质">
               <button class="mat-btn" data-mat-set="realistic" type="button">Realistic 拟真</button>
               <button class="mat-btn active" data-mat-set="natural" type="button">Natural 自然</button>
               <button class="mat-btn" data-mat-set="soft" type="button">Soft 柔和</button>
             </div>
-            <button class="o-btn o-btn-primary" type="button" id="snapGoDemoBtn">触发 Snap & Go</button>
+            <button class="o-btn o-btn-primary magnetic ripple-target" type="button" id="snapGoDemoBtn">触发 Snap & Go</button>
           </div>
         </div>
 
-        <div class="palette-bar" role="group" aria-label="界面配色">
-          <span aria-hidden="true">界面配色</span>
-          <div class="palette-options">
-            <button class="palette-choice" type="button" data-set-palette="mist" aria-pressed="true">静海雾蓝</button>
-            <button class="palette-choice" type="button" data-set-palette="oat" aria-pressed="false">暖纸燕麦</button>
-            <button class="palette-choice" type="button" data-set-palette="graphite" aria-pressed="false">静谧石墨</button>
+        <div class="palette-bar">
+          <div class="palette-left">
+            <span>界面配色</span>
+            <div class="palette-options" role="group" aria-label="界面配色">
+              <button class="palette-choice" type="button" data-set-palette="mist" aria-pressed="true"><span class="swatch" style="background:#34556D;"></span>静海雾蓝</button>
+              <button class="palette-choice" type="button" data-set-palette="oat" aria-pressed="false"><span class="swatch" style="background:#625143;"></span>暖纸燕麦</button>
+              <button class="palette-choice" type="button" data-set-palette="graphite" aria-pressed="false"><span class="swatch" style="background:#494949;"></span>静谧石墨</button>
+            </div>
           </div>
+          <span>狂点底部水滴胶囊，观察速度联动拉伸与无缝反向打断</span>
         </div>
 
         <div class="atomic-grid">
-          <!-- 2×1 主原子卡：专注计时 -->
-          <article class="atomic-card span-2 expandable glow-card" data-detail-title="专注原子时钟（FLIP 原位放大）" data-detail-desc="支持一键启动倒计时、桌面迷你悬浮与自然光影提醒。点击窗口外部或按 Esc 键，卡片会沿原路丝滑弹回原网格位置。">
+          <!-- 2×1 主焦点原子卡 -->
+          <article class="atomic-card span-2 expandable glow-card tilt-card ripple-target"
+            data-detail-title="专注原子时钟（首帧可打断 FLIP 放大）"
+            data-detail-desc="卡片从原网格精确坐标用物理弹簧平滑放大展开。你可以在放大到一半的任意一帧点外部或按 Esc，它会立刻带着当前速度丝滑弹回原位。">
+            <div class="glint-sheen"></div>
             <div class="card-top">
               <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>
               </div>
-              <span class="expand-hint">点击原位展开</span>
+              <span class="expand-hint">点击原位放大</span>
             </div>
             <div>
               <div class="big-num" id="timerDisplay">24:59</div>
-              <div class="card-desc" style="margin-top: 6px;">实时状态一眼直达，按 Space 快捷暂停/继续</div>
+              <div class="card-desc">实时状态一眼直达，按 Space 快捷暂停 / 继续</div>
             </div>
           </article>
 
-          <!-- 1×1 原子卡：一键整理 -->
-          <article class="atomic-card expandable glow-card" data-detail-title="智能桌面整理与隐私活动日志" data-detail-desc="自动把图片、安装包、文档归类到规范目录；每次 AI 或批量整理都会写入大白话中文活动日志并支持一键撤销，绝不私自误删个人文件。">
+          <!-- 1×1 原子卡：智能整理 -->
+          <article class="atomic-card expandable glow-card tilt-card ripple-target"
+            data-detail-title="桌面洁癖整理与中文活动日志"
+            data-detail-desc="自动把图片、安装包、文档分类归档；每一步变更都记录为大白话中文活动日志并附带一键撤销，绝不私自误删任何旧文件。">
+            <div class="glint-sheen"></div>
             <div class="card-top">
               <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
@@ -645,98 +697,108 @@
             </div>
             <div>
               <div class="card-label">文件夹洁癖整理</div>
-              <div class="card-desc">已归档 128 个文件</div>
+              <div class="card-desc">已安全归档 128 个文件</div>
             </div>
           </article>
 
-          <!-- 1×1 原子卡：可选趣味风味开关（Glint & Wiggle） -->
-          <article class="atomic-card glow-card" id="flavorCard">
+          <!-- 1×1 可选趣味风味 -->
+          <article class="atomic-card glow-card tilt-card">
+            <div class="glint-sheen"></div>
             <div class="card-top">
               <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
               </div>
-              <button class="o-switch" role="switch" aria-checked="false" type="button" id="glintSwitch"><span class="dot"></span></button>
+              <button class="o-switch" role="switch" aria-checked="false" type="button" id="glintSwitch" aria-label="开启可选趣味风味"><span class="dot"></span></button>
             </div>
             <div>
               <div class="card-label">可选趣味风味</div>
-              <div class="card-desc">默认克制关闭；开启可体验 Glint 微光与 Wiggle 轻弹</div>
+              <div class="card-desc">默认克制关闭；开启后悬停卡片出现柔和 Glint 斜向微光</div>
             </div>
           </article>
 
-          <!-- 2×1 厚胶囊阻尼推杆 -->
+          <!-- 2×1 厚胶囊橡皮筋阻尼推杆 -->
           <article class="atomic-card span-2 glow-card">
-            <div class="card-top">
-              <div>
-                <div class="card-label">阻尼胶囊推杆（左右拖动实时调环境光）</div>
-                <div class="card-desc">还原 OriginOS 7 系统级厚胶囊滑块，指哪跟哪、饱满圆润</div>
-              </div>
+            <div class="glint-sheen"></div>
+            <div>
+              <div class="card-label">橡皮筋阻尼推杆（拖动实时调环境光强）</div>
+              <div class="card-desc">还原 OriginOS 7 系统级厚胶囊滑块，拖过最左或最右端时感受弹性橡皮筋拉伸与 Q 弹回位。</div>
             </div>
             <div class="capsule-slider" id="capsuleSlider" role="slider" aria-labelledby="capsuleLabel" aria-valuemin="15" aria-valuemax="100" aria-valuenow="72" tabindex="0">
               <div class="capsule-fill" id="capsuleFill"></div>
-              <span class="cap-title" id="capsuleLabel">环境光影呼吸强度</span>
-              <span class="cap-val" id="capsuleVal">72%</span>
+              <span class="cap-pill-tag" id="capsuleLabel">环境光影强度</span>
+              <span class="cap-pill-tag" id="capsuleVal">72%</span>
             </div>
           </article>
 
-          <!-- 2×1 离线打包状态卡 -->
-          <article class="atomic-card span-2 expandable glow-card" data-detail-title="新电脑开箱即用标准" data-detail-desc="默认交付离线一键安装版 Setup.exe，内置全部字体、图标与运行环境。断网状态的新 Windows 电脑安装完直接双击就能打开，绝不弹窗提示下载运行库。">
+          <!-- 2×1 离线交付卡 -->
+          <article class="atomic-card span-2 expandable glow-card tilt-card ripple-target"
+            data-detail-title="Windows 离线 Setup.exe 开箱即用标准"
+            data-detail-desc="字体、矢量 SVG 图标与完整运行环境 100% 随包离线内置。断网新电脑装完直接双击启动，绝不弹窗要求安装运行库。">
+            <div class="glint-sheen"></div>
             <div class="card-top">
               <div class="icon-badge">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </div>
-              <span class="expand-hint">点击展开说明</span>
+              <span class="expand-hint">点击展开</span>
             </div>
-            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px;">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
               <div>
-                <div class="card-label">离线 Setup.exe 交付标准</div>
-                <div class="card-desc">零额外下载 · 可选安装路径 · 控制面板干净卸载</div>
+                <div class="card-label">离线 Setup.exe 交付铁律</div>
+                <div class="card-desc">零额外下载 · 支持自选路径 · 控制面板干净卸载</div>
               </div>
-              <span style="font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap;">100% 离线</span>
+              <span style="font-size:13px;font-weight:650;color:var(--accent);white-space:nowrap;">100% 离线</span>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 视图 2：Origin Workbench 多任务工作台 + AI 阅读与多模板摘要 -->
+      <!-- 视图 2：AI 原子工作台（Workbench） -->
       <section class="view" id="view-workbench">
         <div class="hero-bar">
           <div>
-            <h1>Origin Workbench 多任务卡片工作台</h1>
-            <p>同屏挂起多个活跃任务，一键丝滑切换互不打扰，内置 AI 舒适阅读与多模板摘要范式</p>
+            <h1>AI 原子工作台（Origin Workbench）</h1>
+            <p>一屏并行挂起 4 个活跃任务卡，一点 Q 弹切焦、原状态完整保留，内置 AI 舒适阅读与多模板摘要。</p>
           </div>
-          <button class="o-btn o-btn-soft" type="button" id="toggleReaderBtn">切换 AI 舒适阅读模式</button>
+          <button class="o-btn o-btn-soft magnetic" type="button" id="toggleReaderBtn">开启 AI 舒适阅读排版</button>
         </div>
 
         <div class="workbench-layout">
           <div class="wb-slots" id="wbSlots">
-            <button class="wb-slot active" type="button" data-wb="summary">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="font-size: 13.5px;">多模板文档摘要</strong>
-                <span class="expand-hint" style="color:var(--accent);">活跃中</span>
+            <button class="wb-slot active magnetic ripple-target" type="button" data-wb="summary">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:13.5px;">多模板文档摘要</strong>
+                <span class="expand-hint" style="color:var(--accent);">当前焦距</span>
               </div>
-              <div class="card-desc">要点清单 / 行动项一键切换</div>
+              <div class="card-desc">核心要点 / 行动清单切换</div>
             </button>
-            <button class="wb-slot" type="button" data-wb="batch">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="font-size: 13.5px;">批量截图归档任务</strong>
+            <button class="wb-slot magnetic ripple-target" type="button" data-wb="batch">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:13.5px;">批量截图按月归档</strong>
                 <span class="expand-hint">后台保活</span>
               </div>
               <div class="card-desc">待整理 18 张截图 · 随时切回</div>
             </button>
-            <button class="wb-slot" type="button" data-wb="audit">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="font-size: 13.5px;">代理隐私活动日志</strong>
+            <button class="wb-slot magnetic ripple-target" type="button" data-wb="audit">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:13.5px;">代理隐私活动日志</strong>
                 <span class="expand-hint">可审计</span>
               </div>
-              <div class="card-desc">清晰记录每一步本地文件操作</div>
+              <div class="card-desc">记录每一步本地文件改动</div>
+            </button>
+            <button class="wb-slot magnetic ripple-target" type="button" data-wb="release">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:13.5px;">新版离线打包核验</strong>
+                <span class="expand-hint">SHA-256</span>
+              </div>
+              <div class="card-desc">release/v1.0.0 校验通过</div>
             </button>
           </div>
 
           <div class="wb-stage glow-card" id="wbStage">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:3;">
               <div>
                 <div class="card-label" id="wbTitle" style="font-size:17px;">多模板文档摘要（Highlights View）</div>
-                <div class="card-desc" id="wbSub">切换视角模板查看不同提炼结果，开启 AI 阅读模式体验宽屏舒适排版</div>
+                <div class="card-desc" id="wbSub">切换视角模板查看不同提炼结果，点击右上角可体验 AI 舒适阅读排版</div>
               </div>
               <div class="mat-pill" id="tplSwitch">
                 <button class="mat-btn active" type="button" data-tpl="points">核心要点</button>
@@ -745,42 +807,42 @@
               </div>
             </div>
             <div class="reader-box" id="wbContent">
-              • <strong>三档动态半透明材质</strong>：支持 Realistic（拟真）、Natural（自然）与 Soft（柔和磨砂）实时切换，兼顾空气感与长文护眼。<br />
-              • <strong>Dynamic Glow 光随手走</strong>：指针划过原子卡片与点击瞬间泛起克制柔光，杜绝刺眼霓虹。<br />
-              • <strong>无缝打断物理动效</strong>：快速切换干脆利落，慢速拖动阻尼温润，动画中途反向操作绝不瞬移。
+              • <strong>动态透彩三档材质</strong>：Realistic（拟真）、Natural（自然）与 Soft（柔和）一键切换，像素级折光与护眼兼得。<br />
+              • <strong>Dynamic Glow 双层追光</strong>：鼠标靠近周边卡片时 1.25px 亮边悄然苏醒，点按落点泛起柔和低饱和涟漪。<br />
+              • <strong>原子动效 7.0 首帧可打断</strong>：卡片原位放大与水滴导航全部由真实物理弹簧驱动，随时反转无缝衔接。
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 视图 3：OriginOS 7 动效与参数速查 -->
+      <!-- 视图 3：光影与物理参数速查 -->
       <section class="view" id="view-motion">
         <div class="hero-bar">
           <div>
-            <h1>OriginOS 7 光影材质与物理参数速查</h1>
-            <p>AI 开发 OriginOS 7 风格桌面软件时，直接沿用这组饱满圆角、三档材质与 Q 弹参数</p>
+            <h1>OriginOS 7 光影与可打断弹簧参数速查</h1>
+            <p>AI 落地 OriginOS 7 风格桌面应用时直接复用这组参数，兼顾饱满圆角、双层追光与 Q 弹速度手感。</p>
           </div>
         </div>
         <div class="atomic-grid">
           <article class="atomic-card span-2 glow-card">
             <div>
-              <div class="card-label" style="margin-bottom: 10px;">三档动态材质与空间基因</div>
-              <div class="card-desc" style="line-height: 2;">
-                Realistic 拟真：<strong style="color: var(--text-primary);">alpha 0.50 · blur 15px · sat 198%</strong><br />
-                Natural 自然默认：<strong style="color: var(--text-primary);">alpha 0.78 · blur 22px · sat 165%</strong><br />
-                Soft 柔和磨砂：<strong style="color: var(--text-primary);">alpha 0.92 · blur 30px · sat 135%</strong><br />
-                原子卡主圆角 / 内嵌块：<strong style="color: var(--text-primary);">26 px / 14–16 px</strong>
+              <div class="card-label" style="margin-bottom:10px;">三档动态透彩材质</div>
+              <div class="card-desc" style="line-height:2.0;">
+                Realistic 拟真：<strong style="color:var(--text-primary);">alpha 0.50 · blur 15px · sat 198%</strong><br />
+                Natural 自然默认：<strong style="color:var(--text-primary);">alpha 0.78 · blur 22px · sat 165%</strong><br />
+                Soft 柔和护眼：<strong style="color:var(--text-primary);">alpha 0.92 · blur 30px · sat 135%</strong><br />
+                原子卡圆角 / 内嵌块：<strong style="color:var(--text-primary);">26px / 15px（严守同心比例）</strong>
               </div>
             </div>
           </article>
           <article class="atomic-card span-2 glow-card">
             <div>
-              <div class="card-label" style="margin-bottom: 10px;">Fluid Motion 与 Q 弹物理曲线</div>
-              <div class="card-desc" style="line-height: 2;">
-                按钮按压缩放：<strong style="color: var(--text-primary);">scale(0.935) · 85 ms</strong><br />
-                Q 弹回正曲线：<strong style="color: var(--text-primary);">cubic-bezier(0.34, 1.45, 0.64, 1)</strong><br />
-                原子卡原位放大：<strong style="color: var(--text-primary);">380 ms · cubic-bezier(0.22, 1.12, 0.36, 1)</strong><br />
-                水滴胶囊滑移：<strong style="color: var(--text-primary);">380 ms · scaleX(1.14) 液滴微拉伸</strong>
+              <div class="card-label" style="margin-bottom:10px;">原子动效 7.0 真实二阶弹簧参数</div>
+              <div class="card-desc" style="line-height:2.0;">
+                水滴导航 / FLIP 展开：<strong style="color:var(--text-primary);">stiffness 330 · damping 21（首帧可打断）</strong><br />
+                Q 弹按钮按压与回弹：<strong style="color:var(--text-primary);">scale(0.935) · stiffness 430 · damping 19</strong><br />
+                水滴速度形变：<strong style="color:var(--text-primary);">scaleX 随实时速度动态拉伸（上限 1.16）</strong><br />
+                跟手微交互边界：<strong style="color:var(--text-primary);">磁吸 ±3.2px · 微倾 ±1.6° · 静止 rAF 休眠</strong>
               </div>
             </div>
           </article>
@@ -788,56 +850,207 @@
       </section>
     </main>
 
-    <!-- 底部水滴悬浮光影导航胶囊 -->
+    <!-- 底部水滴悬浮导航胶囊 -->
     <nav class="dock-wrap" aria-label="主导航">
-      <div class="origin-dock" id="originDock">
+      <div class="origin-dock glow-card" id="originDock">
         <div class="dock-bubble" id="dockBubble"></div>
-        <button class="dock-tab active" type="button" data-view="atomic">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2.5"/><rect x="14" y="3" width="7" height="7" rx="2.5"/><rect x="3" y="14" width="7" height="7" rx="2.5"/><rect x="14" y="14" width="7" height="7" rx="2.5"/></svg>
+        <button class="dock-tab active magnetic" type="button" data-view="atomic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2.5"/><rect x="14" y="3" width="7" height="7" rx="2.5"/><rect x="3" y="14" width="7" height="7" rx="2.5"/><rect x="14" y="14" width="7" height="7" rx="2.5"/></svg>
           <span>原子卡片</span>
         </button>
-        <button class="dock-tab" type="button" data-view="workbench">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        <button class="dock-tab magnetic" type="button" data-view="workbench">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
           <span>Workbench</span>
         </button>
-        <button class="dock-tab" type="button" data-view="motion">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M12 8v1"/></svg>
+        <button class="dock-tab magnetic" type="button" data-view="motion">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
           <span>光影参数</span>
         </button>
       </div>
     </nav>
 
-    <!-- 原子卡原位放大详情层 -->
+    <!-- 原子卡首帧可打断 FLIP 展开详情层 -->
     <div class="detail-backdrop" id="detailBackdrop"></div>
-    <div class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-        <h2 id="detailTitle" style="font-size:20px; font-weight:600;">原子详情</h2>
-        <button class="o-btn o-btn-soft" type="button" id="closeDetailBtn" style="height:32px; padding:0 14px; font-size:12.5px;">收起回位 (Esc)</button>
+    <div class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="原子卡片详情">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <h2 id="detailTitle" style="font-size:19px;font-weight:650;">原子详情</h2>
+        <button class="o-btn o-btn-soft" type="button" id="closeDetailBtn" style="height:32px;padding:0 13px;font-size:12px;">收起回位 (Esc)</button>
       </div>
-      <p id="detailDesc" style="font-size:14px; color:var(--text-secondary); line-height:1.7; margin-bottom:20px;"></p>
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button class="o-btn o-btn-primary" type="button" id="detailActionBtn">确认并丝滑弹回</button>
+      <p id="detailDesc" style="font-size:13.5px;color:var(--text-secondary);line-height:1.75;margin-bottom:20px;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="o-btn o-btn-primary magnetic" type="button" id="detailActionBtn">确认并 Q 弹回位</button>
       </div>
     </div>
   </div>
 
   <script>
+    /* =========================================================================
+       OriginOS 7 速度感知二阶物理弹簧引擎（首帧可打断 + 静止零功耗休眠）
+       ========================================================================= */
     const root = document.documentElement;
-    function switchColors(setting, value) {
-      if (root.dataset[setting] === value) return;
-      root.classList.add("switching-colors");
-      root.dataset[setting] = value;
-      // 先让新配色同时生效，再恢复控件原有的悬停与按压过渡。
-      void root.offsetWidth;
-      root.classList.remove("switching-colors");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const springs = new Set();
+    let rafId = 0, lastTs = 0;
+
+    class Spring {
+      constructor(initial, stiffness = 330, damping = 21, onUpdate = null) {
+        this.x = initial; this.target = initial; this.v = 0;
+        this.stiffness = stiffness; this.damping = damping;
+        this.onUpdate = onUpdate;
+        springs.add(this);
+      }
+      set(target, impulse = 0) {
+        this.target = target; this.v += impulse;
+        if (reducedMotion.matches) {
+          this.x = target; this.v = 0;
+          if (this.onUpdate) this.onUpdate(this.x, 0);
+          return;
+        }
+        wakeLoop();
+      }
+      snap(val) {
+        this.x = val; this.target = val; this.v = 0;
+        if (this.onUpdate) this.onUpdate(this.x, 0);
+      }
+      step(dt) {
+        const sub = dt > 0.016 ? 2 : 1;
+        const h = Math.min(dt, 0.032) / sub;
+        for (let i = 0; i < sub; i++) {
+          const f = -this.stiffness * (this.x - this.target) - this.damping * this.v;
+          this.v += f * h;
+          this.x += this.v * h;
+        }
+        if (Math.abs(this.x - this.target) < 0.002 && Math.abs(this.v) < 0.002) {
+          this.x = this.target; this.v = 0;
+          if (this.onUpdate) this.onUpdate(this.x, 0);
+          return false;
+        }
+        if (this.onUpdate) this.onUpdate(this.x, this.v);
+        return true;
+      }
     }
-    const paletteButtons = document.querySelectorAll("[data-set-palette]");
-    paletteButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        switchColors("palette", button.dataset.setPalette);
-        paletteButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.setPalette === root.dataset.palette)));
+
+    const updaters = [];
+    function wakeLoop() {
+      if (rafId) return;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.032) || 0.016;
+      lastTs = now;
+      let active = false;
+      springs.forEach((s) => { if (s.step(dt)) active = true; });
+      for (const fn of updaters) { if (fn(dt)) active = true; }
+      rafId = active ? requestAnimationFrame(tick) : 0;
+    }
+
+    /* =========================================================================
+       Dynamic Glow 双层追光 + 全局光标氛围光 + 磁吸 Q 弹按钮 + 克制微倾 + 落点涟漪
+       ========================================================================= */
+    let cursorFx = true;
+    const originWindow = document.getElementById("originWindow");
+    const ambCursor = document.getElementById("ambCursor");
+    const ambX = new Spring(600, 85, 18);
+    const ambY = new Spring(320, 85, 18);
+    updaters.push(() => {
+      if (!cursorFx) return false;
+      ambCursor.style.left = ambX.x.toFixed(1) + "px";
+      ambCursor.style.top = ambY.x.toFixed(1) + "px";
+      return Math.abs(ambX.x - ambX.target) > 0.2 || Math.abs(ambY.x - ambY.target) > 0.2;
+    });
+
+    const glowEls = [...document.querySelectorAll(".glow-card")];
+    let pX = -999, pY = -999, pPending = false;
+    function syncGlow() {
+      pPending = false;
+      if (!cursorFx) return;
+      const wr = originWindow.getBoundingClientRect();
+      ambX.set(pX - wr.left);
+      ambY.set(pY - wr.top);
+      for (const el of glowEls) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (pX > r.left - 240 && pX < r.right + 240 && pY > r.top - 240 && pY < r.bottom + 240) {
+          el.style.setProperty("--gx", (pX - r.left).toFixed(1) + "px");
+          el.style.setProperty("--gy", (pY - r.top).toFixed(1) + "px");
+        }
+      }
+    }
+    originWindow.addEventListener("pointermove", (e) => {
+      pX = e.clientX; pY = e.clientY;
+      if (!pPending) { pPending = true; requestAnimationFrame(syncGlow); }
+    });
+
+    // Q 弹磁吸按钮（±3.2px 柔和磁吸 + 0.935 按压 + Q 弹弹簧回正）
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      const sx = new Spring(0, 380, 22);
+      const sy = new Spring(0, 380, 22);
+      const sc = new Spring(1, 430, 19);
+      const apply = () => {
+        el.style.transform = `translate3d(${sx.x.toFixed(2)}px, ${sy.x.toFixed(2)}px, 0) scale(${sc.x.toFixed(4)})`;
+      };
+      sx.onUpdate = apply; sy.onUpdate = apply; sc.onUpdate = apply;
+      el.addEventListener("pointermove", (e) => {
+        if (!cursorFx) return;
+        const r = el.getBoundingClientRect();
+        sx.set(((e.clientX - r.left) / r.width - 0.5) * 6.4);
+        sy.set(((e.clientY - r.top) / r.height - 0.5) * 5.0);
+      });
+      el.addEventListener("pointerleave", () => { sx.set(0); sy.set(0); sc.set(1); });
+      el.addEventListener("pointerdown", () => { sc.set(0.935); });
+      el.addEventListener("pointerup", () => { sc.set(1); });
+    });
+
+    // 克制 1.6° 景深微倾（仅大原子卡片）
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      const rx = new Spring(0, 240, 22);
+      const ry = new Spring(0, 240, 22);
+      const ty = new Spring(0, 280, 22);
+      const apply = () => {
+        if (!cursorFx || (Math.abs(rx.x) < 0.01 && Math.abs(ry.x) < 0.01 && Math.abs(ty.x) < 0.02)) {
+          card.style.transform = ""; return;
+        }
+        card.style.transform = `perspective(1000px) translate3d(0, ${ty.x.toFixed(2)}px, 0) rotateX(${rx.x.toFixed(2)}deg) rotateY(${ry.x.toFixed(2)}deg)`;
+      };
+      rx.onUpdate = apply; ry.onUpdate = apply; ty.onUpdate = apply;
+      card.addEventListener("pointermove", (e) => {
+        if (!cursorFx) return;
+        const r = card.getBoundingClientRect();
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 3.2);
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 3.2);
+        ty.set(-2.5);
+      });
+      card.addEventListener("pointerleave", () => { rx.set(0); ry.set(0); ty.set(0); });
+    });
+
+    // 精确触点低饱和柔光涟漪
+    document.querySelectorAll(".ripple-target").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => {
+        if (reducedMotion.matches) return;
+        const r = el.getBoundingClientRect();
+        const rip = document.createElement("span");
+        rip.className = "glow-ripple";
+        const size = Math.min(220, Math.max(r.width, r.height) * 0.72);
+        rip.style.width = rip.style.height = size + "px";
+        rip.style.left = (e.clientX - r.left) + "px";
+        rip.style.top = (e.clientY - r.top) + "px";
+        el.appendChild(rip);
+        setTimeout(() => rip.remove(), 460);
       });
     });
+
+    const toggleCursorFxBtn = document.getElementById("toggleCursorFxBtn");
+    toggleCursorFxBtn.addEventListener("click", () => {
+      cursorFx = !cursorFx;
+      root.dataset.cursorFx = cursorFx ? "on" : "off";
+      toggleCursorFxBtn.textContent = cursorFx ? "跟手光晕：开" : "跟手光晕：关";
+      sayIsland(cursorFx ? "Dynamic Glow 与磁吸微倾已开启" : "已切入极静模式");
+    });
+
+    /* =========================================================================
+       Origin Island 原子岛 + Snap & Go（首帧可打断物理弹簧）
+       ========================================================================= */
     const islandBtn = document.getElementById("islandBtn");
     const islandDrawer = document.getElementById("islandDrawer");
     const islandLabel = document.getElementById("islandLabel");
@@ -845,208 +1058,231 @@
     const drawerDesc = document.getElementById("drawerDesc");
     const toggleTimerFromIsland = document.getElementById("toggleTimerFromIsland");
     const timerDisplay = document.getElementById("timerDisplay");
-    let running = true;
-    let seconds = 24 * 60 + 59;
-    let tipReset = null;
-    let snapAutoClose = null;
-    let isSnapMode = false;
+    let running = true, seconds = 24 * 60 + 59, tipReset = null, snapTimer = null;
+    let islandOpen = false, isSnapMode = false;
 
-    function formatTime(sec) {
-      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    }
+    const islandSpring = new Spring(0, 340, 22, (val) => {
+      const c = Math.max(0, Math.min(1.18, val));
+      const sc = 0.80 + c * 0.20;
+      const ty = (1 - c) * -12;
+      islandDrawer.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      islandDrawer.style.opacity = Math.max(0, Math.min(1, c)).toFixed(3);
+    });
+
+    function fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
     setInterval(() => {
       if (!running) return;
       seconds = seconds > 0 ? seconds - 1 : 25 * 60;
-      const t = formatTime(seconds);
+      const t = fmt(seconds);
       timerDisplay.textContent = t;
       if (!tipReset) islandLabel.textContent = `Origin Island · 专注运行中 ${t}`;
     }, 1000);
 
     function sayIsland(msg) {
       islandLabel.textContent = msg;
-      islandBtn.animate(
-        [{ transform: "scale(1)" }, { transform: "scale(1.07)" }, { transform: "scale(1)" }],
-        { duration: 340, easing: "cubic-bezier(0.34, 1.45, 0.64, 1)" }
-      );
       clearTimeout(tipReset);
       tipReset = setTimeout(() => {
         tipReset = null;
-        islandLabel.textContent = running ? `Origin Island · 专注运行中 ${formatTime(seconds)}` : "Origin Island · 专注已暂停";
-      }, 2600);
+        islandLabel.textContent = running ? `Origin Island · 专注运行中 ${fmt(seconds)}` : "Origin Island · 专注已暂停";
+      }, 2500);
     }
-
-    function resetDrawerToNormal() {
-      isSnapMode = false;
-      drawerTitle.textContent = "原子岛快捷控制";
-      drawerDesc.textContent = "承接专注计时、文件批处理与 Snap & Go 主动情景识别，不点 4 秒自动礼貌收回。";
-      toggleTimerFromIsland.textContent = "暂停 / 继续";
-    }
-
     function toggleIsland(force) {
-      const open = typeof force === "boolean" ? force : !islandDrawer.classList.contains("open");
-      if (!open) { clearTimeout(snapAutoClose); resetDrawerToNormal(); }
-      islandDrawer.classList.toggle("open", open);
+      islandOpen = typeof force === "boolean" ? force : !islandOpen;
+      if (!islandOpen) {
+        clearTimeout(snapTimer); isSnapMode = false;
+        drawerTitle.textContent = "原子岛快捷控制";
+        drawerDesc.textContent = "承接专注计时、文件批处理与 Snap & Go 主动情景建议，展开途中再点一次立即顺滑弹回。";
+        toggleTimerFromIsland.textContent = "暂停 / 继续";
+      }
+      islandBtn.setAttribute("aria-expanded", String(islandOpen));
+      islandDrawer.classList.toggle("interactive", islandOpen);
+      islandSpring.set(islandOpen ? 1 : 0);
     }
     islandBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleIsland(); });
     document.getElementById("closeIslandBtn").addEventListener("click", () => toggleIsland(false));
     toggleTimerFromIsland.addEventListener("click", () => {
-      if (isSnapMode) {
-        toggleIsland(false);
-        sayIsland("Snap & Go · 已一键添加到今日日程");
-        return;
-      }
-      running = !running;
-      toggleIsland(false);
+      if (isSnapMode) { toggleIsland(false); sayIsland("Snap & Go · 已一键生成今日日程"); return; }
+      running = !running; toggleIsland(false);
       sayIsland(running ? "原子计时已继续" : "原子计时已暂停");
     });
-
-    // Snap & Go 主动情景演示（不操作 4 秒自动静默收回）
     document.getElementById("snapGoDemoBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       isSnapMode = true;
-      drawerTitle.textContent = "Snap & Go · 识别到会议截图";
-      drawerDesc.textContent = "提取到“周五 15:00 · WinForge 离线打包验收”，是否一键加入日程提醒？（4 秒无操作自动收起）";
+      drawerTitle.textContent = "Snap & Go · 识别到新截图日程";
+      drawerDesc.textContent = "检测到剪贴板截图含「周五 15:00 离线发版验收」，是否一键加入今日日程并提醒？";
       toggleTimerFromIsland.textContent = "一键加入日程";
-      sayIsland("Snap & Go · 已识别日程信息");
-      islandDrawer.classList.add("open");
-      clearTimeout(snapAutoClose);
-      snapAutoClose = setTimeout(() => toggleIsland(false), 4200);
+      toggleIsland(true);
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => toggleIsland(false), 4500);
     });
 
-    // 昼夜与夜间护眼 4.0 切换
-    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const theme = btn.dataset.themeSet;
-        switchColors("theme", theme);
-        document.querySelectorAll("[data-theme-set]").forEach((b) => b.classList.toggle("active", b === btn));
-        const names = { light: "晨光通透主题", dark: "深空柔光主题", eyecare: "夜间护眼 4.0（暗部清晰防刺眼）" };
-        sayIsland("已切换：" + names[theme]);
-      });
-    });
+    /* =========================================================================
+       水滴悬浮导航胶囊（速度感知实时水滴拉伸 + 首帧可打断弹簧）
+       ========================================================================= */
+    const originDock = document.getElementById("originDock");
+    const dockBubble = document.getElementById("dockBubble");
+    const dockTabs = [...originDock.querySelectorAll(".dock-tab")];
+    const bubbleX = new Spring(0, 330, 21);
+    const bubbleW = new Spring(104, 330, 21);
+    const renderBubble = () => {
+      const stretchX = 1 + Math.min(Math.abs(bubbleX.v) * 0.00014, 0.16);
+      const stretchY = 1 - Math.min(Math.abs(bubbleX.v) * 0.00005, 0.06);
+      dockBubble.style.width = bubbleW.x.toFixed(1) + "px";
+      dockBubble.style.transform = `translate3d(${bubbleX.x.toFixed(2)}px, 0, 0) scale(${stretchX.toFixed(4)}, ${stretchY.toFixed(4)})`;
+    };
+    bubbleX.onUpdate = renderBubble; bubbleW.onUpdate = renderBubble;
 
-    // Dynamic Translucent Material 三档切换（Realistic / Natural / Soft）
-    document.querySelectorAll("[data-mat-set]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mat = btn.dataset.matSet;
-        root.setAttribute("data-material", mat);
-        document.querySelectorAll("[data-mat-set]").forEach((b) => b.classList.toggle("active", b === btn));
-        const names = { realistic: "Realistic 拟真通透材质", natural: "Natural 自然平衡材质", soft: "Soft 柔和磨砂材质" };
-        sayIsland("已切换：" + names[mat]);
-      });
-    });
-
-    // 可选趣味风味开关（Glint 微光 + Wiggle 轻弹）
-    const glintSwitch = document.getElementById("glintSwitch");
-    const flavorCard = document.getElementById("flavorCard");
-    glintSwitch.addEventListener("click", () => {
-      const on = glintSwitch.getAttribute("aria-checked") !== "true";
-      glintSwitch.setAttribute("aria-checked", String(on));
-      root.setAttribute("data-glint", on ? "on" : "off");
-      if (on) {
-        flavorCard.classList.remove("wiggle-hit");
-        void flavorCard.offsetWidth;
-        flavorCard.classList.add("wiggle-hit");
-      }
-      sayIsland(on ? "已开启可选趣味风味（Glint 微光 + Wiggle 轻弹）" : "已恢复纯净克制模式");
-    });
-
-    // Dynamic Glow 实时交互光晕 + 触点克制光波
-    document.querySelectorAll(".glow-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--gx", x + "px");
-        card.style.setProperty("--gy", y + "px");
-        const glintOffset = ((x / rect.width) * 60 - 30).toFixed(1) + "%";
-        card.style.setProperty("--glint-x", glintOffset);
-      });
-      card.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button") || e.target.closest(".capsule-slider")) return;
-        const rect = card.getBoundingClientRect();
-        const ripple = document.createElement("span");
-        ripple.className = "glow-ripple";
-        const size = Math.max(rect.width, rect.height) * 0.45;
-        ripple.style.width = size + "px";
-        ripple.style.height = size + "px";
-        ripple.style.left = (e.clientX - rect.left) + "px";
-        ripple.style.top = (e.clientY - rect.top) + "px";
-        card.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 480);
-      });
-    });
-
-    document.querySelectorAll("[data-say]").forEach((btn) => btn.addEventListener("click", () => sayIsland(btn.dataset.say)));
-
-    // 厚胶囊阻尼推杆（实时联动背景弥散光强度）
-    const capsuleSlider = document.getElementById("capsuleSlider");
-    const capsuleFill = document.getElementById("capsuleFill");
-    const capsuleVal = document.getElementById("capsuleVal");
-    const skyLights = document.querySelector(".sky-lights");
-    let sliderDragging = false;
-    function updateCapsule(clientX) {
-      const rect = capsuleSlider.getBoundingClientRect();
-      const pct = Math.max(15, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)));
-      capsuleFill.style.width = pct + "%";
-      capsuleVal.textContent = pct + "%";
-      capsuleSlider.setAttribute("aria-valuenow", String(pct));
-      skyLights.style.opacity = String((pct / 100).toFixed(2));
+    function syncDock(tab, snap = false) {
+      const bx = tab.offsetLeft - 6;
+      if (snap) { bubbleX.snap(bx); bubbleW.snap(tab.offsetWidth); }
+      else { bubbleX.set(bx); bubbleW.set(tab.offsetWidth); }
     }
-    capsuleSlider.addEventListener("pointerdown", (e) => {
-      sliderDragging = true; capsuleSlider.classList.add("dragging");
-      capsuleSlider.setPointerCapture(e.pointerId); updateCapsule(e.clientX);
+    dockTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        dockTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab.dataset.view));
+        syncDock(tab, false);
+      });
     });
-    capsuleSlider.addEventListener("pointermove", (e) => { if (sliderDragging) updateCapsule(e.clientX); });
-    capsuleSlider.addEventListener("pointerup", () => { sliderDragging = false; capsuleSlider.classList.remove("dragging"); });
+    window.addEventListener("resize", () => syncDock(originDock.querySelector(".dock-tab.active"), true));
+    requestAnimationFrame(() => syncDock(dockTabs[0], true));
 
-    // FLIP 原子卡片原位放大与弹回
+    /* =========================================================================
+       原子卡片首帧可打断 FLIP 原位放大（真正弹簧插值起点到终点坐标）
+       ========================================================================= */
     const detailBackdrop = document.getElementById("detailBackdrop");
     const detailSheet = document.getElementById("detailSheet");
     const detailTitle = document.getElementById("detailTitle");
     const detailDesc = document.getElementById("detailDesc");
-    let activeCard = null;
+    let flipFrom = { dx: 0, dy: 0, sx: 0.6, sy: 0.6 };
+    let detailOpen = false;
 
-    function openCardDetail(card) {
-      activeCard = card;
-      detailTitle.textContent = card.dataset.detailTitle;
-      detailDesc.textContent = card.dataset.detailDesc;
-      const cardRect = card.getBoundingClientRect();
-      detailBackdrop.classList.add("open");
-      detailSheet.style.transition = "none";
-      detailSheet.style.transform = "translate(-50%, -50%)";
-      detailSheet.classList.add("open");
-      const targetRect = detailSheet.getBoundingClientRect();
-      const dx = (cardRect.left + cardRect.width / 2) - (targetRect.left + targetRect.width / 2);
-      const dy = (cardRect.top + cardRect.height / 2) - (targetRect.top + targetRect.height / 2);
-      const sx = cardRect.width / targetRect.width;
-      const sy = cardRect.height / targetRect.height;
-      detailSheet.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${sx}, ${sy})`;
-      detailSheet.style.opacity = "0.4";
-      detailSheet.offsetHeight;
-      detailSheet.style.transition = "transform 380ms cubic-bezier(0.22, 1.12, 0.36, 1), opacity 220ms ease";
-      detailSheet.style.transform = "translate(-50%, -50%) scale(1, 1)";
-      detailSheet.style.opacity = "1";
-    }
-    function closeCardDetail() {
-      if (!activeCard) return;
-      const cardRect = activeCard.getBoundingClientRect();
-      const targetRect = detailSheet.getBoundingClientRect();
-      const dx = (cardRect.left + cardRect.width / 2) - (targetRect.left + targetRect.width / 2);
-      const dy = (cardRect.top + cardRect.height / 2) - (targetRect.top + targetRect.height / 2);
-      const sx = cardRect.width / targetRect.width;
-      const sy = cardRect.height / targetRect.height;
-      detailBackdrop.classList.remove("open");
-      detailSheet.style.transition = "transform 300ms cubic-bezier(0.24, 1.04, 0.36, 1), opacity 200ms ease";
-      detailSheet.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${sx}, ${sy})`;
-      detailSheet.style.opacity = "0";
-      setTimeout(() => { detailSheet.classList.remove("open"); activeCard = null; }, 280);
-    }
-    document.querySelectorAll(".atomic-card.expandable").forEach((card) => card.addEventListener("click", () => openCardDetail(card)));
-    detailBackdrop.addEventListener("click", closeCardDetail);
-    document.getElementById("closeDetailBtn").addEventListener("click", closeCardDetail);
-    document.getElementById("detailActionBtn").addEventListener("click", () => { closeCardDetail(); sayIsland("原子卡片已丝滑归位"); });
+    const flipSpring = new Spring(0, 320, 23, (t) => {
+      const c = Math.max(0, Math.min(1.12, t));
+      const inv = 1 - c;
+      const tx = flipFrom.dx * inv;
+      const ty = flipFrom.dy * inv;
+      const sx = flipFrom.sx + (1 - flipFrom.sx) * c;
+      const sy = flipFrom.sy + (1 - flipFrom.sy) * c;
+      detailSheet.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      detailSheet.style.opacity = Math.max(0, Math.min(1, c * 1.3)).toFixed(3);
+      detailBackdrop.style.opacity = Math.max(0, Math.min(1, c)).toFixed(3);
+    });
 
-    // Origin Workbench 多任务切换 + 多模板摘要 + AI 阅读模式
+    document.querySelectorAll(".atomic-card.expandable").forEach((card) => {
+      card.addEventListener("click", () => {
+        const winR = originWindow.getBoundingClientRect();
+        const cardR = card.getBoundingClientRect();
+        const cx = winR.left + winR.width / 2;
+        const cy = winR.top + winR.height / 2;
+        flipFrom = {
+          dx: (cardR.left + cardR.width / 2) - cx,
+          dy: (cardR.top + cardR.height / 2) - cy,
+          sx: Math.max(0.35, Math.min(0.95, cardR.width / 520)),
+          sy: Math.max(0.35, Math.min(0.95, cardR.height / 240))
+        };
+        detailTitle.textContent = card.dataset.detailTitle;
+        detailDesc.textContent = card.dataset.detailDesc;
+        detailOpen = true;
+        detailBackdrop.classList.add("interactive");
+        detailSheet.classList.add("interactive");
+        flipSpring.set(1);
+      });
+    });
+    function closeDetail() {
+      if (!detailOpen) return;
+      detailOpen = false;
+      detailBackdrop.classList.remove("interactive");
+      detailSheet.classList.remove("interactive");
+      flipSpring.set(0);
+    }
+    detailBackdrop.addEventListener("click", closeDetail);
+    document.getElementById("closeDetailBtn").addEventListener("click", closeDetail);
+    document.getElementById("detailActionBtn").addEventListener("click", () => { closeDetail(); sayIsland("原子卡片已沿原坐标 Q 弹回位"); });
+
+    /* =========================================================================
+       厚胶囊橡皮筋阻尼推杆（超出两端真实弹性拉伸 + 松手 Q 弹回正）
+       ========================================================================= */
+    const capsuleSlider = document.getElementById("capsuleSlider");
+    const capsuleFill = document.getElementById("capsuleFill");
+    const capsuleVal = document.getElementById("capsuleVal");
+    let draggingSlider = false, sliderPct = 72;
+
+    const rubberX = new Spring(0, 420, 20);
+    const rubberScale = new Spring(1, 420, 20);
+    const renderRubber = () => {
+      capsuleSlider.style.transform = `translate3d(${rubberX.x.toFixed(2)}px, 0, 0) scaleX(${rubberScale.x.toFixed(4)})`;
+    };
+    rubberX.onUpdate = renderRubber; rubberScale.onUpdate = renderRubber;
+
+    function setSliderPct(pct) {
+      sliderPct = Math.round(Math.max(15, Math.min(100, pct)));
+      capsuleFill.style.width = sliderPct + "%";
+      capsuleVal.textContent = sliderPct + "%";
+      capsuleSlider.setAttribute("aria-valuenow", String(sliderPct));
+      root.style.setProperty("--ambient-power", (sliderPct / 100).toFixed(2));
+    }
+    function handleSliderPointer(clientX) {
+      const r = capsuleSlider.getBoundingClientRect();
+      const raw = (clientX - r.left) / r.width;
+      setSliderPct(raw * 100);
+      // 拖出边界时给橡皮筋阻尼感
+      if (raw < 0) {
+        const over = Math.min(1, -raw);
+        rubberX.set(-over * 6);
+        rubberScale.set(1 + over * 0.025);
+      } else if (raw > 1) {
+        const over = Math.min(1, raw - 1);
+        rubberX.set(over * 6);
+        rubberScale.set(1 + over * 0.025);
+      } else {
+        rubberX.set(0); rubberScale.set(1);
+      }
+    }
+    capsuleSlider.addEventListener("pointerdown", (e) => {
+      draggingSlider = true;
+      capsuleSlider.setPointerCapture(e.pointerId);
+      handleSliderPointer(e.clientX);
+    });
+    capsuleSlider.addEventListener("pointermove", (e) => { if (draggingSlider) handleSliderPointer(e.clientX); });
+    capsuleSlider.addEventListener("pointerup", () => { draggingSlider = false; rubberX.set(0); rubberScale.set(1); });
+    capsuleSlider.addEventListener("pointercancel", () => { draggingSlider = false; rubberX.set(0); rubberScale.set(1); });
+
+    /* =========================================================================
+       三档材质 / 三套配色 / 明暗外观 / 趣味风味 / Workbench 多任务
+       ========================================================================= */
+    document.querySelectorAll("[data-mat-set]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.dataset.material = btn.dataset.matSet;
+        document.querySelectorAll("[data-mat-set]").forEach((b) => b.classList.toggle("active", b === btn));
+        sayIsland("动态透彩材质：" + btn.textContent);
+      });
+    });
+    document.querySelectorAll("[data-set-palette]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.dataset.palette = btn.dataset.setPalette;
+        document.querySelectorAll("[data-set-palette]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        sayIsland("已切换配色：" + btn.textContent.trim());
+      });
+    });
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.dataset.theme = btn.dataset.setTheme;
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b === btn));
+        sayIsland("外观切换：" + btn.textContent);
+      });
+    });
+    document.querySelectorAll("[data-say]").forEach((b) => b.addEventListener("click", () => sayIsland(b.dataset.say)));
+
+    const glintSwitch = document.getElementById("glintSwitch");
+    glintSwitch.addEventListener("click", () => {
+      const next = glintSwitch.getAttribute("aria-checked") !== "true";
+      glintSwitch.setAttribute("aria-checked", String(next));
+      root.dataset.flavor = next ? "on" : "off";
+      sayIsland(next ? "Glint 可选斜向微光已开启" : "已恢复纯净光影原子风格");
+    });
+
+    // Workbench 任务槽与多模板摘要
     const wbTitle = document.getElementById("wbTitle");
     const wbSub = document.getElementById("wbSub");
     const wbContent = document.getElementById("wbContent");
@@ -1054,89 +1290,66 @@
     const wbData = {
       summary: {
         title: "多模板文档摘要（Highlights View）",
-        sub: "切换视角模板查看不同提炼结果，开启 AI 阅读模式体验宽屏舒适排版",
+        sub: "切换视角模板查看不同提炼结果，点击右上角可体验 AI 舒适阅读排版",
         showTpl: true,
-        tpls: {
-          points: "• <strong>三档动态半透明材质</strong>：支持 Realistic（拟真）、Natural（自然）与 Soft（柔和磨砂）实时切换，兼顾空气感与长文护眼。<br />• <strong>Dynamic Glow 光随手走</strong>：指针划过原子卡片与点击瞬间泛起克制柔光，杜绝刺眼霓虹。<br />• <strong>无缝打断物理动效</strong>：快速切换干脆利落，慢速拖动阻尼温润，动画中途反向操作绝不瞬移。",
-          actions: "1. 确认目标桌面工具是否需要 AI 阅读或摘要模块（按需加载）<br />2. 默认启用 Natural 材质 + 夜间护眼 4.0 选项<br />3. 打包输出离线 Setup.exe 到 release/v1.0.0/ 并断网新机实测",
-          log: "17:42 · 已读取项目风格手册（只读）· 正常<br />17:45 · 已对比三档材质文字对比度（≥ 4.5:1）· 通过<br />17:48 · 零外部字体外链核验 · 通过"
-        }
+        html: "• <strong>动态透彩三档材质</strong>：Realistic（拟真）、Natural（自然）与 Soft（柔和）一键切换，像素级折光与护眼兼得。<br />• <strong>Dynamic Glow 双层追光</strong>：鼠标靠近周边卡片时 1.25px 亮边悄然苏醒，点按落点泛起柔和低饱和涟漪。<br />• <strong>原子动效 7.0 首帧可打断</strong>：卡片原位放大与水滴导航全部由真实物理弹簧驱动，随时反转无缝衔接。"
       },
       batch: {
-        title: "批量截图归档任务（后台保活中）",
-        sub: "切换到此任务无需重新加载，状态实时保留",
+        title: "批量截图按月归档（后台状态保活）",
+        sub: "已扫描下载目录 18 张截图，同名自动加序号且保留原图",
         showTpl: false,
-        html: "已扫描 <strong>18 张近期截图</strong>，准备按 <code>2026-11/</code> 目录自动归类并无损压缩（预计节省 64% 空间）。<br /><br />执行前将先展示预览清单，保留原图回退开关，绝不静默覆盖。"
+        html: "待执行预览：<br />• 2026-12/ 归入 11 张工作截图（含 2 组同名自动编号 _01/_02）<br />• 2026-11/ 归入 7 张资料截图<br />• 归档完成后自动写入中文操作日志，随时支持一键全部撤销。"
       },
       audit: {
-        title: "代理隐私活动日志（Agent Privacy Activity Logs）",
-        sub: "所有 AI 自动操作透明留痕，零基础用户随时可查、可一键撤销",
+        title: "代理隐私活动日志（透明可审计）",
+        sub: "记录每一次 AI 协助执行的本地动作，让零基础用户用得完全放心",
         showTpl: false,
-        html: "• <strong>17:30:12</strong> — 读取 <code>Documents/会议纪要.pdf</code>（只读摘要）· 已完成<br />• <strong>17:36:04</strong> — 生成整理预览清单（未改动磁盘文件）· 等待确认<br />• <strong>17:40:22</strong> — 创建 Git 安全存档 <code>优化: 升级 OriginOS 7 光影材质</code> · 可随时回退"
+        html: "20:42 · 自动创建 release/v1.0.0/ 并生成离线安装包校验指纹 SHA256.txt<br />20:35 · 按月份归档 12 张截图至「我的整理/2026-12」（未删除任何原图）<br />20:18 · 备份修改前的配置文件至本地 Git 提交记录"
+      },
+      release: {
+        title: "新版离线打包核验（release/v1.0.0）",
+        sub: "字体、矢量 SVG 图标与完整运行库已随包内置，断网新机实测通过",
+        showTpl: false,
+        html: "• 安装包：<code>WinForgeDemo-v1.0.0-Setup.exe</code>（离线一键安装）<br />• 更新说明：<code>RELEASE_NOTES.md</code>（大白话中文版，含 SmartScreen 放行指引）<br />• 校验文件：<code>SHA256.txt</code>（已核对一致）"
       }
     };
-
-    document.querySelectorAll("[data-wb]").forEach((slot) => {
+    const tplData = {
+      points: wbData.summary.html,
+      actions: "1. 拖动首页厚胶囊推杆超出两端，验证橡皮筋阻尼回弹。<br />2. 快速连点底部三个水滴导航标签，感受速度联动拉伸与无缝反向打断。<br />3. 点击任一原子卡片展开到一半立刻按 Esc，确认首帧可打断丝滑回位。",
+      log: "校验结果：三套配色 × 三种外观（共 9 组）文字对比度均 ≥ 4.5:1；鼠标静止后自动休眠动画帧循环，零空闲 CPU 占用。"
+    };
+    document.querySelectorAll(".wb-slot").forEach((slot) => {
       slot.addEventListener("click", () => {
-        const key = slot.dataset.wb;
-        document.querySelectorAll("[data-wb]").forEach((s) => s.classList.toggle("active", s === slot));
-        const item = wbData[key];
-        wbTitle.textContent = item.title;
-        wbSub.textContent = item.sub;
-        tplSwitch.style.display = item.showTpl ? "inline-flex" : "none";
-        wbContent.innerHTML = item.showTpl ? item.tpls.points : item.html;
-        if (item.showTpl) {
-          document.querySelectorAll("[data-tpl]").forEach((b, i) => b.classList.toggle("active", i === 0));
-        }
-        sayIsland("Workbench 已切换：" + slot.querySelector("strong").textContent);
+        document.querySelectorAll(".wb-slot").forEach((s) => s.classList.toggle("active", s === slot));
+        const d = wbData[slot.dataset.wb];
+        wbTitle.textContent = d.title;
+        wbSub.textContent = d.sub;
+        wbContent.innerHTML = d.html;
+        tplSwitch.style.display = d.showTpl ? "inline-flex" : "none";
       });
     });
     document.querySelectorAll("[data-tpl]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-tpl]").forEach((b) => b.classList.toggle("active", b === btn));
-        wbContent.innerHTML = wbData.summary.tpls[btn.dataset.tpl];
+        wbContent.innerHTML = tplData[btn.dataset.tpl];
       });
     });
-    document.getElementById("toggleReaderBtn").addEventListener("click", () => {
-      const on = wbContent.classList.toggle("ai-reader");
-      sayIsland(on ? "AI 舒适阅读模式已开启" : "已切回标准工作台视图");
+    const toggleReaderBtn = document.getElementById("toggleReaderBtn");
+    toggleReaderBtn.addEventListener("click", () => {
+      const on = wbContent.classList.toggle("comfort");
+      toggleReaderBtn.textContent = on ? "退出舒适阅读排版" : "开启 AI 舒适阅读排版";
     });
 
-    // 底部水滴悬浮导航胶囊（Fluid Motion 液滴拉伸）
-    const dock = document.getElementById("originDock");
-    const dockBubble = document.getElementById("dockBubble");
-    const dockTabs = [...dock.querySelectorAll(".dock-tab")];
-    function syncDock(tab, withDroplet) {
-      const bx = tab.offsetLeft - 6;
-      dockBubble.style.setProperty("--bx", bx + "px");
-      dockBubble.style.width = tab.offsetWidth + "px";
-      dockBubble.style.transform = `translateX(${bx}px)`;
-      if (withDroplet) {
-        dockBubble.classList.add("droplet");
-        clearTimeout(dockBubble._t);
-        dockBubble._t = setTimeout(() => dockBubble.classList.remove("droplet"), 150);
-      }
-    }
-    dockTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        dockTabs.forEach((t) => t.classList.toggle("active", t === tab));
-        syncDock(tab, true);
-        const viewId = "view-" + tab.dataset.view;
-        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === viewId));
-      });
-    });
-    window.addEventListener("resize", () => {
-      const cur = dock.querySelector(".dock-tab.active");
-      if (cur) syncDock(cur, false);
-    });
-    requestAnimationFrame(() => syncDock(dockTabs[0], false));
+    // Scroll Edge Effect
+    const workspace = document.getElementById("workspace");
+    const topbar = document.getElementById("topbar");
+    workspace.addEventListener("scroll", () => { topbar.classList.toggle("scrolled", workspace.scrollTop > 10); }, { passive: true });
 
-    // 键盘交互
+    // 键盘快捷
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeCardDetail(); toggleIsland(false); }
-      else if (e.key === " " && document.activeElement.tagName !== "BUTTON") {
-        e.preventDefault(); running = !running;
-        sayIsland(running ? "空格快捷继续专注" : "空格快捷暂停专注");
+      if (e.key === "Escape") { closeDetail(); toggleIsland(false); }
+      else if (e.key === " " && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault(); running = !running; sayIsland(running ? "原子计时已继续" : "原子计时已暂停");
       }
     });
     document.addEventListener("click", (e) => {

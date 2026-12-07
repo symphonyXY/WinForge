@@ -71,4 +71,4 @@ Apple OS 27 液态玻璃和 OriginOS 7 光影原子共用下面九行色值。�
 }
 ```
 
-离线试看时，在首页选择配色，再拖 Apple 的滑块或切 OriginOS 的材质。切到深色和护眼后，文字、按钮文字与高光会一起换色。[Apple 液态玻璃样板间](../showcases/apple-liquid-glass.html) · [OriginOS 光影原子样板间](../showcases/originos-atomic-light.html)
+离线试看时，在首页选择配色，再拖 Apple 的滑块或切 OriginOS 的材质。切到深色和护眼后，文字、按钮文字与高光会一起换色。[Apple 液态玻璃样板间](../showcases/apple-liquid-glass.html) · [OriginOS 光影原子样板间](../showcases/originos-atomic-light.html) · [自由组合样板间](../showcases/custom-fusion-studio.html)

@@ -8,7 +8,7 @@ description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。1:1
 > **协作最高前提：用户没有任何软件开发基础，全程通过 Vibe Coding 实现项目。** 新对话或其他 AI 工具接手，先读项目 README.md 里的协作约定。用用户能直接听懂、能亲手验证的方式推进。
 
 1. **说人话，先交方案**。按项目大小决定追问轮次，主动建议功能、配色和避坑办法。新软件先给中文规划方案，等用户明确同意再写代码。
-2. **审美贵精不贵多，细节 1:1 拉满**：只使用本仓沉淀的 **Apple OS 27 全生态液态玻璃**（按桌面形态融合 macOS/iPadOS/iOS/watchOS/visionOS 范式）与 **OriginOS 7 空间光影原子**（三档动态材质、Dynamic Glow、Origin Workbench 与 Q 弹流体）两大体系（二选一或按部位混搭），对背景、按键、按钮、圆角与物理弹簧做像素级打磨，彻底杜绝廉价 AI 模板味。
+2. **苹果底层哲学，审美细节 1:1 拉满**：全仓以 **Apple 设计理念**（内容优先、克制减法、同心几何、禁止玻璃叠玻璃、可打断物理因果）作共同底色；在其上精修 **Apple OS 27 全生态液态玻璃**与 **OriginOS 7 空间光影原子**两大体系（纯血统或按 6 大部位自由组合），重点打磨液态玻璃光学亮边、真实可打断物理弹簧与细腻跟手鼠标交互，彻底杜绝廉价 AI 模板味。
 3. **新电脑装完即用，绝对零额外下载**：交付的 Windows `.exe` 必须把运行环境、字体、图标和依赖全部离线内置。**严禁**在线联网安装器，**严禁**弹窗要求用户去装 `.NET`、`VC++`、`Python`、`Node.js` 或联网下组件。默认打包为离线一键安装版 `Setup.exe`，用户要求时再附绿色免安装版。
 4. **文件夹永远清爽，代码模块化好维护**：强制分区存放源码、素材、文档和打包产物，禁止根目录散落临时文件、测试脚本、日志或 `_old`/`_bak` 备份；禁止把所有代码塞进超大单文件；大改前理清旧改动并留底。删除已有文件前列清单请用户确认，唯一例外是正式新版上线核验后的旧版回收。
 5. **诚实交付，眼见为实**：不虚报未测试的功能或打包结果。每次修改后用通俗语言说明改了什么、怎么打开体验，以及当前是否已实际打包/验证。
@@ -22,11 +22,12 @@ description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。1:1
 | 当前阶段 / 用户意图 | 必读手册 | 同步参考样板间 |
 |---|---|---|
 | 新想法起步、需求模糊、拆解任务 | [需求引导与 Vibe Coding 协作](references/workflow-and-vibe-coding.md) | — |
-| 按用途选色，联动浅色、深色和夜间护眼 4.0 | [三套低饱和配色与选色建议](references/color-palettes.md) | 两份样板间首页的「界面配色」 |
+| 把控整体克制感、留白秩序与信息取舍 | [Apple 设计理念（全仓底层哲学）](references/apple-design-philosophy.md) | 三份样板间通用 |
+| 按用途选色，联动浅色、深色和夜间护眼 4.0 | [三套低饱和配色与选色建议](references/color-palettes.md) | 三份样板间的「界面配色」 |
 | 选技术栈、确定打包方案、解决“换电脑打不开” | [架构选型与离线打包铁律](references/architecture-and-packaging.md) | — |
-| 采用 **Apple OS 27 全生态** 液态玻璃风格 | [Apple OS 27 液态玻璃体系](references/style-apple-ios.md) + [配色](references/color-palettes.md) + [通用交互细节与避坑红线](references/motion-and-craft-guardrails.md) | [Apple OS 27 交互样板间](showcases/apple-liquid-glass.html) |
-| 采用 **OriginOS 7** 空间光影与原子交互风格 | [OriginOS 7 光影原子体系](references/style-originos.md) + [配色](references/color-palettes.md) + [通用交互细节与避坑红线](references/motion-and-craft-guardrails.md) | [OriginOS 7 交互样板间](showcases/originos-atomic-light.html) |
-| 两大风格按部位混搭 / 精修按钮、按键、背景与动效 | 两份风格手册 + [通用交互细节与避坑红线](references/motion-and-craft-guardrails.md) | 两份交互样板间 |
+| 采用 **Apple OS 27 全生态** 液态玻璃风格 | [Apple 设计理念](references/apple-design-philosophy.md) + [Apple OS 27 液态玻璃体系](references/style-apple-ios.md) + [配色](references/color-palettes.md) + [物理弹簧、跟手微交互与避坑红线](references/motion-and-craft-guardrails.md) | [Apple OS 27 交互样板间](showcases/apple-liquid-glass.html) |
+| 采用 **OriginOS 7** 空间光影与原子交互风格 | [Apple 设计理念](references/apple-design-philosophy.md) + [OriginOS 7 光影原子体系](references/style-originos.md) + [配色](references/color-palettes.md) + [物理弹簧、跟手微交互与避坑红线](references/motion-and-craft-guardrails.md) | [OriginOS 7 交互样板间](showcases/originos-atomic-light.html) |
+| **双风格自由组合** / 精修液态玻璃、弹簧与鼠标跟随交互 | [Apple 设计理念](references/apple-design-philosophy.md) + 两份风格手册 + [物理弹簧、跟手微交互与避坑红线](references/motion-and-craft-guardrails.md) | [自由组合样板间](showcases/custom-fusion-studio.html) |
 | 软件含 **AI 助手、随处改写、情景建议、摘要/阅读模式或代理日志** | [AI 与情景交互范式](references/ai-and-contextual-patterns.md) | 两份交互样板间对应视图 |
 | 搭建目录、重构旧代码、整理垃圾文件、Git 存档 | [文件夹管理与开发规范](references/project-hygiene-and-standards.md) | — |
 
