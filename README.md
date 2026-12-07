@@ -14,8 +14,9 @@ WinForge 是一套可以整包复制的 Windows 桌面软件设计与开发手�
    - **OriginOS 7 空间光影与原子交互**：蓝河流畅引擎首帧可打断物理体验、**动态透彩三档材质**（Realistic 拟真 / Natural 自然 / Soft 柔和）、**Dynamic Glow 双层随手光晕与触点微涟漪**、原子动效 7.0 水滴流体与速度感知 Q 弹弹簧、原子卡片原位放大、**AI 原子工作台（Origin Workbench）**、**Origin Island + Snap & Go 情景原子岛**与夜间护眼 4.0。
    - **三大旗舰手感重点打磨**：光学液态玻璃折射亮边 + 真实二阶可打断物理弹簧引擎 + 细腻克制的跟随鼠标交互（边缘追光、轻微磁吸、Dynamic Glow 柔光、焦点卡 `1°–2°` 微倾），同时保证高刷流畅与护眼清晰。
    - **按需加载的桌面 AI 与情景交互范式**：仅在做带 AI/智能建议的软件时启用，覆盖 Spotlight Ask AI、随处润色改写、情景建议胶囊、多模板摘要与高亮视图、AI 舒适阅读模式与透明可审计的代理隐私活动日志。
-2. **三套低饱和配色，一键试看**
-   - 静海雾蓝适合效率、文件整理和 AI 助手。暖纸燕麦适合阅读、写作和长时专注。静谧石墨适合修图剪辑、数据和专业工具。两份样板间都支持浅色、深色、夜间护眼 4.0。[选色建议与精确色值](.agents/skills/winforge/references/color-palettes.md)
+2. **Apple 原生纯净色彩体系，四款强调色一键试看**
+   - 摒弃发闷灰底，浅色统一采用极净苹果雪白（`#F5F5F7` + `#FFFFFF`），深色采用纯粹深空炭黑（`#121214`），并保留柔和暖暗的夜间护眼 4.0。
+   - **苹果经典蓝**（默认通用效率）、**靛青灵感**（笔记与 AI 创作）、**清透青碧**（文件整理与专注）、**钛金石墨**（修图数据零色偏），搭配克制的苹果绿/橙/红语义状态点缀与一缕清澈琉璃柔光。[完整色表与 WCAG 对比度验收](.agents/skills/winforge/references/color-palettes.md)
 3. **先把软件想明白，再写代码**
    - 简单工具一轮问 2–4 道选项题。复杂想法分轮聊清楚。AI 会主动提实用功能、避坑办法和推荐配色，先给一份能看懂的中文规划方案。你明确同意后，再做能点开体验的第一版。[新项目 README 会写入的协作约定](.agents/skills/winforge/references/workflow-and-vibe-coding.md)
 4. **离线安装，每个版本一个文件夹**
@@ -55,7 +56,7 @@ WinForge 是一套可以整包复制的 Windows 桌面软件设计与开发手�
 #### 场景 A · Apple OS 27 全生态液态玻璃新软件（效率 / 笔记 / AI 助手 / 悬浮挂件）
 ```text
 用 winforge 帮我做一个 Windows 桌面番茄钟与 AI 待办助手。
-风格选 Apple OS 27 液态玻璃：主窗口用 macOS 通边液态侧栏，支持无级玻璃透度调节和 Ctrl+K 呼出 Ask AI；迷你模式切成 watchOS Smart Stack 情景小挂件。我每天会开着它写作，想试暖纸燕麦。请给我一轮大白话选项，推荐用得上的功能、说说容易踩的坑。先给我中文方案，等我说「按这个做」再写代码。
+风格选 Apple OS 27 液态玻璃：主窗口用 macOS 通边液态侧栏，支持无级玻璃透度调节和 Ctrl+K 呼出 Ask AI；迷你模式切成 watchOS Smart Stack 情景小挂件。我每天会开着它写作，强调色想试靛青灵感或苹果经典蓝。请给我一轮大白话选项，推荐用得上的功能、说说容易踩的坑。先给我中文方案，等我说「按这个做」再写代码。
 ```
 
 #### 场景 B · OriginOS 7 光影原子新软件（多任务看板 / 文件整理 / 文档阅读）
@@ -116,7 +117,7 @@ WinForge/
     ├── references/
     │   ├── apple-design-philosophy.md                   # Apple 设计理念：全仓通用底层设计哲学与自检清单
     │   ├── workflow-and-vibe-coding.md                  # 零基础协作约定、分轮规划与动工门槛
-    │   ├── color-palettes.md                            # 三套配色、九组色值与按用途选色
+    │   ├── color-palettes.md                            # Apple 原生纯净画布、四款系统强调色与语义状态色
     │   ├── style-apple-ios.md                           # Apple OS 27 全生态液态玻璃 1:1 手册
     │   ├── style-originos.md                            # OriginOS 7 空间光影与原子交互 1:1 手册
     │   ├── motion-and-craft-guardrails.md               # 液态玻璃光学、可打断弹簧、跟手交互、6部位混搭与避坑红线

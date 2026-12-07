@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"
   data-theme="light"
-  data-palette="mist"
+  data-palette="blue"
   data-shell="sidebar"
   data-optics="hybrid"
   data-mat="natural"
@@ -38,73 +38,77 @@
       --island-border: rgb(255 255 255 / 15%);
     }
 
-    /* 三套低饱和配色 × 三种明暗外观（完整共享 references/color-palettes.md 九组 sRGB） */
-    [data-palette="mist"][data-theme="light"] {
-      --window-bg: #E7EDF1; --surface-solid: #F6F9FB; --ambient: #B6C8D5; --highlight: #E3EDF4;
-      --text-primary: #202E39; --text-secondary: #404F5A; --accent: #34556D; --on-accent: #F9FBFC;
+    /* Apple 原生统一纯净中性画布（3 档明暗外观共享，彻底去灰去闷） */
+    [data-theme="light"] {
+      --window-bg: #F5F5F7; --surface-solid: #FFFFFF; --highlight: #FFFFFF;
+      --text-primary: #1D1D1F; --text-secondary: #5E5E63;
+      --sem-green: #34C759; --sem-green-text: #1F7A36;
+      --sem-orange: #FF9500; --sem-orange-text: #A85400;
+      --sem-red: #FF3B30; --sem-red-text: #D70015;
+      --stage-bg: #ECEEF2;
     }
-    [data-palette="mist"][data-theme="dark"] {
-      --window-bg: #161E25; --surface-solid: #232D36; --ambient: #394A58; --highlight: #8198A8;
-      --text-primary: #E3EAF0; --text-secondary: #C1CDD6; --accent: #B8CDDD; --on-accent: #182631;
+    [data-theme="dark"] {
+      --window-bg: #121214; --surface-solid: #1D1D20; --highlight: #FFFFFF;
+      --text-primary: #F5F5F7; --text-secondary: #A1A1A6;
+      --sem-green: #30D158; --sem-green-text: #30D158;
+      --sem-orange: #FF9F0A; --sem-orange-text: #FF9F0A;
+      --sem-red: #FF453A; --sem-red-text: #FF5E57;
+      --stage-bg: #08080A;
     }
-    [data-palette="mist"][data-theme="eyecare"] {
-      --window-bg: #181D21; --surface-solid: #252B30; --ambient: #303A41; --highlight: #677984;
-      --text-primary: #D6DCDD; --text-secondary: #B7C1C5; --accent: #ABBFCB; --on-accent: #1C282E;
+    [data-theme="eyecare"] {
+      --window-bg: #161618; --surface-solid: #212124; --highlight: #DCD9D2;
+      --text-primary: #E6E4DF; --text-secondary: #A8A6A1;
+      --sem-green: #47C266; --sem-green-text: #47C266;
+      --sem-orange: #E09624; --sem-orange-text: #E09624;
+      --sem-red: #E0524A; --sem-red-text: #E66962;
+      --stage-bg: #0D0D0F;
     }
-    [data-palette="oat"][data-theme="light"] {
-      --window-bg: #F0ECE6; --surface-solid: #FBF8F3; --ambient: #D4C7B8; --highlight: #F4ECE1;
-      --text-primary: #302B27; --text-secondary: #53483E; --accent: #625143; --on-accent: #FCFAF6;
-    }
-    [data-palette="oat"][data-theme="dark"] {
-      --window-bg: #211E1B; --surface-solid: #312C28; --ambient: #4C433B; --highlight: #A99B8E;
-      --text-primary: #EFE8E0; --text-secondary: #D3C7BC; --accent: #D5C4B4; --on-accent: #2C241E;
-    }
-    [data-palette="oat"][data-theme="eyecare"] {
-      --window-bg: #201D1A; --surface-solid: #2B2724; --ambient: #38322D; --highlight: #817468;
-      --text-primary: #DFD8CF; --text-secondary: #BFB5AA; --accent: #C3B4A6; --on-accent: #29221D;
-    }
-    [data-palette="graphite"][data-theme="light"] {
-      --window-bg: #ECECEC; --surface-solid: #FAFAFA; --ambient: #C4C4C4; --highlight: #ECECEC;
-      --text-primary: #272727; --text-secondary: #494949; --accent: #494949; --on-accent: #FAFAFA;
-    }
-    [data-palette="graphite"][data-theme="dark"] {
-      --window-bg: #1A1A1A; --surface-solid: #2C2C2C; --ambient: #444444; --highlight: #989898;
-      --text-primary: #EAEAEA; --text-secondary: #CBCBCB; --accent: #CCCCCC; --on-accent: #222222;
-    }
-    [data-palette="graphite"][data-theme="eyecare"] {
-      --window-bg: #1C1C1C; --surface-solid: #272727; --ambient: #303030; --highlight: #727272;
-      --text-primary: #DADADA; --text-secondary: #BABABA; --accent: #B9B9B9; --on-accent: #202020;
-    }
+
+    /* 四款 Apple 官方系统强调色 + 一缕清澈琉璃柔光（WCAG 2.2 全量 ≥ 4.5:1） */
+    [data-palette="blue"][data-theme="light"]     { --accent: #006CE0; --on-accent: #FFFFFF; --ambient: #BDE0FF; --ambient-2: #D8ECFF; }
+    [data-palette="blue"][data-theme="dark"]      { --accent: #2997FF; --on-accent: #081524; --ambient: #1A4D8F; --ambient-2: #0F2E5C; }
+    [data-palette="blue"][data-theme="eyecare"]   { --accent: #64AEFF; --on-accent: #0C1826; --ambient: #1D3F6B; --ambient-2: #152D4D; }
+
+    [data-palette="indigo"][data-theme="light"]   { --accent: #5856D6; --on-accent: #FFFFFF; --ambient: #D6D5FF; --ambient-2: #E6E5FF; }
+    [data-palette="indigo"][data-theme="dark"]    { --accent: #8380FF; --on-accent: #12112B; --ambient: #34328A; --ambient-2: #22205C; }
+    [data-palette="indigo"][data-theme="eyecare"] { --accent: #9492F2; --on-accent: #141329; --ambient: #2F2E6B; --ambient-2: #21204D; }
+
+    [data-palette="teal"][data-theme="light"]     { --accent: #007A87; --on-accent: #FFFFFF; --ambient: #BCEEF5; --ambient-2: #D9F6FA; }
+    [data-palette="teal"][data-theme="dark"]      { --accent: #40C8E0; --on-accent: #081D24; --ambient: #125061; --ambient-2: #0C3642; }
+    [data-palette="teal"][data-theme="eyecare"]   { --accent: #63C4D4; --on-accent: #0B1D22; --ambient: #19434F; --ambient-2: #123038; }
+
+    [data-palette="graphite"][data-theme="light"]   { --accent: #1D1D1F; --on-accent: #FFFFFF; --ambient: #DFDFE6; --ambient-2: #EAEAEF; }
+    [data-palette="graphite"][data-theme="dark"]    { --accent: #E5E5EA; --on-accent: #141416; --ambient: #3A3A40; --ambient-2: #28282C; }
+    [data-palette="graphite"][data-theme="eyecare"] { --accent: #D4D2CD; --on-accent: #18181A; --ambient: #333336; --ambient-2: #252528; }
 
     :root {
       color-scheme: light;
-      --stage-bg: color-mix(in srgb, var(--window-bg) 74%, var(--ambient));
-      --subtle: color-mix(in srgb, var(--text-primary) 4.5%, transparent);
-      --hover: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
-      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
-      --rim: color-mix(in srgb, var(--highlight) 78%, white);
-      --rim-hot: color-mix(in srgb, white 92%, var(--highlight));
-      --glow-spot: color-mix(in srgb, var(--accent) 18%, var(--highlight));
-      --island-bg: #1E2228;
-      --island-text: #F2F5F7;
-      --island-muted: #BFC7CE;
-      --window-border: color-mix(in srgb, var(--text-primary) 8.5%, transparent);
-      --window-shadow: 0 36px 96px -22px rgb(0 0 0 / 23%), 0 4px 18px rgb(0 0 0 / 7%);
+      --subtle: color-mix(in srgb, var(--text-primary) 4%, transparent);
+      --hover: color-mix(in srgb, var(--text-primary) 7.5%, transparent);
+      --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+      --rim: rgb(255 255 255 / 92%);
+      --rim-hot: #FFFFFF;
+      --glow-spot: color-mix(in srgb, var(--ambient) 68%, white);
+      --island-bg: #161618;
+      --island-text: #F5F5F7;
+      --island-muted: #AEAEB2;
+      --window-border: rgb(0 0 0 / 7%);
+      --window-shadow: 0 36px 96px -22px rgb(0 0 0 / 18%), 0 4px 18px rgb(0 0 0 / 5%);
     }
     :root:is([data-theme="dark"], [data-theme="eyecare"]) {
       color-scheme: dark;
-      --rim: color-mix(in srgb, var(--highlight) 38%, transparent);
-      --rim-hot: color-mix(in srgb, var(--highlight) 88%, white);
-      --glow-spot: color-mix(in srgb, var(--accent) 24%, transparent);
-      --island-bg: #14171A;
-      --window-border: var(--rim);
+      --rim: rgb(255 255 255 / 14%);
+      --rim-hot: rgb(255 255 255 / 48%);
+      --glow-spot: color-mix(in srgb, var(--ambient) 76%, transparent);
+      --island-bg: #0C0C0E;
+      --window-border: rgb(255 255 255 / 11%);
       --card-shadow: 0 22px 48px -14px rgb(0 0 0 / 56%), 0 2px 10px rgb(0 0 0 / 30%);
-      --window-shadow: 0 40px 104px -18px rgb(0 0 0 / 70%);
+      --window-shadow: 0 40px 104px -18px rgb(0 0 0 / 72%);
     }
     [data-theme="eyecare"] {
-      --rim-hot: color-mix(in srgb, var(--highlight) 62%, transparent);
-      --glow-spot: color-mix(in srgb, var(--accent) 16%, transparent);
-      --island-text: #DDE2E4;
+      --rim-hot: rgb(220 217 210 / 34%);
+      --glow-spot: color-mix(in srgb, var(--ambient) 56%, transparent);
+      --island-text: #E6E4DF;
     }
 
     /* 按内容范式自动微调圆角基因（Apple 22px vs OriginOS 26px vs 融合 24px） */
@@ -153,9 +157,9 @@
     /* 柔和环境光层 + 光标流动氛围光 */
     .ambient-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .amb { position: absolute; border-radius: 999px; filter: blur(72px); opacity: 0.62; }
-    .amb-1 { width: 460px; height: 460px; left: -90px; top: -100px; background: radial-gradient(circle, var(--ambient), transparent 72%); }
-    .amb-2 { width: 520px; height: 440px; right: -110px; bottom: -130px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, var(--ambient)), transparent 74%); }
-    .amb-3 { width: 340px; height: 320px; left: 42%; top: 24%; background: radial-gradient(circle, var(--highlight), transparent 72%); opacity: 0.45; }
+    .amb-1 { width: 470px; height: 470px; left: -115px; top: -120px; background: radial-gradient(circle, var(--ambient), transparent 70%); }
+    .amb-2 { width: 510px; height: 430px; right: -125px; bottom: -140px; background: radial-gradient(circle, var(--ambient-2), transparent 72%); }
+    .amb-3 { width: 310px; height: 300px; left: 36%; top: 18%; background: radial-gradient(circle, color-mix(in srgb, var(--ambient) 45%, white), transparent 74%); opacity: 0.34; }
     .amb-cursor {
       position: absolute; width: 380px; height: 380px; border-radius: 999px;
       background: radial-gradient(circle, var(--glow-spot), transparent 68%);
@@ -313,7 +317,7 @@
       transition: background 140ms ease, color 140ms ease;
     }
     .win-btn:hover { background: var(--hover); color: var(--text-primary); }
-    .win-btn.close:hover { background: var(--accent); color: var(--on-accent); }
+    .win-btn.close:hover { background: var(--sem-red); color: #FFFFFF; }
 
     /* ④ 顶部动态岛（可无缝切换 Apple 灵动岛 vs OriginOS Snap & Go 原子岛） */
     .island-anchor {
@@ -330,8 +334,8 @@
       will-change: transform;
     }
     .island-dot {
-      width: 7px; height: 7px; border-radius: 999px; background: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+      width: 7px; height: 7px; border-radius: 999px; background: var(--sem-green);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--sem-green) 28%, transparent);
     }
     .island-tag {
       font-size: 10.5px; font-weight: 650; padding: 2px 7px; border-radius: 999px;
@@ -572,6 +576,7 @@
     .part-label span:last-child { font-weight: 500; font-size: 11px; color: var(--text-secondary); }
     .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: var(--subtle); border: 1px solid var(--hover); }
     .seg-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .seg-opt {
       height: 30px; padding: 0 6px; border: none; border-radius: 9px;
       background: transparent; color: var(--text-secondary);
@@ -787,7 +792,7 @@
               <article class="surface-card fx-surface tilt-card clickable ripple-target" data-expand-title="专注番茄与桌面静音" data-expand-body="当前处于深度专注第 2 轮。融合方案同时吸收 Apple 的克制字号阶梯与 OriginOS 的大数字一眼直达，工作时绝不弹出杂乱提醒。">
                 <div class="c-head">
                   <span class="c-title">当前专注倒计时</span>
-                  <span class="c-pill">进行中</span>
+                  <span class="c-pill" style="background:color-mix(in srgb, var(--sem-green) 14%, transparent);color:var(--sem-green-text);">进行中</span>
                 </div>
                 <div class="c-big" id="focusClock">24:18</div>
                 <p class="c-desc">点击卡片预览原位详情；移动光标感受 1.25px 折光亮边与 1.5° 微倾。</p>
@@ -796,7 +801,7 @@
               <article class="surface-card fx-surface tilt-card clickable ripple-target" data-expand-title="截图自动归档预览" data-expand-body="下载目录新捕获 12 张截图，将按月份归档并自动给同名文件编号，原图 100% 保留，随时一键撤销。">
                 <div class="c-head">
                   <span class="c-title">待整理新截图</span>
-                  <span class="c-pill">12 张</span>
+                  <span class="c-pill" style="background:color-mix(in srgb, var(--sem-orange) 14%, transparent);color:var(--sem-orange-text);">12 张</span>
                 </div>
                 <div class="c-big">94%</div>
                 <p class="c-desc">本月已完成自动整理；每次操作写入大白话中文活动日志。</p>
@@ -849,7 +854,7 @@
                 <div class="ms-card" data-pos="2">
                   <div class="ms-inner">
                     <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;">护眼对比度自检</div>
-                    <strong style="font-size:15px;display:block;margin-bottom:4px;">全部 9 组配色 ≥ 4.5:1</strong>
+                    <strong style="font-size:15px;display:block;margin-bottom:4px;">全部 12 组配色 ≥ 4.5:1</strong>
                     <span style="font-size:12px;color:var(--text-secondary);">深色与护眼 4.0 自动收敛亮边反光</span>
                   </div>
                 </div>
@@ -985,10 +990,11 @@
               <button class="fx-chip on" type="button" data-fx="glow"><span>Dynamic Glow</span><span>开</span></button>
               <button class="fx-chip on" type="button" data-fx="tilt"><span>焦点 1.5° 微倾</span><span>开</span></button>
             </div>
-            <div class="seg-grid" style="margin-top:4px;">
-              <button class="seg-opt active" type="button" data-part="palette" data-val="mist">静海雾蓝</button>
-              <button class="seg-opt" type="button" data-part="palette" data-val="oat">暖纸燕麦</button>
-              <button class="seg-opt" type="button" data-part="palette" data-val="graphite">静谧石墨</button>
+            <div class="seg-grid cols-4" style="margin-top:4px;">
+              <button class="seg-opt active" type="button" data-part="palette" data-val="blue">经典蓝</button>
+              <button class="seg-opt" type="button" data-part="palette" data-val="indigo">靛青</button>
+              <button class="seg-opt" type="button" data-part="palette" data-val="teal">青碧</button>
+              <button class="seg-opt" type="button" data-part="palette" data-val="graphite">钛石墨</button>
             </div>
             <div class="seg-grid">
               <button class="seg-opt active" type="button" data-part="theme" data-val="light">浅色</button>
@@ -1043,7 +1049,7 @@
       island: "origin",
       spring: "origin",
       fx: { rim: true, magnet: true, glow: true, tilt: true },
-      palette: "mist",
+      palette: "blue",
       theme: "light",
       nav: "today"
     };
@@ -1207,7 +1213,7 @@
       content: { fusion: "双范式全能融合", atomic: "OriginOS 原子卡 + Workbench", apple: "Apple 分栏 + 三分区 + Smart Stack" },
       island:  { apple: "Apple 灵动岛胶囊", origin: "OriginOS Snap & Go 情景原子岛" },
       spring:  { apple: "Apple 精准顺滑阻尼", origin: "OriginOS 7 Q 弹流体速度弹簧" },
-      palette: { mist: "静海雾蓝", oat: "暖纸燕麦", graphite: "静谧石墨" },
+      palette: { blue: "苹果经典蓝", indigo: "靛青灵感", teal: "清透青碧", graphite: "钛金石墨" },
       theme:   { light: "浅色", dark: "深色", eyecare: "夜间护眼 4.0" }
     };
 
@@ -1463,7 +1469,7 @@
         `3. 主内容区交互范式：${LABELS.content[state.content]}`,
         `4. 顶部动态岛：${LABELS.island[state.island]}`,
         `5. 物理弹簧手感：${LABELS.spring[state.spring]}（使用真实二阶弹簧算子，动画中途点击必须可随时无缝打断）`,
-        `6. 鼠标跟随与配色外观：开启 ${fxLine}；配色选「${LABELS.palette[state.palette]}」，默认「${LABELS.theme[state.theme]}」并支持浅色 / 深色 / 夜间护眼 4.0 切换。`,
+        `6. 鼠标跟随与配色外观：开启 ${fxLine}；采用 Apple 原生纯净中性画布 +「${LABELS.palette[state.palette]}」系统强调色与苹果语义状态色，默认「${LABELS.theme[state.theme]}」并支持浅色 / 深色 / 夜间护眼 4.0 切换。`,
         "我没有软件开发基础，请先给我一轮大白话选项和中文规划方案，等我说「按这个做」再写代码；最终交付断网新电脑装完即用的离线 Setup.exe。"
       ].join("\n");
     }
@@ -1525,7 +1531,7 @@
     const WB_HTML = {
       plan: "• <strong>界面骨架</strong>：可一键切换 Apple 通边液态侧栏、OriginOS 底部水滴胶囊或极简顶栏。<br />• <strong>核心交互</strong>：所有切换、动态岛、磁吸按钮全部由实时二阶物理弹簧驱动，中途点击无缝反转。<br />• <strong>交付铁律</strong>：离线 <code>Setup.exe</code> 内置字体与运行环境，断网新电脑双击直接启动。",
       files: "• <code>2026-12/会议纪要_01.png</code> · 待移入「我的整理/2026-12」<br />• <code>2026-12/报价单截图.png</code> · 同名保留原图并自动顺延编号<br />• 归档完成后自动写入大白话日志，随时支持一键撤销。",
-      log: "21:10 · 本地 Git 自动存档当前稳定版本，随时可退回<br />21:02 · 核验三套配色 × 三种外观（9 组）文字对比度均 ≥ 4.5:1<br />20:55 · 生成离线交付目录 <code>release/v1.0.0/</code> 与 SHA-256 校验文件"
+      log: "21:10 · 本地 Git 自动存档当前稳定版本，随时可退回<br />21:02 · 核验 Apple 纯净画布 × 4 款强调色 × 3 档外观（12 组）对比度均 ≥ 4.5:1<br />20:55 · 生成离线交付目录 <code>release/v1.0.0/</code> 与 SHA-256 校验文件"
     };
     const wbPanel = document.getElementById("wbPanel");
     document.querySelectorAll(".wb-tab").forEach((t) => {

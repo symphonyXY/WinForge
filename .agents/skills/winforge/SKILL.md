@@ -1,6 +1,6 @@
 ---
 name: winforge
-description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。1:1 复刻 Apple OS 27 全生态（iOS/macOS/iPadOS/watchOS/visionOS）液态玻璃与 OriginOS 7 光影原子（三档动态材质、Dynamic Glow、Workbench）两大核心审美与交互体系（支持局部混搭），精细打磨背景、按键、按钮与物理弹簧动效；按需覆盖桌面 AI 与情景交互范式；面向零基础用户，按需分轮规划，获准后开发；提供三套低饱和配色、版本化发布与回收规范；智能选型并严格保证 .exe 安装包在新电脑上零额外下载、装完即用；强约束项目文件夹分区、模块化代码规范与安全清理。
+description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。以 Apple 设计理念与原生纯净画布/四款系统强调色作底层基准，1:1 复刻 Apple OS 27 全生态液态玻璃与 OriginOS 7 光影原子两大体系（支持 6 部位自由组合），精细打磨光学亮边、可打断物理弹簧与跟手微交互；按需覆盖桌面 AI 与情景范式；面向零基础用户，按需分轮规划，获准后开发；严守离线 .exe 装完即用、版本化发布回收、文件夹分区与安全清理。
 ---
 
 # WinForge — Windows 桌面应用设计与工程指南
@@ -23,7 +23,7 @@ description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。1:1
 |---|---|---|
 | 新想法起步、需求模糊、拆解任务 | [需求引导与 Vibe Coding 协作](references/workflow-and-vibe-coding.md) | — |
 | 把控整体克制感、留白秩序与信息取舍 | [Apple 设计理念（全仓底层哲学）](references/apple-design-philosophy.md) | 三份样板间通用 |
-| 按用途选色，联动浅色、深色和夜间护眼 4.0 | [三套低饱和配色与选色建议](references/color-palettes.md) | 三份样板间的「界面配色」 |
+| 按用途选 Apple 强调色，联动浅色、深色与护眼 4.0 | [Apple 原生纯净画布与四款系统强调色](references/color-palettes.md) | 三份样板间的「系统强调色」 |
 | 选技术栈、确定打包方案、解决“换电脑打不开” | [架构选型与离线打包铁律](references/architecture-and-packaging.md) | — |
 | 采用 **Apple OS 27 全生态** 液态玻璃风格 | [Apple 设计理念](references/apple-design-philosophy.md) + [Apple OS 27 液态玻璃体系](references/style-apple-ios.md) + [配色](references/color-palettes.md) + [物理弹簧、跟手微交互与避坑红线](references/motion-and-craft-guardrails.md) | [Apple OS 27 交互样板间](showcases/apple-liquid-glass.html) |
 | 采用 **OriginOS 7** 空间光影与原子交互风格 | [Apple 设计理念](references/apple-design-philosophy.md) + [OriginOS 7 光影原子体系](references/style-originos.md) + [配色](references/color-palettes.md) + [物理弹簧、跟手微交互与避坑红线](references/motion-and-craft-guardrails.md) | [OriginOS 7 交互样板间](showcases/originos-atomic-light.html) |
@@ -36,7 +36,7 @@ description: 专用于 Windows 桌面应用的设计与 Vibe Coding 开发。1:1
 ## 标准工作流（新建 Windows 软件）
 
 1. **先弄明白用途。** 简单明确的小工具用一轮 2–4 个大白话选项题定调。复杂或目的未明的想法分轮追问，每轮复述已定内容，指出还有哪一个使用目的需要确认。给推荐选项和理由。用户已确认的内容直接沿用。
-2. **先交中文规划方案。** 写清谁会用、最常用的一步、第一版功能、外观和怎么验收。主动提出贴合项目的实用功能、容易踩的坑、开发与离线安装方式。从三套配色中推荐一套并用一句话说理由。**等用户明确同意这份方案，才开始建项目、写代码或做雏形。**
+2. **先交中文规划方案。** 写清谁会用、最常用的一步、第一版功能、外观和怎么验收。主动提出贴合项目的实用功能、容易踩的坑、开发与离线安装方式。从四款 Apple 系统强调色中推荐一款并用一句话说理由。**等用户明确同意这份方案，才开始建项目、写代码或做雏形。**
 3. **让下一个 AI 接得上。** 方案获准后按分区建立目录，自动把[零基础 Vibe Coding 协作约定](references/workflow-and-vibe-coding.md)写入新项目根目录 README.md。先打通一条能亲手点完的主流程，再精修材质、按钮和动效。
 4. **一次完整要求，一次本地提交。** 大改前看工作区，先将未提交的旧工作理清、收口留底。完成本次全部改动并自检后统一提交一次。标题用 `新增: `、`优化: `、`修复: `、`整理: ` 或 `发布: vX.Y.Z …`。用户亲测点头或准备打包发新版时再统一 push 到 GitHub，并说明同步内容。严禁强制覆盖推送到主分支。
 5. **按版本交付。** 版本号用 `v主版本.功能版本.修复版本`。把 `/release/` 写进根目录 `.gitignore`。每版在 `release/vX.Y.Z/` 内放 `<软件名>-vX.Y.Z-Setup.exe`、大白话中文 `RELEASE_NOTES.md`、安装包指纹 `SHA256.txt`，按需附免安装版。说明中讲清 SmartScreen 提示和核对指纹的方法。
