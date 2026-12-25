@@ -1,0 +1,13 @@
+{
+  "name": "winforge",
+  "displayName": "WinForge",
+  "version": "1.0.0",
+  "description": "面向 Windows 零基础小白的 Vibe Coding 桌面应用工坊：大白话全程向导、1:1 Apple 液态玻璃视觉风格、PowerShell 预览、中文 .exe 安装包打包、正向优化闭环与带进度监控和卡顿自愈的 GitHub 上传辅助。",
+  "logo": "assets/logo.jpeg",
+  "author": "WinForge",
+  "suggestedPrompts": [
+    "帮我做一个 Windows 桌面番茄钟，要液态玻璃风格，做完打成 .exe 安装包",
+    "我想做一个批量重命名和整理桌面文件的 Windows 小工具，请一步步引导我",
+    "帮我优化当前 Windows 应用的界面和流畅度，并在 PowerShell 里运行给我看"
+  ]
+}

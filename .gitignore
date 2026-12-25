@@ -1,0 +1,16 @@
+# Windows / macOS OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+
+# Editor / IDE local folders
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,837 @@
+/* ==========================================================================
+   WinForge 1:1 Apple Liquid Glass Design System (v2.0 — macOS Tahoe / visionOS)
+   Norms: WF-UI-001 ~ WF-UI-005
+   Faithful to Apple HIG:
+   - Colorless, crystal-clear optical Liquid Glass (.regular & .clear variants)
+   - Edge-to-edge full-bleed content canvas flowing UNDER floating glass chrome
+   - Concentric geometry (28px window -> 10px inset -> 18px floating sidebar)
+   - Consolidated glass toolbar pills, morphing search pill, tactile droplet sliders
+   - Crisp SF-style monochrome iconography & Windows top-right glass window controls
+   ========================================================================== */
+
+:root {
+  /* Apple-aligned Typography Stack for Windows 10/11 */
+  --lg-font-sans: "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --lg-font-mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+
+  /* Strict Concentric Radii (R_outer - inset = R_inner) */
+  --lg-radius-window: 28px;
+  --lg-inset-chrome: 10px;
+  --lg-radius-sidebar: 18px;      /* 28 - 10 */
+  --lg-radius-nav: 11px;          /* 18 - 7 */
+  --lg-radius-card: 18px;
+  --lg-radius-control: 12px;
+  --lg-radius-pill: 9999px;
+
+  /* Apple Fluid Spring Curves */
+  --lg-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --lg-ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+  --lg-dur-fast: 150ms;
+  --lg-dur-base: 280ms;
+  --lg-dur-slow: 420ms;
+
+  /* Light Mode — Authentic Apple System Palette */
+  --lg-canvas-bg: #ffffff;
+  --lg-canvas-elevated: #f5f5f7;
+  --lg-canvas-secondary: rgba(120, 120, 128, 0.08);
+  --lg-divider: rgba(0, 0, 0, 0.08);
+
+  --lg-text-primary: #1d1d1f;
+  --lg-text-secondary: rgba(29, 29, 31, 0.68);
+  --lg-text-muted: rgba(29, 29, 31, 0.46);
+
+  --lg-accent: #007aff;
+  --lg-accent-soft: rgba(0, 122, 255, 0.13);
+  --lg-success: #34c759;
+  --lg-danger: #ff3b30;
+
+  /* Neutral Crystal Liquid Glass — .regular (Sidebar / Popover / Toolbar) */
+  --lg-regular-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(252, 252, 255, 0.38) 52%,
+    rgba(248, 250, 255, 0.48) 100%
+  );
+  /* Neutral Crystal Liquid Glass — .clear (Floating Pills Over Rich Media) */
+  --lg-clear-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.18) 54%,
+    rgba(255, 255, 255, 0.30) 100%
+  );
+  --lg-active-pill-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+
+  /* Crisp Specular Fresnel Rim (Pure White Crystal, Neutral) */
+  --lg-rim-gradient: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.36) 24%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.32) 78%,
+    rgba(255, 255, 255, 0.86) 100%
+  );
+
+  --lg-specular-inset:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
+    inset 0.75px 0 0.5px rgba(255, 255, 255, 0.55),
+    inset 0 -0.75px 1px rgba(0, 0, 0, 0.06),
+    inset 0 0 12px rgba(255, 255, 255, 0.14);
+
+  --lg-shadow-chrome:
+    0 14px 36px -10px rgba(0, 0, 0, 0.16),
+    0 3px 10px -2px rgba(0, 0, 0, 0.08),
+    0 0 0 0.5px rgba(0, 0, 0, 0.07);
+
+  --lg-shadow-pill:
+    0 8px 24px -6px rgba(0, 0, 0, 0.15),
+    0 2px 6px -1px rgba(0, 0, 0, 0.07),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  --lg-shadow-popover:
+    0 24px 56px -12px rgba(0, 0, 0, 0.24),
+    0 6px 18px -4px rgba(0, 0, 0, 0.10),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+  --lg-pointer-sheen: rgba(255, 255, 255, 0.55);
+  --lg-hover-fill: rgba(0, 0, 0, 0.055);
+  --lg-glass-blur: 22px;
+  --lg-glass-pill-blur: 14px;
+}
+
+/* Dark Mode — Authentic Apple macOS Tahoe / visionOS Obsidian & Spatial Glass */
+[data-theme="dark"] {
+  --lg-canvas-bg: #111216;
+  --lg-canvas-elevated: #1b1c22;
+  --lg-canvas-secondary: rgba(255, 255, 255, 0.07);
+  --lg-divider: rgba(255, 255, 255, 0.10);
+
+  --lg-text-primary: #f5f5f7;
+  --lg-text-secondary: rgba(245, 245, 247, 0.68);
+  --lg-text-muted: rgba(245, 245, 247, 0.45);
+
+  --lg-accent: #0a84ff;
+  --lg-accent-soft: rgba(10, 132, 255, 0.22);
+
+  --lg-regular-bg: linear-gradient(
+    155deg,
+    rgba(42, 44, 52, 0.58) 0%,
+    rgba(28, 30, 36, 0.44) 52%,
+    rgba(36, 38, 46, 0.52) 100%
+  );
+  --lg-clear-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 54%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --lg-active-pill-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+
+  --lg-rim-gradient: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.14) 78%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+
+  --lg-specular-inset:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0.75px 0 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 -0.75px 1px rgba(0, 0, 0, 0.32),
+    inset 0 0 14px rgba(255, 255, 255, 0.04);
+
+  --lg-shadow-chrome:
+    0 18px 46px -10px rgba(0, 0, 0, 0.56),
+    0 4px 12px -2px rgba(0, 0, 0, 0.34),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+
+  --lg-shadow-pill:
+    0 10px 28px -6px rgba(0, 0, 0, 0.48),
+    0 2px 8px -1px rgba(0, 0, 0, 0.28),
+    0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+  --lg-shadow-popover:
+    0 28px 68px -12px rgba(0, 0, 0, 0.68),
+    0 8px 22px -4px rgba(0, 0, 0, 0.40),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+
+  --lg-pointer-sheen: rgba(255, 255, 255, 0.22);
+  --lg-hover-fill: rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: var(--lg-font-sans);
+  color: var(--lg-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Liquid Glass Surface Primitives (.regular & .clear)
+   ========================================================================== */
+
+.lg-regular,
+.lg-clear {
+  position: relative;
+  border: none;
+  transition:
+    transform var(--lg-dur-base) var(--lg-ease-spring),
+    box-shadow var(--lg-dur-base) var(--lg-ease-spring),
+    background var(--lg-dur-base) ease;
+}
+
+.lg-regular {
+  background: var(--lg-regular-bg);
+  backdrop-filter: url(#lg-optical-panel) blur(var(--lg-glass-blur)) saturate(190%) brightness(1.03);
+  -webkit-backdrop-filter: url(#lg-optical-panel) blur(var(--lg-glass-blur)) saturate(190%) brightness(1.03);
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-chrome);
+}
+
+.lg-clear {
+  background: var(--lg-clear-bg);
+  backdrop-filter: url(#lg-optical-pill) blur(var(--lg-glass-pill-blur)) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: url(#lg-optical-pill) blur(var(--lg-glass-pill-blur)) saturate(200%) brightness(1.06);
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-pill);
+}
+
+/* 3D Fresnel Specular Hairline Bevel (Apple Liquid Glass Signature Edge) */
+.lg-regular::after,
+.lg-clear::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--lg-rim-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Pointer-Reactive Liquid Specular Sheen */
+.lg-interactive {
+  --lg-pointer-x: 50%;
+  --lg-pointer-y: 0%;
+  overflow: hidden;
+}
+
+.lg-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    200px circle at var(--lg-pointer-x) var(--lg-pointer-y),
+    var(--lg-pointer-sheen),
+    transparent 68%
+  );
+  transition: opacity var(--lg-dur-base) ease;
+  z-index: 1;
+}
+
+.lg-interactive:hover::before {
+  opacity: 1;
+}
+
+.lg-interactive > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   1:1 macOS Tahoe Full-Bleed App Architecture
+   - Content fills 100% edge-to-edge (inset: 0)
+   - Floating Liquid Glass Sidebar overlays the left edge
+   - Floating Consolidated Glass Toolbar Pills overlay the top edge
+   - Floating Bottom Glass Capsule overlays the bottom edge
+   ========================================================================== */
+
+.lg-app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--lg-canvas-bg);
+  overflow: hidden;
+  transition: background var(--lg-dur-base) ease;
+}
+
+/* Full-Bleed Scrollable Canvas Flowing UNDER Sidebar, Toolbar & Bottom Capsule */
+.lg-canvas {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  user-select: text;
+}
+
+.lg-canvas::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lg-canvas::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lg-canvas::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: var(--lg-radius-pill);
+}
+
+/* Floating Concentric Liquid Glass Sidebar (macOS Tahoe / iPadOS 26 1:1) */
+.lg-sidebar {
+  position: absolute;
+  top: var(--lg-inset-chrome);
+  left: var(--lg-inset-chrome);
+  bottom: var(--lg-inset-chrome);
+  width: 224px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px 10px;
+  border-radius: var(--lg-radius-sidebar);
+  overflow: hidden;
+}
+
+.lg-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 12px;
+  -webkit-app-region: drag;
+}
+
+.lg-app-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.lg-app-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg, #1d1d1f 0%, #3a3a3f 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .lg-app-mark {
+  background: linear-gradient(150deg, #f5f5f7 0%, #d2d2d7 100%);
+  color: #1d1d1f;
+}
+
+.lg-app-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--lg-text-primary);
+}
+
+.lg-nav-section {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lg-text-muted);
+  padding: 10px 10px 5px;
+  letter-spacing: 0.02em;
+}
+
+.lg-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--lg-radius-nav);
+  background: transparent;
+  color: var(--lg-text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--lg-dur-fast) ease,
+    transform var(--lg-dur-fast) var(--lg-ease-spring),
+    box-shadow var(--lg-dur-base) var(--lg-ease-spring);
+}
+
+.lg-nav-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--lg-accent);
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.lg-nav-item:hover {
+  background: var(--lg-hover-fill);
+}
+
+.lg-nav-item.is-active {
+  background: var(--lg-active-pill-bg);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .lg-nav-item.is-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.lg-nav-item:active {
+  transform: scale(0.98);
+}
+
+.lg-nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-text-muted);
+}
+
+.lg-sidebar-footer {
+  margin-top: auto;
+  padding: 10px 8px 2px;
+  border-top: 0.5px solid var(--lg-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Floating Consolidated Top Toolbar (Overlays Full-Bleed Canvas!) */
+.lg-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 248px;
+  right: 14px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  -webkit-app-region: drag;
+}
+
+.lg-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+/* Consolidated Glass Toolbar Pill (Groups Related Icons in One Piece of Liquid Glass) */
+.lg-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px 4px;
+  border-radius: var(--lg-radius-pill);
+  flex-shrink: 0;
+}
+
+.lg-icon-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--lg-radius-pill);
+  background: transparent;
+  color: var(--lg-text-primary);
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  transition:
+    background var(--lg-dur-fast) ease,
+    transform var(--lg-dur-fast) var(--lg-ease-spring);
+}
+
+.lg-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.lg-icon-btn:hover {
+  background: var(--lg-hover-fill);
+}
+
+.lg-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.lg-icon-btn.is-on {
+  background: var(--lg-accent);
+  color: #ffffff;
+}
+
+/* Morphing Liquid Glass Search Pill (Apple HIG glassEffectID Expand Pattern) */
+.lg-search-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  width: 36px;
+  padding: 0 3px;
+  border-radius: var(--lg-radius-pill);
+  overflow: hidden;
+  transition: width 320ms var(--lg-ease-morph), background 200ms ease;
+}
+
+.lg-search-pill.is-open {
+  width: 210px;
+  padding: 0 10px 0 4px;
+}
+
+.lg-search-input {
+  width: 0;
+  opacity: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--lg-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 0;
+  transition: width 280ms var(--lg-ease-morph), opacity 180ms ease;
+}
+
+.lg-search-pill.is-open .lg-search-input {
+  width: 160px;
+  opacity: 1;
+  padding-left: 4px;
+}
+
+.lg-search-input::placeholder {
+  color: var(--lg-text-muted);
+}
+
+/* Windows Top-Right Glass Window Controls — 100% Complete, Crisp, Unclipped */
+.lg-win-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 2px;
+  height: 36px;
+  padding: 3px 4px;
+  border-radius: var(--lg-radius-pill);
+  overflow: visible;
+  -webkit-app-region: no-drag;
+}
+
+.lg-win-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  min-width: 32px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--lg-radius-pill);
+  background: transparent;
+  color: var(--lg-text-primary);
+  line-height: 1;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  transition:
+    background var(--lg-dur-fast) ease,
+    transform var(--lg-dur-fast) var(--lg-ease-spring);
+}
+
+.lg-win-btn svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.lg-win-btn:hover {
+  background: var(--lg-hover-fill);
+}
+
+.lg-win-btn:active {
+  transform: scale(0.90);
+}
+
+.lg-win-btn--close:hover {
+  background: rgba(255, 59, 48, 0.88);
+  color: #ffffff;
+}
+
+/* Segmented Liquid Glass Control (Apple Pill Gliding Thumb) */
+.lg-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 3px;
+  border-radius: var(--lg-radius-pill);
+}
+
+.lg-segmented-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: calc(100% - 6px);
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-active-pill-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 2px 8px rgba(0, 0, 0, 0.10),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  transition:
+    transform var(--lg-dur-base) var(--lg-ease-spring),
+    width var(--lg-dur-base) var(--lg-ease-spring);
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="dark"] .lg-segmented-thumb {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 10px rgba(0, 0, 0, 0.34);
+}
+
+.lg-segmented-btn {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  padding: 0 13px;
+  height: 30px;
+  border-radius: var(--lg-radius-pill);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--lg-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lg-segmented-btn.is-active {
+  color: var(--lg-text-primary);
+  font-weight: 600;
+}
+
+/* Tactile Apple Liquid Glass Pill Button */
+.lg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--lg-radius-pill);
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lg-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--lg-dur-fast) var(--lg-ease-spring),
+    filter var(--lg-dur-fast) ease;
+}
+
+.lg-btn:hover { filter: brightness(1.04); }
+.lg-btn:active { transform: scale(0.96); }
+
+.lg-btn-primary {
+  background: var(--lg-accent);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 18px -6px rgba(0, 122, 255, 0.55);
+}
+
+/* Apple iOS 26 / macOS Tahoe Tactile Pill Switch */
+.lg-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: var(--lg-radius-pill);
+  border: none;
+  background: rgba(120, 120, 128, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--lg-dur-base) var(--lg-ease-spring);
+}
+
+.lg-switch-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  transition:
+    transform var(--lg-dur-base) var(--lg-ease-spring),
+    width 180ms var(--lg-ease-spring);
+}
+
+.lg-switch:active .lg-switch-knob {
+  width: 24px;
+}
+
+.lg-switch[aria-checked="true"] {
+  background: var(--lg-success);
+}
+
+.lg-switch[aria-checked="true"] .lg-switch-knob {
+  transform: translateX(20px);
+}
+
+.lg-switch[aria-checked="true"]:active .lg-switch-knob {
+  transform: translateX(16px);
+}
+
+/* Apple Liquid Glass Droplet Slider (Thumb Morphs to Clear Crystal Droplet on Press!) */
+.lg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  border-radius: var(--lg-radius-pill);
+  background: rgba(120, 120, 128, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  outline: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.lg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 20px;
+  border-radius: var(--lg-radius-pill);
+  background: #ffffff;
+  box-shadow:
+    -260px 0 0 248px var(--lg-accent),
+    0 2px 6px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms var(--lg-ease-spring), background 180ms ease;
+}
+
+.lg-slider:active::-webkit-slider-thumb {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Bottom-Right Liquid Glass Toast */
+.lg-toast-container {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.lg-toast {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-regular-bg);
+  backdrop-filter: url(#lg-optical-pill) blur(18px) saturate(195%);
+  -webkit-backdrop-filter: url(#lg-optical-pill) blur(18px) saturate(195%);
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-popover);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lg-text-primary);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition:
+    opacity var(--lg-dur-base) var(--lg-ease-spring),
+    transform var(--lg-dur-base) var(--lg-ease-spring);
+}
+
+.lg-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
